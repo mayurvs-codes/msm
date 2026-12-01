@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PYQ Statistics</title><style>
+:root{--u:#3b6fd4;--bg:#f6f6f3;--fg:#1d2125;--mut:#5d646d;--card:#ffffff;--soft:#f3f4f6;--line:#e2e4e8;--box:#f5f8fc;--boxl:#dce5f2;--ok:#eef6f0;--okl:#b9d9c3}
+@media (prefers-color-scheme:dark){:root{--bg:#17191d;--fg:#e3e5e8;--mut:#a2a9b2;--card:#1f2227;--soft:#262a30;--line:#33383f;--box:#1d2330;--boxl:#2f3b50;--ok:#1b2a21;--okl:#2f4a39}}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+[id]{scroll-margin-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ut:color-mix(in srgb,var(--u) 80%,#000000)}
+@media (prefers-color-scheme:dark){body{--ut:color-mix(in srgb,var(--u) 45%,#ffffff)}}
+main{max-width:880px;margin:0 auto;padding:16px 20px 96px}
+.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--u);display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.top a,.top .off{white-space:nowrap;color:var(--fg);text-decoration:none;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--line);background:var(--card)}
+.top a:hover{background:var(--soft)}
+.top a.on{background:var(--u);border-color:var(--u);color:#fff;font-weight:600}
+.top .off{color:var(--mut);opacity:.6;cursor:not-allowed}
+.top .sep{width:1px;align-self:stretch;background:var(--line);margin:2px 4px}
+h1{font-size:1.55em;line-height:1.3;margin:.6em 0 .15em;font-weight:700}
+h1+p{color:var(--mut);margin:0 0 10px}
+h2{font-size:1.28em;line-height:1.35;border-bottom:2px solid var(--u);padding-bottom:5px;margin:2.4em 0 .8em;font-weight:700}
+h3{font-size:1.08em;margin:1.8em 0 .55em;font-weight:700;color:var(--fg);padding-left:10px;border-left:4px solid var(--u)}
+a{color:var(--ut)}
+p{margin:.6em 0}
+ul,ol{padding-left:1.5em;margin:.55em 0}
+li{margin:.35em 0}
+strong,b{font-weight:650}
+code{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:.9em}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.jump a{border:1px solid var(--line);color:var(--fg);background:var(--soft);border-radius:999px;padding:5px 12px;font-size:14px;line-height:1.3;text-decoration:none}
+.jump a:hover{border-color:var(--u)}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 11px;vertical-align:top;text-align:left;overflow-wrap:break-word}
+th{background:var(--soft);font-weight:650}
+.box{background:var(--box);border:1px solid var(--boxl);border-radius:10px;margin:14px 0 16px;overflow:hidden}
+.frow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 18px;padding:10px 16px;border-top:1px solid var(--boxl);align-items:baseline}
+.frow:first-child{border-top:0}
+.frow.wide{grid-template-columns:minmax(0,1fr)}
+.flab{font-weight:650;font-size:14.5px;color:var(--fg)}
+.fml{min-width:0}
+.fml>p{margin:.2em 0}
+.fml math{font-size:1.12em}
+.fml math[display=block]{width:fit-content;max-width:100%;margin:2px 0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:20px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.qhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mut);margin-bottom:8px;line-height:1.4}
+.qhead .id{background:var(--soft);border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:1px 8px;font-weight:700}
+.qhead .mk{border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:0 8px;font-weight:600}
+.qtext>p:first-child{margin-top:0}
+.opts{list-style:none;padding:0;margin:10px 0 6px;display:grid;gap:6px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts li{margin:0;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.opts .ok{color:var(--mut);margin-right:2px}
+details{margin-top:10px}
+details>summary{cursor:pointer;font-weight:650;color:var(--fg);list-style:none;padding:4px 0;display:inline-flex;align-items:center;gap:8px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--u);border-bottom:2px solid var(--u);transform:rotate(-45deg)}
+details[open]>summary::before{transform:rotate(45deg)}
+.ans{border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.ans li{margin:.45em 0}
+math{font-size:1.07em}
+math:not([display=block]),mstyle[displaystyle=false]{math-style:normal}
+math:not([display=block]) munder,math:not([display=block]) munderover{math-style:compact}
+math[display=block]{overflow-x:auto;overflow-y:hidden;padding:6px 0;margin:4px 0}
+.mw{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}
+.texerr{color:#cf222e}
+.mw,math[display=block]{scrollbar-width:thin}
+menclose[notation~=box]{border:1.5px solid var(--okl);padding:4px 10px;border-radius:6px;background:var(--ok)}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px}
+.card{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:16px 18px;background:var(--card)}
+.card h2{margin:0 0 2px;font-size:1.2em;border:0;padding:0}
+.card p{color:var(--mut);margin:0 0 12px}
+.card a{display:block;margin:8px 0;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--fg);text-decoration:none;font-weight:600}
+.card a:hover{border-color:var(--c)}
+.fab{position:fixed;right:14px;bottom:14px;z-index:6;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.dm-w{display:block}.dm-n{display:none}
+.tsc{overflow-x:auto;scrollbar-width:thin;margin:14px 0}.tsc table{margin:0}
+table.t-alt{display:none;width:auto;min-width:60%}
+@media (max-width:1000px){table.t-wide.t10{display:none}table.t-alt.t10{display:table}}
+@media (max-width:700px){table.t-wide{display:none}table.t-alt{display:table}}
+@media (max-width:700px){.dm-w{display:none}.dm-n{display:block}table.stk,table.stk tbody,table.stk tr,table.stk td{display:block;width:100%}table.stk thead{display:none}table.stk tr{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;overflow:hidden;background:var(--card)}table.stk td{border:0;border-top:1px solid var(--line);padding:6px 10px}table.stk td:first-child{border-top:0;background:var(--soft);font-weight:600}table.stk td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--mut)}}
+@media (max-width:640px){body{font-size:16px}main{padding:10px 12px 88px}.q{padding:12px 13px}h1{font-size:1.32em}h2{font-size:1.16em}.opts.two{grid-template-columns:1fr}table{font-size:14px}th,td{padding:6px 7px}.frow{grid-template-columns:minmax(0,1fr);padding:9px 12px}.flab{font-size:13.5px;color:var(--mut)}.top{gap:5px;padding:6px 8px}.top a,.top .off{padding:5px 9px;font-size:13.5px}.fab{right:10px;bottom:10px;padding:7px 13px;font-size:13px}}
+:root{--navh:52px;--h2h:46px}
+.lg{display:inline}.sh{display:none}
+.sec>h2{position:sticky;top:var(--navh);z-index:3;background:var(--bg);height:var(--h2h);margin:2.2em 0 .6em;padding:12px 0 6px;font-size:1.15em;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+.sub>h3{position:sticky;top:calc(var(--navh) + var(--h2h));z-index:2;background:var(--bg);margin:1.4em 0 .5em;padding:7px 10px;line-height:1.35;font-size:1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 6px -6px rgba(0,0,0,.12)}
+[id]{scroll-margin-top:calc(var(--navh) + var(--h2h) + 44px)}
+.sec>h2[id],.sub>h3[id]{scroll-margin-top:var(--navh)}
+.idx{display:none}
+.idx b,.idxp b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:4px 8px 8px}
+.idx a,.idxp a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:var(--fg);border-radius:6px;padding:5px 8px;font-size:13.5px;line-height:1.35}
+.idx a:hover,.idxp a:hover{background:var(--soft)}
+.idx a.i2,.idxp a.i2{font-weight:700;margin-top:10px;border-top:1px solid var(--line);border-radius:0 0 6px 6px;padding-top:9px}
+.idx a.i3,.idxp a.i3{padding-left:18px;color:var(--fg)}
+.idx .n,.idxp .n{flex:0 0 auto;color:var(--mut);font-size:12px;font-weight:600;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 7px;height:fit-content}
+.idxm{position:static;margin-left:auto}
+.idxm>summary{list-style:none;cursor:pointer;white-space:nowrap;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--u);background:var(--u);color:#fff;font-weight:600}
+.idxm>summary::-webkit-details-marker{display:none}
+.idxm>summary::before{content:"\2630  Index"}
+.idxm[open]>summary::before{content:"\2715  Close"}
+.top .idxp a{border:0;background:none;white-space:normal;color:var(--fg);font-size:14px;padding:7px 8px}
+.top .idxp a:hover{background:var(--soft)}
+.top .idxp a.i2{border-top:1px solid var(--line);border-radius:0}
+.idxm[open]>summary{background:var(--card);color:var(--fg)}
+details.idxm>summary::before,details.idxm[open]>summary::before{width:auto;height:auto;border:0;transform:none;display:inline}
+.idxp{position:absolute;left:8px;right:8px;top:100%;margin-top:6px;max-height:62vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:9}
+@media (min-width:1180px){
+ body.has-idx{padding-left:290px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:var(--navh);bottom:0;width:280px;overflow-y:auto;padding:12px 10px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (min-width:701px) and (max-width:1179px){:root{--navh:60px}}
+@media (max-width:700px){:root{--navh:86px;--h2h:42px}.lg{display:none}.sh{display:inline}.top{height:var(--navh);align-content:flex-start}.sec>h2{font-size:1.02em;padding:11px 0 6px}.sub>h3{font-size:.95em}}
+@media print{.idx,.idxm{display:none}body.has-idx{padding-left:0}.sec>h2,.sub>h3{position:static}}
+.top{display:block;padding:0}
+.top .row1,.top .row2{display:flex;align-items:center;gap:6px;padding:7px 12px;overflow-x:auto;scrollbar-width:none}
+.top .row2{border-top:1px solid var(--line);background:var(--soft)}
+.top .row1{overflow:visible}
+.top .row2 a,.top .row2 .off{flex:0 0 auto}
+.idxm .idxp{left:8px;right:8px}
+.idx details.iu>summary,.idxp details.iu>summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:7px 8px;border-top:1px solid var(--line)}
+.idx a.on,.idxp a.on,.top .idxp a.on{background:var(--u);color:#fff}
+.idx b{margin-top:14px}
+.mrow .mlink{display:flex;justify-content:space-between;gap:10px}
+:root{--navh:98px}
+@media (min-width:701px){:root{--navh:98px}}
+@media (min-width:780px){
+ body.has-idx{padding-left:226px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:0;bottom:0;width:216px;overflow-y:auto;padding:4px 8px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (max-width:700px){:root{--navh:92px}.top{height:var(--navh)}.top .row1,.top .row2{padding:6px 8px;gap:4px}.top .row1 a,.top .row1 .off{padding:6px 8px}.top .idxm>summary{padding:6px 9px;font-size:13px}}
+@media print{body.has-idx{padding-left:0}.idx{display:none!important}}
+@media print{.top,.jump,.fab{display:none}body{font-size:12pt;background:#fff;color:#000}.q,.box{break-inside:avoid;box-shadow:none}details>summary{display:none}}
+.sbars{margin:10px 0 16px}
+.sbar{display:grid;grid-template-columns:minmax(0,17em) minmax(60px,1fr) 3.6em;gap:10px;align-items:center;margin:6px 0}
+.sbar .sl{line-height:1.3}.sbar .st{height:12px}
+.sbar .st i{display:block;height:100%;background:#3b6fd4;border-radius:0 4px 4px 0}
+.sbar .sv{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.sbar{grid-template-columns:1fr 3.6em;gap:3px 8px}.sbar .sl{grid-column:1/-1}}
+@media print{.sbar .st i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* reading layout shared with the other subjects: compact lines, one idea per line */
+body{font-size:16px;line-height:1.5}
+main{max-width:760px}
+p{margin:5px 0}
+ul,ol{margin:4px 0 8px;padding-left:1.6em}
+li{margin:2px 0;line-height:1.5}
+li>p{margin:2px 0}
+li>ul,li>ol{margin:2px 0}
+.ans{padding-top:8px}
+.ans>p,.qtext>p{margin:5px 0}
+.ans>p>strong:first-child{display:block;margin-bottom:2px}
+math{line-height:1.4;font-size:1.1em}
+math[display=block]{margin:8px 0;padding:2px 0;white-space:nowrap}
+.q{padding:14px 18px;margin:20px 0}
+.qhead{margin-bottom:8px}
+.box{margin:14px 0}
+table{margin:10px 0;line-height:1.45}
+th,td{padding:6px 10px}
+h2{margin:1.8em 0 .6em}
+h3{margin:1.2em 0 .4em}
+/* detailed index: question links under each heading */
+.qn{display:flex;flex-wrap:wrap;gap:4px;padding:3px 8px 8px 12px}
+.idx .qn a,.top .idxp .qn a,.toc .qn a{display:inline-block;font-size:11.5px;line-height:1.2;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--soft);color:var(--fg);text-decoration:none;white-space:nowrap}
+.idx .qn a:hover,.top .idxp .qn a:hover,.toc .qn a:hover{border-color:var(--u)}
+/* detailed home page */
+.units{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.units a{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:6px 10px;text-decoration:none;color:var(--fg);font-size:14px;background:var(--card)}
+.home.detail{display:block}
+.home.detail .card{margin:16px 0;scroll-margin-top:calc(var(--navh) + 8px)}
+.home.detail .card a.open{display:block;margin:10px 0 0;font-weight:650}
+.toc{margin:6px 0 4px}
+.toc>a{display:flex;justify-content:space-between;gap:8px;margin:0;padding:4px 8px;border:0;background:none;border-radius:6px;font-size:14px;line-height:1.35;text-decoration:none;color:var(--fg)}
+.toc>a.t2{font-weight:650;border-top:1px solid var(--line);border-radius:0;margin-top:4px;padding-top:7px}
+.toc>a.t3{padding-left:20px}
+.toc .n,.idx .n,.idxp .n{color:var(--mut);font-size:12px}
+@media (max-width:640px){body{font-size:16px}.q{padding:12px 12px}}
+.home.detail h3.bm{border:0;padding:0;margin:14px 0 4px;font-size:1em}
+.mrow{border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:2px 8px 4px}
+.home.detail .card .mrow a.mlink{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;padding:8px 2px 4px;border:0;background:none;text-decoration:none;color:var(--fg)}
+.mrow .toc{margin:0}
+.mrow .toc>summary{font-weight:500;font-size:13.5px;color:var(--mut)}
+.jump.marks a.on{background:var(--u);border-color:var(--u);color:#fff}
+/* headings wrap in full and scroll with the page; only the header stays pinned */
+.sec>h2,.sub>h3{position:static;height:auto;white-space:normal;overflow:visible;text-overflow:clip;box-shadow:none}
+.sub>h3{padding:0 0 0 10px}
+[id],.sec>h2[id],.sub>h3[id]{scroll-margin-top:calc(var(--navh) + 12px)}
+.top .row2 .sh,.top .row1 .sh{display:none}
+.idx b{margin-top:10px}
+.mw .katex,.ans .katex,.qtext .katex{max-width:100%}
+@media (max-width:900px){.top .row2 a,.top .row2 .off{padding:6px 8px;font-size:13px}}
+@media (max-width:700px){.top .row1 .lg,.top .row2 .lg{display:none}.top .row1 .sh,.top .row2 .sh{display:inline}
+ .top .row2 a,.top .row2 .off{flex:1 1 auto;text-align:center;padding:6px 3px;font-size:12.5px}.top .row2{gap:3px}
+ math[display=block]{font-size:.94em}.dm-n math[display=block]{font-size:.86em}.q{padding:12px 10px}
+ main .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;scrollbar-width:thin}
+ .dm-w .katex,.dm-n .katex,main .katex:has(math[display=block]){display:block}}
+@media (min-width:780px){body.has-idx .jump:not(.marks),body.has-idx .units{display:none}}
+@media (max-width:700px){.top:not(:has(.row2)){height:auto}:root:not(:has(.row2)){--navh:52px}}
+.fig{margin:14px 0;padding:10px 10px 6px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;font-family:system-ui,"Segoe UI",sans-serif}
+.fig figcaption{font-size:13.5px;color:var(--mut);text-align:center;margin-top:4px}
+@media (min-width:780px) and (max-width:900px){.dm-w{display:none}.dm-n{display:block}table.t-wide{display:none}table.t-alt{display:table}}
+table.t-wide.t10 th,table.t-wide.t10 td{padding:5px 4px;font-size:13px}
+table.t-wide.t10 math{font-size:1em}
+/* figures */
+.mrow .mlink{gap:10px}.mrow .mlink .n{white-space:nowrap}
+@media (max-width:420px){li>.katex,p>.katex,li>.mw>.katex,p>.mw>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
+.fig{margin:14px auto;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:14px;color:var(--mut)}
+.fig svg text{fill:var(--fg)}
+.fig{margin:24px auto}
+.exam{border:1px solid var(--u);border-left:5px solid var(--u);border-radius:10px;padding:10px 16px;margin:12px 0 18px;background:color-mix(in srgb,var(--u) 7%,transparent)}.exam>p:first-child{margin-top:0;color:var(--u);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.04em}.exam h4{margin:12px 0 4px}.fig{margin:14px auto;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:14px;color:var(--mut)}
+.fig svg text{fill:var(--fg)}
+.fig{margin:14px auto}
+.exam h4{margin:8px 0 2px}
+:root{--u:#3b6fd4}</style></head><body id="top" class="has-idx"><nav class="top"><div class="row1"><a href="index.html">Home</a><a href="Unit-1_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>1</a><a href="Unit-2_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>2</a><a href="Unit-3_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>3</a><a href="Unit-4_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>4</a><a href="PYQ_Home.html" class="on">PYQ</a><details class="idxm"><summary></summary><div class="idxp"><b>On this page</b><a class="i2" href="#s-summary">Summary</a><a class="i2" href="#s-units">Marks by unit</a><a class="i2" href="#s-current">Current course pattern: current course code papers</a><a class="i2" href="#s-topics">Topics by marks</a><a class="i2" href="#s-often">How often each topic appeared</a><a class="i2" href="#s-repeats">Repeated across sessions</a><a class="i2" href="#s-marks">Questions by marks value</a><a class="i2" href="#s-papers">Paper by paper</a><a class="i2" href="#s-questions">Full questions topic by topic<span class="n">96</span></a><a class="i3" href="#q-iron-carbon-diagram-and-steels">Iron-carbon diagram and steels (Unit 3)<span class="n">9</span></a><a class="i3" href="#q-crystal-defects">Crystal defects (Unit 1)<span class="n">8</span></a><a class="i3" href="#q-phase-diagrams-and-lever-rule">Phase diagrams and lever rule (Unit 3)<span class="n">6</span></a><a class="i3" href="#q-tensile-test-and-stress-strain-curve">Tensile test and stress-strain curve (Unit 4)<span class="n">7</span></a><a class="i3" href="#q-slip-twinning-fracture-and-creep">Slip, twinning, fracture and creep (Unit 4)<span class="n">6</span></a><a class="i3" href="#q-steels-and-cast-irons">Steels and cast irons (Unit 2)<span class="n">5</span></a><a class="i3" href="#q-crystal-structure-and-packing">Crystal structure and packing (Unit 1)<span class="n">4</span></a><a class="i3" href="#q-solid-solutions">Solid solutions (Unit 3)<span class="n">4</span></a><a class="i3" href="#q-composites">Composites (Unit 2)<span class="n">4</span></a><a class="i3" href="#q-material-applications">Material applications (Unit 2)<span class="n">7</span></a><a class="i3" href="#q-diffusion">Diffusion (Unit 1)<span class="n">5</span></a><a class="i3" href="#q-ttt-diagram">TTT diagram (Unit 3)<span class="n">4</span></a><a class="i3" href="#q-hardness-and-impact-testing">Hardness and impact testing (Unit 4)<span class="n">3</span></a><a class="i3" href="#q-heat-treatment">Heat treatment (Unit 3)<span class="n">5</span></a><a class="i3" href="#q-solidification">Solidification (Unit 3)<span class="n">2</span></a><a class="i3" href="#q-polymers">Polymers (Unit 2)<span class="n">4</span></a><a class="i3" href="#q-surface-hardening">Surface hardening (Unit 3)<span class="n">4</span></a><a class="i3" href="#q-characterization-and-coatings">Characterization and coatings (Unit 4)<span class="n">2</span></a><a class="i3" href="#q-miller-indices">Miller indices (Unit 1)<span class="n">2</span></a><a class="i3" href="#q-ceramics-and-glass">Ceramics and glass (Unit 2)<span class="n">2</span></a><a class="i3" href="#q-carburizing-numericals">Carburizing numericals (Unit 1)<span class="n">2</span></a><a class="i3" href="#q-non-ferrous-metals">Non-ferrous metals (Unit 2)<span class="n">1</span></a></div></details></div><div class="row2"><a href="PYQ_Home.html">Topics</a><a href="PYQ_Statistics.html" class="on"><span class="lg">Statistics</span><span class="sh">Stats</span></a><a href="PYQ_Unit-1.html"><span class="lg">Unit 1 PYQs</span><span class="sh">U1</span></a><a href="PYQ_Unit-2.html"><span class="lg">Unit 2 PYQs</span><span class="sh">U2</span></a><a href="PYQ_Unit-3.html"><span class="lg">Unit 3 PYQs</span><span class="sh">U3</span></a><a href="PYQ_Unit-4.html"><span class="lg">Unit 4 PYQs</span><span class="sh">U4</span></a></div></nav><aside class="idx"><b>On this page</b><a class="i2" href="#s-summary">Summary</a><a class="i2" href="#s-units">Marks by unit</a><a class="i2" href="#s-current">Current course pattern: current course code papers</a><a class="i2" href="#s-topics">Topics by marks</a><a class="i2" href="#s-often">How often each topic appeared</a><a class="i2" href="#s-repeats">Repeated across sessions</a><a class="i2" href="#s-marks">Questions by marks value</a><a class="i2" href="#s-papers">Paper by paper</a><a class="i2" href="#s-questions">Full questions topic by topic<span class="n">96</span></a><a class="i3" href="#q-iron-carbon-diagram-and-steels">Iron-carbon diagram and steels (Unit 3)<span class="n">9</span></a><a class="i3" href="#q-crystal-defects">Crystal defects (Unit 1)<span class="n">8</span></a><a class="i3" href="#q-phase-diagrams-and-lever-rule">Phase diagrams and lever rule (Unit 3)<span class="n">6</span></a><a class="i3" href="#q-tensile-test-and-stress-strain-curve">Tensile test and stress-strain curve (Unit 4)<span class="n">7</span></a><a class="i3" href="#q-slip-twinning-fracture-and-creep">Slip, twinning, fracture and creep (Unit 4)<span class="n">6</span></a><a class="i3" href="#q-steels-and-cast-irons">Steels and cast irons (Unit 2)<span class="n">5</span></a><a class="i3" href="#q-crystal-structure-and-packing">Crystal structure and packing (Unit 1)<span class="n">4</span></a><a class="i3" href="#q-solid-solutions">Solid solutions (Unit 3)<span class="n">4</span></a><a class="i3" href="#q-composites">Composites (Unit 2)<span class="n">4</span></a><a class="i3" href="#q-material-applications">Material applications (Unit 2)<span class="n">7</span></a><a class="i3" href="#q-diffusion">Diffusion (Unit 1)<span class="n">5</span></a><a class="i3" href="#q-ttt-diagram">TTT diagram (Unit 3)<span class="n">4</span></a><a class="i3" href="#q-hardness-and-impact-testing">Hardness and impact testing (Unit 4)<span class="n">3</span></a><a class="i3" href="#q-heat-treatment">Heat treatment (Unit 3)<span class="n">5</span></a><a class="i3" href="#q-solidification">Solidification (Unit 3)<span class="n">2</span></a><a class="i3" href="#q-polymers">Polymers (Unit 2)<span class="n">4</span></a><a class="i3" href="#q-surface-hardening">Surface hardening (Unit 3)<span class="n">4</span></a><a class="i3" href="#q-characterization-and-coatings">Characterization and coatings (Unit 4)<span class="n">2</span></a><a class="i3" href="#q-miller-indices">Miller indices (Unit 1)<span class="n">2</span></a><a class="i3" href="#q-ceramics-and-glass">Ceramics and glass (Unit 2)<span class="n">2</span></a><a class="i3" href="#q-carburizing-numericals">Carburizing numericals (Unit 1)<span class="n">2</span></a><a class="i3" href="#q-non-ferrous-metals">Non-ferrous metals (Unit 2)<span class="n">1</span></a></aside><main><h1>PYQ Statistics</h1><p>Material Science and Metallurgy (UE25ME231A). Counted from 13 end semester papers (2023-2026). Past frequency does not guarantee what will be asked next. Questions marked check with faculty are counted.</p><div class="jump"><a href="#s-summary">Summary</a><a href="#s-units">Marks by unit</a><a href="#s-current">Current course pattern: current course code papers</a><a href="#s-topics">Topics by marks</a><a href="#s-often">How often each topic appeared</a><a href="#s-repeats">Repeated across sessions</a><a href="#s-marks">Questions by marks value</a><a href="#s-papers">Paper by paper</a><a href="#s-questions">Full questions topic by topic</a></div><section class="sec"><h2 id="s-summary">Summary</h2>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Papers</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Exam sessions (months)</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Different questions (repeats counted once)</td>
+<td>96</td>
+</tr>
+<tr>
+<td>Times those questions were printed in papers</td>
+<td>152</td>
+</tr>
+<tr>
+<td>Share of printed marks counted here</td>
+<td>98%</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sec"><h2 id="s-units">Marks by unit</h2>
+<p>Share of the marks printed across all papers.</p>
+<div class="sbars" role="group" aria-label="marks by unit"><div class="sbar"><div class="sl"><a href="PYQ_Unit-1.html">Unit 1: Review of Material Science</a></div><div class="st"><i style="width:58.6%"></i></div><div class="sv">22%</div></div><div class="sbar"><div class="sl"><a href="PYQ_Unit-2.html">Unit 2: Classification, Properties and Applications of Engineering Materials</a></div><div class="st"><i style="width:58.6%"></i></div><div class="sv">22%</div></div><div class="sbar"><div class="sl"><a href="PYQ_Unit-3.html">Unit 3: Phase Diagrams, Heat Treatment and Structure-Property Correlation</a></div><div class="st"><i style="width:100.0%"></i></div><div class="sv">37%</div></div><div class="sbar"><div class="sl"><a href="PYQ_Unit-4.html">Unit 4: Material Characterization, Testing and Surface Coating Technologies</a></div><div class="st"><i style="width:55.0%"></i></div><div class="sv">20%</div></div></div>
+
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Unit</th>
+<th>Questions</th>
+<th>Marks printed</th>
+<th>Average per paper</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Unit">Unit 1: Review of Material Science</td><td data-l="Questions">21</td><td data-l="Marks printed">275</td><td data-l="Average per paper">21.2</td></tr>
+<tr><td data-l="Unit">Unit 2: Classification, Properties and Applications of Engineering Materials</td><td data-l="Questions">23</td><td data-l="Marks printed">275</td><td data-l="Average per paper">21.2</td></tr>
+<tr><td data-l="Unit">Unit 3: Phase Diagrams, Heat Treatment and Structure-Property Correlation</td><td data-l="Questions">34</td><td data-l="Marks printed">469</td><td data-l="Average per paper">36.1</td></tr>
+<tr><td data-l="Unit">Unit 4: Material Characterization, Testing and Surface Coating Technologies</td><td data-l="Questions">18</td><td data-l="Marks printed">258</td><td data-l="Average per paper">19.8</td></tr>
+</tbody>
+</table></div>
+</section><section class="sec"><h2 id="s-current">Current course pattern: current course code papers</h2>
+<p>Best guide for this year. 6 papers carry the current course code ME231A: Jul 2023 UE21ME231A; Dec 2023 UE21ME231A; Dec 2023 UE22ME231A; May 2024 UE21ME231A; Dec 2024 UE23ME231A; Dec 2025 UE24ME231A.</p>
+<div class="sbars" role="group" aria-label="average marks per newest-pattern paper by topic"><div class="sbar"><div class="sl"><a href="#q-iron-carbon-diagram-and-steels">Iron-carbon diagram and steels</a></div><div class="st"><i style="width:100.0%"></i></div><div class="sv">10.5</div></div><div class="sbar"><div class="sl"><a href="#q-crystal-defects">Crystal defects</a></div><div class="st"><i style="width:82.5%"></i></div><div class="sv">8.7</div></div><div class="sbar"><div class="sl"><a href="#q-phase-diagrams-and-lever-rule">Phase diagrams and lever rule</a></div><div class="st"><i style="width:65.1%"></i></div><div class="sv">6.8</div></div><div class="sbar"><div class="sl"><a href="#q-tensile-test-and-stress-strain-curve">Tensile test and stress-strain curve</a></div><div class="st"><i style="width:61.9%"></i></div><div class="sv">6.5</div></div><div class="sbar"><div class="sl"><a href="#q-composites">Composites</a></div><div class="st"><i style="width:57.1%"></i></div><div class="sv">6.0</div></div><div class="sbar"><div class="sl"><a href="#q-slip-twinning-fracture-and-creep">Slip, twinning, fracture and creep</a></div><div class="st"><i style="width:57.1%"></i></div><div class="sv">6.0</div></div><div class="sbar"><div class="sl"><a href="#q-crystal-structure-and-packing">Crystal structure and packing</a></div><div class="st"><i style="width:49.2%"></i></div><div class="sv">5.2</div></div><div class="sbar"><div class="sl"><a href="#q-characterization-and-coatings">Characterization and coatings</a></div><div class="st"><i style="width:39.7%"></i></div><div class="sv">4.2</div></div><div class="sbar"><div class="sl"><a href="#q-steels-and-cast-irons">Steels and cast irons</a></div><div class="st"><i style="width:39.7%"></i></div><div class="sv">4.2</div></div><div class="sbar"><div class="sl"><a href="#q-material-applications">Material applications</a></div><div class="st"><i style="width:38.1%"></i></div><div class="sv">4.0</div></div><div class="sbar"><div class="sl"><a href="#q-polymers">Polymers</a></div><div class="st"><i style="width:38.1%"></i></div><div class="sv">4.0</div></div><div class="sbar"><div class="sl"><a href="#q-surface-hardening">Surface hardening</a></div><div class="st"><i style="width:36.5%"></i></div><div class="sv">3.8</div></div><div class="sbar"><div class="sl"><a href="#q-diffusion">Diffusion</a></div><div class="st"><i style="width:34.9%"></i></div><div class="sv">3.7</div></div><div class="sbar"><div class="sl"><a href="#q-solid-solutions">Solid solutions</a></div><div class="st"><i style="width:34.9%"></i></div><div class="sv">3.7</div></div><div class="sbar"><div class="sl"><a href="#q-hardness-and-impact-testing">Hardness and impact testing</a></div><div class="st"><i style="width:28.6%"></i></div><div class="sv">3.0</div></div><div class="sbar"><div class="sl"><a href="#q-miller-indices">Miller indices</a></div><div class="st"><i style="width:28.6%"></i></div><div class="sv">3.0</div></div><div class="sbar"><div class="sl"><a href="#q-ttt-diagram">TTT diagram</a></div><div class="st"><i style="width:28.6%"></i></div><div class="sv">3.0</div></div><div class="sbar"><div class="sl"><a href="#q-ceramics-and-glass">Ceramics and glass</a></div><div class="st"><i style="width:25.4%"></i></div><div class="sv">2.7</div></div><div class="sbar"><div class="sl"><a href="#q-solidification">Solidification</a></div><div class="st"><i style="width:22.2%"></i></div><div class="sv">2.3</div></div><div class="sbar"><div class="sl"><a href="#q-carburizing-numericals">Carburizing numericals</a></div><div class="st"><i style="width:19.0%"></i></div><div class="sv">2.0</div></div><div class="sbar"><div class="sl"><a href="#q-non-ferrous-metals">Non-ferrous metals</a></div><div class="st"><i style="width:15.9%"></i></div><div class="sv">1.7</div></div><div class="sbar"><div class="sl"><a href="#q-heat-treatment">Heat treatment</a></div><div class="st"><i style="width:12.7%"></i></div><div class="sv">1.3</div></div></div>
+
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Topic</th>
+<th>Unit</th>
+<th>In how many of these papers</th>
+<th>Average marks per paper</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Topic"><a href="#q-iron-carbon-diagram-and-steels">Iron-carbon diagram and steels</a></td><td data-l="Unit">3</td><td data-l="In how many of these papers">6 of 6</td><td data-l="Average marks per paper">10.5</td></tr>
+<tr><td data-l="Topic"><a href="#q-crystal-defects">Crystal defects</a></td><td data-l="Unit">1</td><td data-l="In how many of these papers">6 of 6</td><td data-l="Average marks per paper">8.7</td></tr>
+<tr><td data-l="Topic"><a href="#q-phase-diagrams-and-lever-rule">Phase diagrams and lever rule</a></td><td data-l="Unit">3</td><td data-l="In how many of these papers">5 of 6</td><td data-l="Average marks per paper">6.8</td></tr>
+<tr><td data-l="Topic"><a href="#q-tensile-test-and-stress-strain-curve">Tensile test and stress-strain curve</a></td><td data-l="Unit">4</td><td data-l="In how many of these papers">4 of 6</td><td data-l="Average marks per paper">6.5</td></tr>
+<tr><td data-l="Topic"><a href="#q-composites">Composites</a></td><td data-l="Unit">2</td><td data-l="In how many of these papers">5 of 6</td><td data-l="Average marks per paper">6.0</td></tr>
+<tr><td data-l="Topic"><a href="#q-slip-twinning-fracture-and-creep">Slip, twinning, fracture and creep</a></td><td data-l="Unit">4</td><td data-l="In how many of these papers">4 of 6</td><td data-l="Average marks per paper">6.0</td></tr>
+<tr><td data-l="Topic"><a href="#q-crystal-structure-and-packing">Crystal structure and packing</a></td><td data-l="Unit">1</td><td data-l="In how many of these papers">4 of 6</td><td data-l="Average marks per paper">5.2</td></tr>
+<tr><td data-l="Topic"><a href="#q-characterization-and-coatings">Characterization and coatings</a></td><td data-l="Unit">4</td><td data-l="In how many of these papers">2 of 6</td><td data-l="Average marks per paper">4.2</td></tr>
+<tr><td data-l="Topic"><a href="#q-steels-and-cast-irons">Steels and cast irons</a></td><td data-l="Unit">2</td><td data-l="In how many of these papers">3 of 6</td><td data-l="Average marks per paper">4.2</td></tr>
+<tr><td data-l="Topic"><a href="#q-material-applications">Material applications</a></td><td data-l="Unit">2</td><td data-l="In how many of these papers">3 of 6</td><td data-l="Average marks per paper">4.0</td></tr>
+<tr><td data-l="Topic"><a href="#q-polymers">Polymers</a></td><td data-l="Unit">2</td><td data-l="In how many of these papers">3 of 6</td><td data-l="Average marks per paper">4.0</td></tr>
+<tr><td data-l="Topic"><a href="#q-surface-hardening">Surface hardening</a></td><td data-l="Unit">3</td><td data-l="In how many of these papers">3 of 6</td><td data-l="Average marks per paper">3.8</td></tr>
+<tr><td data-l="Topic"><a href="#q-diffusion">Diffusion</a></td><td data-l="Unit">1</td><td data-l="In how many of these papers">3 of 6</td><td data-l="Average marks per paper">3.7</td></tr>
+<tr><td data-l="Topic"><a href="#q-solid-solutions">Solid solutions</a></td><td data-l="Unit">3</td><td data-l="In how many of these papers">3 of 6</td><td data-l="Average marks per paper">3.7</td></tr>
+<tr><td data-l="Topic"><a href="#q-hardness-and-impact-testing">Hardness and impact testing</a></td><td data-l="Unit">4</td><td data-l="In how many of these papers">2 of 6</td><td data-l="Average marks per paper">3.0</td></tr>
+<tr><td data-l="Topic"><a href="#q-miller-indices">Miller indices</a></td><td data-l="Unit">1</td><td data-l="In how many of these papers">2 of 6</td><td data-l="Average marks per paper">3.0</td></tr>
+<tr><td data-l="Topic"><a href="#q-ttt-diagram">TTT diagram</a></td><td data-l="Unit">3</td><td data-l="In how many of these papers">2 of 6</td><td data-l="Average marks per paper">3.0</td></tr>
+<tr><td data-l="Topic"><a href="#q-ceramics-and-glass">Ceramics and glass</a></td><td data-l="Unit">2</td><td data-l="In how many of these papers">2 of 6</td><td data-l="Average marks per paper">2.7</td></tr>
+<tr><td data-l="Topic"><a href="#q-solidification">Solidification</a></td><td data-l="Unit">3</td><td data-l="In how many of these papers">2 of 6</td><td data-l="Average marks per paper">2.3</td></tr>
+<tr><td data-l="Topic"><a href="#q-carburizing-numericals">Carburizing numericals</a></td><td data-l="Unit">1</td><td data-l="In how many of these papers">2 of 6</td><td data-l="Average marks per paper">2.0</td></tr>
+<tr><td data-l="Topic"><a href="#q-non-ferrous-metals">Non-ferrous metals</a></td><td data-l="Unit">2</td><td data-l="In how many of these papers">1 of 6</td><td data-l="Average marks per paper">1.7</td></tr>
+<tr><td data-l="Topic"><a href="#q-heat-treatment">Heat treatment</a></td><td data-l="Unit">3</td><td data-l="In how many of these papers">1 of 6</td><td data-l="Average marks per paper">1.3</td></tr>
+</tbody>
+</table></div>
+<p>The sections below count all papers.</p>
+</section><section class="sec"><h2 id="s-topics">Topics by marks</h2>
+<p>Most marks first. The figure is the average marks per paper. Select a topic name to read its full questions.</p>
+<div class="sbars" role="group" aria-label="average marks per paper by topic"><div class="sbar"><div class="sl"><a href="#q-iron-carbon-diagram-and-steels">Iron-carbon diagram and steels</a></div><div class="st"><i style="width:100.0%"></i></div><div class="sv">9.9</div></div><div class="sbar"><div class="sl"><a href="#q-crystal-defects">Crystal defects</a></div><div class="st"><i style="width:85.3%"></i></div><div class="sv">8.5</div></div><div class="sbar"><div class="sl"><a href="#q-phase-diagrams-and-lever-rule">Phase diagrams and lever rule</a></div><div class="st"><i style="width:79.8%"></i></div><div class="sv">7.9</div></div><div class="sbar"><div class="sl"><a href="#q-tensile-test-and-stress-strain-curve">Tensile test and stress-strain curve</a></div><div class="st"><i style="width:75.2%"></i></div><div class="sv">7.5</div></div><div class="sbar"><div class="sl"><a href="#q-slip-twinning-fracture-and-creep">Slip, twinning, fracture and creep</a></div><div class="st"><i style="width:71.3%"></i></div><div class="sv">7.1</div></div><div class="sbar"><div class="sl"><a href="#q-steels-and-cast-irons">Steels and cast irons</a></div><div class="st"><i style="width:69.0%"></i></div><div class="sv">6.8</div></div><div class="sbar"><div class="sl"><a href="#q-crystal-structure-and-packing">Crystal structure and packing</a></div><div class="st"><i style="width:65.9%"></i></div><div class="sv">6.5</div></div><div class="sbar"><div class="sl"><a href="#q-solid-solutions">Solid solutions</a></div><div class="st"><i style="width:54.3%"></i></div><div class="sv">5.4</div></div><div class="sbar"><div class="sl"><a href="#q-composites">Composites</a></div><div class="st"><i style="width:51.2%"></i></div><div class="sv">5.1</div></div><div class="sbar"><div class="sl"><a href="#q-material-applications">Material applications</a></div><div class="st"><i style="width:45.0%"></i></div><div class="sv">4.5</div></div><div class="sbar"><div class="sl"><a href="#q-diffusion">Diffusion</a></div><div class="st"><i style="width:38.8%"></i></div><div class="sv">3.8</div></div><div class="sbar"><div class="sl"><a href="#q-ttt-diagram">TTT diagram</a></div><div class="st"><i style="width:38.8%"></i></div><div class="sv">3.8</div></div><div class="sbar"><div class="sl"><a href="#q-hardness-and-impact-testing">Hardness and impact testing</a></div><div class="st"><i style="width:34.1%"></i></div><div class="sv">3.4</div></div><div class="sbar"><div class="sl"><a href="#q-heat-treatment">Heat treatment</a></div><div class="st"><i style="width:34.1%"></i></div><div class="sv">3.4</div></div><div class="sbar"><div class="sl"><a href="#q-solidification">Solidification</a></div><div class="st"><i style="width:34.1%"></i></div><div class="sv">3.4</div></div><div class="sbar"><div class="sl"><a href="#q-polymers">Polymers</a></div><div class="st"><i style="width:27.9%"></i></div><div class="sv">2.8</div></div><div class="sbar"><div class="sl"><a href="#q-surface-hardening">Surface hardening</a></div><div class="st"><i style="width:22.5%"></i></div><div class="sv">2.2</div></div><div class="sbar"><div class="sl"><a href="#q-characterization-and-coatings">Characterization and coatings</a></div><div class="st"><i style="width:19.4%"></i></div><div class="sv">1.9</div></div><div class="sbar"><div class="sl"><a href="#q-miller-indices">Miller indices</a></div><div class="st"><i style="width:14.0%"></i></div><div class="sv">1.4</div></div><div class="sbar"><div class="sl"><a href="#q-ceramics-and-glass">Ceramics and glass</a></div><div class="st"><i style="width:12.4%"></i></div><div class="sv">1.2</div></div><div class="sbar"><div class="sl"><a href="#q-carburizing-numericals">Carburizing numericals</a></div><div class="st"><i style="width:9.3%"></i></div><div class="sv">0.9</div></div><div class="sbar"><div class="sl"><a href="#q-non-ferrous-metals">Non-ferrous metals</a></div><div class="st"><i style="width:7.8%"></i></div><div class="sv">0.8</div></div></div>
+
+</section><section class="sec"><h2 id="s-often">How often each topic appeared</h2>
+<p>Out of 7 exam sessions. Papers for different batches in one month count as one session.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Topic</th>
+<th>Sessions</th>
+<th>Questions</th>
+<th>Marks printed</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Topic"><a href="#q-iron-carbon-diagram-and-steels">Iron-carbon diagram and steels</a></td><td data-l="Sessions">7 of 7</td><td data-l="Questions">9</td><td data-l="Marks printed">129</td></tr>
+<tr><td data-l="Topic"><a href="#q-crystal-defects">Crystal defects</a></td><td data-l="Sessions">7 of 7</td><td data-l="Questions">8</td><td data-l="Marks printed">110</td></tr>
+<tr><td data-l="Topic"><a href="#q-steels-and-cast-irons">Steels and cast irons</a></td><td data-l="Sessions">7 of 7</td><td data-l="Questions">5</td><td data-l="Marks printed">89</td></tr>
+<tr><td data-l="Topic"><a href="#q-composites">Composites</a></td><td data-l="Sessions">7 of 7</td><td data-l="Questions">4</td><td data-l="Marks printed">66</td></tr>
+<tr><td data-l="Topic"><a href="#q-phase-diagrams-and-lever-rule">Phase diagrams and lever rule</a></td><td data-l="Sessions">5 of 7</td><td data-l="Questions">6</td><td data-l="Marks printed">103</td></tr>
+<tr><td data-l="Topic"><a href="#q-tensile-test-and-stress-strain-curve">Tensile test and stress-strain curve</a></td><td data-l="Sessions">5 of 7</td><td data-l="Questions">7</td><td data-l="Marks printed">97</td></tr>
+<tr><td data-l="Topic"><a href="#q-slip-twinning-fracture-and-creep">Slip, twinning, fracture and creep</a></td><td data-l="Sessions">5 of 7</td><td data-l="Questions">6</td><td data-l="Marks printed">92</td></tr>
+<tr><td data-l="Topic"><a href="#q-solid-solutions">Solid solutions</a></td><td data-l="Sessions">5 of 7</td><td data-l="Questions">4</td><td data-l="Marks printed">70</td></tr>
+<tr><td data-l="Topic"><a href="#q-diffusion">Diffusion</a></td><td data-l="Sessions">5 of 7</td><td data-l="Questions">5</td><td data-l="Marks printed">50</td></tr>
+<tr><td data-l="Topic"><a href="#q-heat-treatment">Heat treatment</a></td><td data-l="Sessions">5 of 7</td><td data-l="Questions">5</td><td data-l="Marks printed">44</td></tr>
+<tr><td data-l="Topic"><a href="#q-crystal-structure-and-packing">Crystal structure and packing</a></td><td data-l="Sessions">4 of 7</td><td data-l="Questions">4</td><td data-l="Marks printed">85</td></tr>
+<tr><td data-l="Topic"><a href="#q-hardness-and-impact-testing">Hardness and impact testing</a></td><td data-l="Sessions">4 of 7</td><td data-l="Questions">3</td><td data-l="Marks printed">44</td></tr>
+<tr><td data-l="Topic"><a href="#q-solidification">Solidification</a></td><td data-l="Sessions">4 of 7</td><td data-l="Questions">2</td><td data-l="Marks printed">44</td></tr>
+<tr><td data-l="Topic"><a href="#q-material-applications">Material applications</a></td><td data-l="Sessions">3 of 7</td><td data-l="Questions">7</td><td data-l="Marks printed">58</td></tr>
+<tr><td data-l="Topic"><a href="#q-ttt-diagram">TTT diagram</a></td><td data-l="Sessions">3 of 7</td><td data-l="Questions">4</td><td data-l="Marks printed">50</td></tr>
+<tr><td data-l="Topic"><a href="#q-polymers">Polymers</a></td><td data-l="Sessions">3 of 7</td><td data-l="Questions">4</td><td data-l="Marks printed">36</td></tr>
+<tr><td data-l="Topic"><a href="#q-surface-hardening">Surface hardening</a></td><td data-l="Sessions">3 of 7</td><td data-l="Questions">4</td><td data-l="Marks printed">29</td></tr>
+<tr><td data-l="Topic"><a href="#q-characterization-and-coatings">Characterization and coatings</a></td><td data-l="Sessions">2 of 7</td><td data-l="Questions">2</td><td data-l="Marks printed">25</td></tr>
+<tr><td data-l="Topic"><a href="#q-miller-indices">Miller indices</a></td><td data-l="Sessions">2 of 7</td><td data-l="Questions">2</td><td data-l="Marks printed">18</td></tr>
+<tr><td data-l="Topic"><a href="#q-ceramics-and-glass">Ceramics and glass</a></td><td data-l="Sessions">2 of 7</td><td data-l="Questions">2</td><td data-l="Marks printed">16</td></tr>
+<tr><td data-l="Topic"><a href="#q-carburizing-numericals">Carburizing numericals</a></td><td data-l="Sessions">2 of 7</td><td data-l="Questions">2</td><td data-l="Marks printed">12</td></tr>
+<tr><td data-l="Topic"><a href="#q-non-ferrous-metals">Non-ferrous metals</a></td><td data-l="Sessions">1 of 7</td><td data-l="Questions">1</td><td data-l="Marks printed">10</td></tr>
+</tbody>
+</table></div>
+</section><section class="sec"><h2 id="s-repeats">Repeated across sessions</h2>
+<p>29 questions were asked in two or more different exam months.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Question</th>
+<th>Marks</th>
+<th>Sessions</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Question"><a href="#PYQ-P13-1a">Crystal defects (P13-1a)</a></td><td data-l="Marks">10</td><td data-l="Sessions">May 2024, Dec 2024, Jul 2025, May 2026</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P10-4b">TTT diagram (P10-4b)</a></td><td data-l="Marks">10</td><td data-l="Sessions">Jul 2023, Dec 2023, Jul 2025</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P10-5a">Tensile test and stress-strain curve (P10-5a)</a></td><td data-l="Marks">10</td><td data-l="Sessions">Jul 2023, Dec 2023, Jul 2025</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P11-3b">Phase diagrams and lever rule (P11-3b)</a></td><td data-l="Marks">10</td><td data-l="Sessions">Jul 2023, Dec 2023, Jul 2025</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P13-2a">Steels and cast irons (P13-2a)</a></td><td data-l="Marks">10</td><td data-l="Sessions">May 2024, Jul 2025, May 2026</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P13-2b">Composites (P13-2b)</a></td><td data-l="Marks">10</td><td data-l="Sessions">May 2024, Dec 2024, May 2026</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P13-3a">Solid solutions (P13-3a)</a></td><td data-l="Marks">10</td><td data-l="Sessions">May 2024, Jul 2025, May 2026</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P13-3b">Solidification (P13-3b)</a></td><td data-l="Marks">10</td><td data-l="Sessions">Dec 2023, Jul 2025, May 2026</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P13-5b">Slip, twinning, fracture and creep (P13-5b)</a></td><td data-l="Marks">10</td><td data-l="Sessions">Dec 2023, Dec 2024, May 2026</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P12-4b">Hardness and impact testing (P12-4b)</a></td><td data-l="Marks">8</td><td data-l="Sessions">May 2024, Jul 2025, Dec 2025</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P05-5b">Slip, twinning, fracture and creep (P05-5b)</a></td><td data-l="Marks">10</td><td data-l="Sessions">Jul 2023, Dec 2023</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P06-3c">Iron-carbon diagram and steels (P06-3c)</a></td><td data-l="Marks">10</td><td data-l="Sessions">Jul 2023, Dec 2023</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P08-1b">Crystal defects (P08-1b)</a></td><td data-l="Marks">10</td><td data-l="Sessions">Dec 2023, May 2024</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P10-1a">Crystal structure and packing (P10-1a)</a></td><td data-l="Marks">10</td><td data-l="Sessions">May 2024, Jul 2025</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P11-1a">Crystal structure and packing (P11-1a)</a></td><td data-l="Marks">10</td><td data-l="Sessions">May 2024, Jul 2025</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P11-4a">Iron-carbon diagram and steels (P11-4a)</a></td><td data-l="Marks">10</td><td data-l="Sessions">Dec 2023, Jul 2025</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P11-5a">Tensile test and stress-strain curve (P11-5a)</a></td><td data-l="Marks">10</td><td data-l="Sessions">May 2024, Jul 2025</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P13-1b">Diffusion (P13-1b)</a></td><td data-l="Marks">10</td><td data-l="Sessions">Dec 2025, May 2026</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P13-4a">Iron-carbon diagram and steels (P13-4a)</a></td><td data-l="Marks">10</td><td data-l="Sessions">Jul 2025, May 2026</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P13-5a">Slip, twinning, fracture and creep (P13-5a)</a></td><td data-l="Marks">10</td><td data-l="Sessions">Jul 2025, May 2026</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P05-2a">Steels and cast irons (P05-2a)</a></td><td data-l="Marks">8</td><td data-l="Sessions">Jul 2023, Dec 2023</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P12-4c">Characterization and coatings (P12-4c)</a></td><td data-l="Marks">8</td><td data-l="Sessions">Dec 2024, Dec 2025</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P06-1d">Crystal structure and packing (P06-1d)</a></td><td data-l="Marks">7</td><td data-l="Sessions">Jul 2023, Dec 2023</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P06-2a">Composites (P06-2a)</a></td><td data-l="Marks">7</td><td data-l="Sessions">Jul 2023, Dec 2023</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P04-2b">Polymers (P04-2b)</a></td><td data-l="Marks">6</td><td data-l="Sessions">Jul 2023, Dec 2023</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P04-3b">Phase diagrams and lever rule (P04-3b)</a></td><td data-l="Marks">6</td><td data-l="Sessions">Jul 2023, Dec 2023</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P05-1c">Crystal defects (P05-1c)</a></td><td data-l="Marks">6</td><td data-l="Sessions">Jul 2023, Dec 2023</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P05-3b">Solid solutions (P05-3b)</a></td><td data-l="Marks">6</td><td data-l="Sessions">Jul 2023, Dec 2023</td></tr>
+<tr><td data-l="Question"><a href="#PYQ-P06-1c">Diffusion (P06-1c)</a></td><td data-l="Marks">6</td><td data-l="Sessions">Jul 2023, Dec 2023</td></tr>
+</tbody>
+</table></div>
+</section><section class="sec"><h2 id="s-marks">Questions by marks value</h2>
+<div class="sbars" role="group" aria-label="questions by marks value"><div class="sbar"><div class="sl">6 marks</div><div class="st"><i style="width:54.8%"></i></div><div class="sv">23</div></div><div class="sbar"><div class="sl">7 marks</div><div class="st"><i style="width:4.8%"></i></div><div class="sv">2</div></div><div class="sbar"><div class="sl">8 marks</div><div class="st"><i style="width:54.8%"></i></div><div class="sv">23</div></div><div class="sbar"><div class="sl">9 marks</div><div class="st"><i style="width:14.3%"></i></div><div class="sv">6</div></div><div class="sbar"><div class="sl">10 marks</div><div class="st"><i style="width:100.0%"></i></div><div class="sv">42</div></div></div>
+
+</section><section class="sec"><h2 id="s-papers">Paper by paper</h2>
+<p>Marks printed in each paper.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Paper</th>
+<th>Unit 1</th>
+<th>Unit 2</th>
+<th>Unit 3</th>
+<th>Unit 4</th>
+<th>Outside syllabus</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Paper">Jul 2023 UE19ME201</td><td data-l="Unit 1">20</td><td data-l="Unit 2">20</td><td data-l="Unit 3">40</td><td data-l="Unit 4">20</td><td data-l="Outside syllabus">0</td><td data-l="Total">100</td></tr>
+<tr><td data-l="Paper">Jul 2023 UE20ME201</td><td data-l="Unit 1">20</td><td data-l="Unit 2">20</td><td data-l="Unit 3">40</td><td data-l="Unit 4">20</td><td data-l="Outside syllabus">0</td><td data-l="Total">100</td></tr>
+<tr><td data-l="Paper">Jul 2023 UE21ME231A</td><td data-l="Unit 1">20</td><td data-l="Unit 2">20</td><td data-l="Unit 3">34</td><td data-l="Unit 4">10</td><td data-l="Outside syllabus">16</td><td data-l="Total">100</td></tr>
+<tr><td data-l="Paper">Dec 2023 UE20ME201</td><td data-l="Unit 1">20</td><td data-l="Unit 2">20</td><td data-l="Unit 3">40</td><td data-l="Unit 4">20</td><td data-l="Outside syllabus">0</td><td data-l="Total">100</td></tr>
+<tr><td data-l="Paper">Dec 2023 UE21ME231A</td><td data-l="Unit 1">20</td><td data-l="Unit 2">20</td><td data-l="Unit 3">40</td><td data-l="Unit 4">20</td><td data-l="Outside syllabus">0</td><td data-l="Total">100</td></tr>
+<tr><td data-l="Paper">Dec 2023 UE22ME231A</td><td data-l="Unit 1">25</td><td data-l="Unit 2">25</td><td data-l="Unit 3">25</td><td data-l="Unit 4">18</td><td data-l="Outside syllabus">7</td><td data-l="Total">100</td></tr>
+<tr><td data-l="Paper">May 2024 UE20ME201</td><td data-l="Unit 1">20</td><td data-l="Unit 2">20</td><td data-l="Unit 3">40</td><td data-l="Unit 4">20</td><td data-l="Outside syllabus">0</td><td data-l="Total">100</td></tr>
+<tr><td data-l="Paper">May 2024 UE21ME231A</td><td data-l="Unit 1">20</td><td data-l="Unit 2">20</td><td data-l="Unit 3">40</td><td data-l="Unit 4">20</td><td data-l="Outside syllabus">0</td><td data-l="Total">100</td></tr>
+<tr><td data-l="Paper">Dec 2024 UE23ME231A</td><td data-l="Unit 1">25</td><td data-l="Unit 2">25</td><td data-l="Unit 3">25</td><td data-l="Unit 4">25</td><td data-l="Outside syllabus">0</td><td data-l="Total">100</td></tr>
+<tr><td data-l="Paper">Jul 2025 UE19ME201</td><td data-l="Unit 1">20</td><td data-l="Unit 2">20</td><td data-l="Unit 3">40</td><td data-l="Unit 4">20</td><td data-l="Outside syllabus">0</td><td data-l="Total">100</td></tr>
+<tr><td data-l="Paper">Jul 2025 UE20ME201</td><td data-l="Unit 1">20</td><td data-l="Unit 2">20</td><td data-l="Unit 3">40</td><td data-l="Unit 4">20</td><td data-l="Outside syllabus">0</td><td data-l="Total">100</td></tr>
+<tr><td data-l="Paper">Dec 2025 UE24ME231A</td><td data-l="Unit 1">25</td><td data-l="Unit 2">25</td><td data-l="Unit 3">25</td><td data-l="Unit 4">25</td><td data-l="Outside syllabus">0</td><td data-l="Total">100</td></tr>
+<tr><td data-l="Paper">May 2026 UE20ME201</td><td data-l="Unit 1">20</td><td data-l="Unit 2">20</td><td data-l="Unit 3">40</td><td data-l="Unit 4">20</td><td data-l="Outside syllabus">0</td><td data-l="Total">100</td></tr>
+</tbody>
+</table></div>
+</section><section class="sec"><h2 id="s-questions">Full questions topic by topic</h2>
+<p>Every question in full. Topics with most marks first; inside a topic, lower marks first, then newest paper. A question asked in several papers appears once.</p>
+<div class="sub"><h3 id="q-iron-carbon-diagram-and-steels">Iron-carbon diagram and steels (Unit 3)</h3>
+<section class="q" id="PYQ-P03-4a">
+<div class="qhead"><span class="id">PYQ-P03-4a</span><span class="mk">6 marks</span><span class="src">Asked once: Jul 2023 UE21ME231A Q4.a (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P03-4a.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.a as printed in the Jul 2023 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P03-4a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P12-3b">
+<div class="qhead"><span class="id">PYQ-P12-3b</span><span class="mk">8 marks</span><span class="src">Asked once: Dec 2025 UE24ME231A Q3.b (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P12-3b.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.b as printed in the Dec 2025 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P12-3b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P09-3b">
+<div class="qhead"><span class="id">PYQ-P09-3b</span><span class="mk">9 marks</span><span class="src">Asked once: Dec 2024 UE23ME231A Q3.b (9m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P09-3b.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.b as printed in the Dec 2024 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P09-3b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P13-4a">
+<div class="qhead"><span class="id">PYQ-P13-4a</span><span class="mk">10 marks</span><span class="src">Asked 2 times: May 2026 UE20ME201 Q4.a (10m); Jul 2025 UE19ME201 Q4.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P13-4a.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.a as printed in the May 2026 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P13-4a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P11-4a">
+<div class="qhead"><span class="id">PYQ-P11-4a</span><span class="mk">10 marks</span><span class="src">Asked 2 times: Jul 2025 UE20ME201 Q4.a (10m); Dec 2023 UE20ME201 Q4.b (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P11-4a.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.a as printed in the Jul 2025 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P11-4a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P08-4a">
+<div class="qhead"><span class="id">PYQ-P08-4a</span><span class="mk">10 marks</span><span class="src">Asked once: May 2024 UE21ME231A Q4.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P08-4a.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.a as printed in the May 2024 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P08-4a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P08-4b">
+<div class="qhead"><span class="id">PYQ-P08-4b</span><span class="mk">10 marks</span><span class="src">Asked once: May 2024 UE21ME231A Q4.b (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P08-4b.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.b as printed in the May 2024 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P08-4b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P07-4a">
+<div class="qhead"><span class="id">PYQ-P07-4a</span><span class="mk">10 marks</span><span class="src">Asked once: May 2024 UE20ME201 Q4.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P07-4a.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.a as printed in the May 2024 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P07-4a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P06-3c">
+<div class="qhead"><span class="id">PYQ-P06-3c</span><span class="mk">10 marks</span><span class="src">Asked 4 times: Dec 2023 UE22ME231A Q3.c (10m); Dec 2023 UE21ME231A Q4.a (10m); Jul 2023 UE20ME201 Q4.c (8m); Jul 2023 UE19ME201 Q4.c (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P06-3c.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.c as printed in the Dec 2023 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P06-3c">Solution</a></p>
+</section>
+
+</div><div class="sub"><h3 id="q-crystal-defects">Crystal defects (Unit 1)</h3>
+<section class="q" id="PYQ-P05-1b">
+<div class="qhead"><span class="id">PYQ-P05-1b</span><span class="mk">6 marks</span><span class="src">Asked once: Dec 2023 UE21ME231A Q1.b (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P05-1b.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 1.b as printed in the Dec 2023 paper"></p></div>
+<p><a href="PYQ_Unit-1.html#PYQ-P05-1b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P05-1c">
+<div class="qhead"><span class="id">PYQ-P05-1c</span><span class="mk">6 marks</span><span class="src">Asked 3 times: Dec 2023 UE21ME231A Q1.c (6m); Dec 2023 UE20ME201 Q1.a (6m); Jul 2023 UE20ME201 Q1.a (6m) - the Jul 2023 UE20 paper prints point dislocation; read as point defects</span></div>
+<div class="qtext"><p><img src="pyq-img/P05-1c.png" width="672" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 1.c as printed in the Dec 2023 paper"></p></div>
+<p><a href="PYQ_Unit-1.html#PYQ-P05-1c">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P01-1a">
+<div class="qhead"><span class="id">PYQ-P01-1a</span><span class="mk">6 marks</span><span class="src">Asked once: Jul 2023 UE19ME201 Q1.a (6m) - the paper says surface dislocation; answered as surface defects</span></div>
+<div class="qtext"><p><img src="pyq-img/P01-1a.png" width="679" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 1.a as printed in the Jul 2023 paper"></p></div>
+<p><a href="PYQ_Unit-1.html#PYQ-P01-1a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P12-1a">
+<div class="qhead"><span class="id">PYQ-P12-1a</span><span class="mk">8 marks</span><span class="src">Asked once: Dec 2025 UE24ME231A Q1.a (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P12-1a.png" width="695" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 1.a as printed in the Dec 2025 paper"></p></div>
+<p><a href="PYQ_Unit-1.html#PYQ-P12-1a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P03-1c">
+<div class="qhead"><span class="id">PYQ-P03-1c</span><span class="mk">8 marks</span><span class="src">Asked once: Jul 2023 UE21ME231A Q1.c (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P03-1c.png" width="679" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 1.c as printed in the Jul 2023 paper"></p></div>
+<p><a href="PYQ_Unit-1.html#PYQ-P03-1c">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P13-1a">
+<div class="qhead"><span class="id">PYQ-P13-1a</span><span class="mk">10 marks</span><span class="src">Asked 4 times: May 2026 UE20ME201 Q1.a (10m); Jul 2025 UE19ME201 Q1.b (10m); Dec 2024 UE23ME231A Q1.a (8m); May 2024 UE20ME201 Q1.b (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P13-1a.png" width="695" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 1.a as printed in the May 2026 paper"></p></div>
+<p><a href="PYQ_Unit-1.html#PYQ-P13-1a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P11-1b">
+<div class="qhead"><span class="id">PYQ-P11-1b</span><span class="mk">10 marks</span><span class="src">Asked once: Jul 2025 UE20ME201 Q1.b (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P11-1b.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 1.b as printed in the Jul 2025 paper"></p></div>
+<p><a href="PYQ_Unit-1.html#PYQ-P11-1b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P08-1b">
+<div class="qhead"><span class="id">PYQ-P08-1b</span><span class="mk">10 marks</span><span class="src">Asked 2 times: May 2024 UE21ME231A Q1.b (10m); Dec 2023 UE22ME231A Q1.a (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P08-1b.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 1.b as printed in the May 2024 paper"></p></div>
+<p><a href="PYQ_Unit-1.html#PYQ-P08-1b">Solution</a></p>
+</section>
+
+</div><div class="sub"><h3 id="q-phase-diagrams-and-lever-rule">Phase diagrams and lever rule (Unit 3)</h3>
+<section class="q" id="PYQ-P04-3b">
+<div class="qhead"><span class="id">PYQ-P04-3b</span><span class="mk">6 marks</span><span class="src">Asked 3 times: Dec 2023 UE20ME201 Q3.b (6m); Jul 2023 UE20ME201 Q3.a (6m); Jul 2023 UE19ME201 Q3.a (6m) - read from the copper-silver figure in the Unit 3 slides</span></div>
+<div class="qtext"><p><img src="pyq-img/P04-3b.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.b as printed in the Dec 2023 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P04-3b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P12-3a">
+<div class="qhead"><span class="id">PYQ-P12-3a</span><span class="mk">8 marks</span><span class="src">Asked once: Dec 2025 UE24ME231A Q3.a (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P12-3a.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.a as printed in the Dec 2025 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P12-3a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P05-3a">
+<div class="qhead"><span class="id">PYQ-P05-3a</span><span class="mk">8 marks</span><span class="src">Asked once: Dec 2023 UE21ME231A Q3.a (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P05-3a.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.a as printed in the Dec 2023 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P05-3a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P03-3c">
+<div class="qhead"><span class="id">PYQ-P03-3c</span><span class="mk">8 marks</span><span class="src">Asked once: Jul 2023 UE21ME231A Q3.c (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P03-3c.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.c as printed in the Jul 2023 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P03-3c">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P11-3b">
+<div class="qhead"><span class="id">PYQ-P11-3b</span><span class="mk">10 marks</span><span class="src">Asked 5 times: Jul 2025 UE20ME201 Q3.b (10m); Dec 2023 UE22ME231A Q3.a (7m); Dec 2023 UE20ME201 Q3.c (8m); Jul 2023 UE20ME201 Q3.c (8m); Jul 2023 UE19ME201 Q3.c (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P11-3b.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.b as printed in the Jul 2025 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P11-3b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P08-3b">
+<div class="qhead"><span class="id">PYQ-P08-3b</span><span class="mk">10 marks</span><span class="src">Asked 2 times: May 2024 UE21ME231A Q3.b (10m); May 2024 UE20ME201 Q3.b (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P08-3b.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.b as printed in the May 2024 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P08-3b">Solution</a></p>
+</section>
+
+</div><div class="sub"><h3 id="q-tensile-test-and-stress-strain-curve">Tensile test and stress-strain curve (Unit 4)</h3>
+<section class="q" id="PYQ-P02-5c">
+<div class="qhead"><span class="id">PYQ-P02-5c</span><span class="mk">8 marks</span><span class="src">Asked once: Jul 2023 UE20ME201 Q5.c (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P02-5c.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.c as printed in the Jul 2023 paper"></p></div>
+<p><a href="PYQ_Unit-4.html#PYQ-P02-5c">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P12-4a">
+<div class="qhead"><span class="id">PYQ-P12-4a</span><span class="mk">9 marks</span><span class="src">Asked once: Dec 2025 UE24ME231A Q4.a (9m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P12-4a.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.a as printed in the Dec 2025 paper"></p></div>
+<p><a href="PYQ_Unit-4.html#PYQ-P12-4a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P11-5a">
+<div class="qhead"><span class="id">PYQ-P11-5a</span><span class="mk">10 marks</span><span class="src">Asked 2 times: Jul 2025 UE20ME201 Q5.a (10m); May 2024 UE21ME231A Q5.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P11-5a.png" width="675" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.a as printed in the Jul 2025 paper"></p></div>
+<p><a href="PYQ_Unit-4.html#PYQ-P11-5a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P10-5a">
+<div class="qhead"><span class="id">PYQ-P10-5a</span><span class="mk">10 marks</span><span class="src">Asked 3 times: Jul 2025 UE19ME201 Q5.a (10m); Dec 2023 UE20ME201 Q5.b (10m); Jul 2023 UE19ME201 Q5.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P10-5a.png" width="675" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.a as printed in the Jul 2025 paper"></p></div>
+<p><a href="PYQ_Unit-4.html#PYQ-P10-5a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P07-5a">
+<div class="qhead"><span class="id">PYQ-P07-5a</span><span class="mk">10 marks</span><span class="src">Asked once: May 2024 UE20ME201 Q5.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P07-5a.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.a as printed in the May 2024 paper"></p></div>
+<p><a href="PYQ_Unit-4.html#PYQ-P07-5a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P06-4c">
+<div class="qhead"><span class="id">PYQ-P06-4c</span><span class="mk">10 marks</span><span class="src">Asked once: Dec 2023 UE22ME231A Q4.c (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P06-4c.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.c as printed in the Dec 2023 paper"></p></div>
+<p><a href="PYQ_Unit-4.html#PYQ-P06-4c">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P05-5a">
+<div class="qhead"><span class="id">PYQ-P05-5a</span><span class="mk">10 marks</span><span class="src">Asked once: Dec 2023 UE21ME231A Q5.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P05-5a.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.a as printed in the Dec 2023 paper"></p></div>
+<p><a href="PYQ_Unit-4.html#PYQ-P05-5a">Solution</a></p>
+</section>
+
+</div><div class="sub"><h3 id="q-slip-twinning-fracture-and-creep">Slip, twinning, fracture and creep (Unit 4)</h3>
+<section class="q" id="PYQ-P02-5a">
+<div class="qhead"><span class="id">PYQ-P02-5a</span><span class="mk">6 marks</span><span class="src">Asked once: Jul 2023 UE20ME201 Q5.a (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P02-5a.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.a as printed in the Jul 2023 paper"></p></div>
+<p><a href="PYQ_Unit-4.html#PYQ-P02-5a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P13-5a">
+<div class="qhead"><span class="id">PYQ-P13-5a</span><span class="mk">10 marks</span><span class="src">Asked 2 times: May 2026 UE20ME201 Q5.a (10m); Jul 2025 UE19ME201 Q5.b (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P13-5a.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.a as printed in the May 2026 paper"></p></div>
+<p><a href="PYQ_Unit-4.html#PYQ-P13-5a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P13-5b">
+<div class="qhead"><span class="id">PYQ-P13-5b</span><span class="mk">10 marks</span><span class="src">Asked 3 times: May 2026 UE20ME201 Q5.b (10m); Dec 2024 UE23ME231A Q4.a (8m); Dec 2023 UE22ME231A Q4.b (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P13-5b.png" width="675" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.b as printed in the May 2026 paper"></p></div>
+<p><a href="PYQ_Unit-4.html#PYQ-P13-5b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P05-5b">
+<div class="qhead"><span class="id">PYQ-P05-5b</span><span class="mk">10 marks</span><span class="src">Asked 2 times: Dec 2023 UE21ME231A Q5.b (10m); Jul 2023 UE21ME231A Q5.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P05-5b.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.b as printed in the Dec 2023 paper"></p></div>
+<p><a href="PYQ_Unit-4.html#PYQ-P05-5b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P04-5a">
+<div class="qhead"><span class="id">PYQ-P04-5a</span><span class="mk">10 marks</span><span class="src">Asked once: Dec 2023 UE20ME201 Q5.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P04-5a.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.a as printed in the Dec 2023 paper"></p></div>
+<p><a href="PYQ_Unit-4.html#PYQ-P04-5a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P01-5b">
+<div class="qhead"><span class="id">PYQ-P01-5b</span><span class="mk">10 marks</span><span class="src">Asked once: Jul 2023 UE19ME201 Q5.b (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P01-5b.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.b as printed in the Jul 2023 paper"></p></div>
+<p><a href="PYQ_Unit-4.html#PYQ-P01-5b">Solution</a></p>
+</section>
+
+</div><div class="sub"><h3 id="q-steels-and-cast-irons">Steels and cast irons (Unit 2)</h3>
+<section class="q" id="PYQ-P09-2a">
+<div class="qhead"><span class="id">PYQ-P09-2a</span><span class="mk">8 marks</span><span class="src">Asked once: Dec 2024 UE23ME231A Q2.a (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P09-2a.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 2.a as printed in the Dec 2024 paper"></p></div>
+<p><a href="PYQ_Unit-2.html#PYQ-P09-2a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P05-2a">
+<div class="qhead"><span class="id">PYQ-P05-2a</span><span class="mk">8 marks</span><span class="src">Asked 4 times: Dec 2023 UE21ME231A Q2.a (8m); Dec 2023 UE20ME201 Q2.c (8m); Jul 2023 UE20ME201 Q2.b (10m); Jul 2023 UE19ME201 Q2.b (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P05-2a.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 2.a as printed in the Dec 2023 paper"></p></div>
+<p><a href="PYQ_Unit-2.html#PYQ-P05-2a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P12-2a">
+<div class="qhead"><span class="id">PYQ-P12-2a</span><span class="mk">9 marks</span><span class="src">Asked once: Dec 2025 UE24ME231A Q2.a (9m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P12-2a.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 2.a as printed in the Dec 2025 paper"></p></div>
+<p><a href="PYQ_Unit-2.html#PYQ-P12-2a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P13-2a">
+<div class="qhead"><span class="id">PYQ-P13-2a</span><span class="mk">10 marks</span><span class="src">Asked 3 times: May 2026 UE20ME201 Q2.a (10m); Jul 2025 UE19ME201 Q2.a (10m); May 2024 UE20ME201 Q2.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P13-2a.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 2.a as printed in the May 2026 paper"></p></div>
+<p><a href="PYQ_Unit-2.html#PYQ-P13-2a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P11-2a">
+<div class="qhead"><span class="id">PYQ-P11-2a</span><span class="mk">10 marks</span><span class="src">Asked once: Jul 2025 UE20ME201 Q2.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P11-2a.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 2.a as printed in the Jul 2025 paper"></p></div>
+<p><a href="PYQ_Unit-2.html#PYQ-P11-2a">Solution</a></p>
+</section>
+
+</div><div class="sub"><h3 id="q-crystal-structure-and-packing">Crystal structure and packing (Unit 1)</h3>
+<section class="q" id="PYQ-P03-1b">
+<div class="qhead"><span class="id">PYQ-P03-1b</span><span class="mk">6 marks</span><span class="src">Asked once: Jul 2023 UE21ME231A Q1.b (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P03-1b.png" width="679" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 1.b as printed in the Jul 2023 paper"></p></div>
+<p><a href="PYQ_Unit-1.html#PYQ-P03-1b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P06-1d">
+<div class="qhead"><span class="id">PYQ-P06-1d</span><span class="mk">7 marks</span><span class="src">Asked 5 times: Dec 2023 UE22ME231A Q1.d (7m); Dec 2023 UE21ME231A Q1.a (8m); Dec 2023 UE20ME201 Q1.c (8m); Jul 2023 UE20ME201 Q1.c (8m); Jul 2023 UE19ME201 Q1.c (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P06-1d.png" width="672" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 1.d as printed in the Dec 2023 paper"></p></div>
+<p><a href="PYQ_Unit-1.html#PYQ-P06-1d">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P11-1a">
+<div class="qhead"><span class="id">PYQ-P11-1a</span><span class="mk">10 marks</span><span class="src">Asked 2 times: Jul 2025 UE20ME201 Q1.a (10m); May 2024 UE20ME201 Q1.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P11-1a.png" width="695" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 1.a as printed in the Jul 2025 paper"></p></div>
+<p><a href="PYQ_Unit-1.html#PYQ-P11-1a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P10-1a">
+<div class="qhead"><span class="id">PYQ-P10-1a</span><span class="mk">10 marks</span><span class="src">Asked 2 times: Jul 2025 UE19ME201 Q1.a (10m); May 2024 UE21ME231A Q1.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P10-1a.png" width="695" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 1.a as printed in the Jul 2025 paper"></p></div>
+<p><a href="PYQ_Unit-1.html#PYQ-P10-1a">Solution</a></p>
+</section>
+
+</div><div class="sub"><h3 id="q-solid-solutions">Solid solutions (Unit 3)</h3>
+<section class="q" id="PYQ-P05-3b">
+<div class="qhead"><span class="id">PYQ-P05-3b</span><span class="mk">6 marks</span><span class="src">Asked 3 times: Dec 2023 UE21ME231A Q3.b (6m); Dec 2023 UE20ME201 Q3.a (6m); Jul 2023 UE19ME201 Q3.b (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P05-3b.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.b as printed in the Dec 2023 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P05-3b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P03-3b">
+<div class="qhead"><span class="id">PYQ-P03-3b</span><span class="mk">6 marks</span><span class="src">Asked 2 times: Jul 2023 UE21ME231A Q3.b (6m); Jul 2023 UE20ME201 Q3.b (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P03-3b.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.b as printed in the Jul 2023 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P03-3b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P13-3a">
+<div class="qhead"><span class="id">PYQ-P13-3a</span><span class="mk">10 marks</span><span class="src">Asked 3 times: May 2026 UE20ME201 Q3.a (10m); Jul 2025 UE19ME201 Q3.a (10m); May 2024 UE21ME231A Q3.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P13-3a.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.a as printed in the May 2026 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P13-3a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P07-3a">
+<div class="qhead"><span class="id">PYQ-P07-3a</span><span class="mk">10 marks</span><span class="src">Asked once: May 2024 UE20ME201 Q3.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P07-3a.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.a as printed in the May 2024 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P07-3a">Solution</a></p>
+</section>
+
+</div><div class="sub"><h3 id="q-composites">Composites (Unit 2)</h3>
+<section class="q" id="PYQ-P06-2a">
+<div class="qhead"><span class="id">PYQ-P06-2a</span><span class="mk">7 marks</span><span class="src">Asked 3 times: Dec 2023 UE22ME231A Q2.a (7m); Dec 2023 UE21ME231A Q2.c (6m); Jul 2023 UE21ME231A Q2.a (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P06-2a.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 2.a as printed in the Dec 2023 paper"></p></div>
+<p><a href="PYQ_Unit-2.html#PYQ-P06-2a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P12-2b">
+<div class="qhead"><span class="id">PYQ-P12-2b</span><span class="mk">8 marks</span><span class="src">Asked once: Dec 2025 UE24ME231A Q2.b (8m) - the course gives factors controlling the fibre contribution; used here for the manufacturing factors</span></div>
+<div class="qtext"><p><img src="pyq-img/P12-2b.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 2.b as printed in the Dec 2025 paper"></p></div>
+<p><a href="PYQ_Unit-2.html#PYQ-P12-2b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P13-2b">
+<div class="qhead"><span class="id">PYQ-P13-2b</span><span class="mk">10 marks</span><span class="src">Asked 3 times: May 2026 UE20ME201 Q2.b (10m); Dec 2024 UE23ME231A Q2.c (9m); May 2024 UE20ME201 Q2.b (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P13-2b.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 2.b as printed in the May 2026 paper"></p></div>
+<p><a href="PYQ_Unit-2.html#PYQ-P13-2b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P10-2b">
+<div class="qhead"><span class="id">PYQ-P10-2b</span><span class="mk">10 marks</span><span class="src">Asked once: Jul 2025 UE19ME201 Q2.b (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P10-2b.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 2.b as printed in the Jul 2025 paper"></p></div>
+<p><a href="PYQ_Unit-2.html#PYQ-P10-2b">Solution</a></p>
+</section>
+
+</div><div class="sub"><h3 id="q-material-applications">Material applications (Unit 2)</h3>
+<section class="q" id="PYQ-P05-2b">
+<div class="qhead"><span class="id">PYQ-P05-2b</span><span class="mk">6 marks</span><span class="src">Asked once: Dec 2023 UE21ME231A Q2.b (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P05-2b.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 2.b as printed in the Dec 2023 paper"></p></div>
+<p><a href="PYQ_Unit-2.html#PYQ-P05-2b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P04-2a">
+<div class="qhead"><span class="id">PYQ-P04-2a</span><span class="mk">6 marks</span><span class="src">Asked once: Dec 2023 UE20ME201 Q2.a (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P04-2a.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 2.a as printed in the Dec 2023 paper"></p></div>
+<p><a href="PYQ_Unit-2.html#PYQ-P04-2a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P03-2c">
+<div class="qhead"><span class="id">PYQ-P03-2c</span><span class="mk">8 marks</span><span class="src">Asked once: Jul 2023 UE21ME231A Q2.c (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P03-2c.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 2.c as printed in the Jul 2023 paper"></p></div>
+<p><a href="PYQ_Unit-2.html#PYQ-P03-2c">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P01-2c">
+<div class="qhead"><span class="id">PYQ-P01-2c</span><span class="mk">8 marks</span><span class="src">Asked once: Jul 2023 UE19ME201 Q2.c (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P01-2c.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 2.c as printed in the Jul 2023 paper"></p></div>
+<p><a href="PYQ_Unit-2.html#PYQ-P01-2c">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P11-2b">
+<div class="qhead"><span class="id">PYQ-P11-2b</span><span class="mk">10 marks</span><span class="src">Asked once: Jul 2025 UE20ME201 Q2.b (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P11-2b.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 2.b as printed in the Jul 2025 paper"></p></div>
+<p><a href="PYQ_Unit-2.html#PYQ-P11-2b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P06-2c">
+<div class="qhead"><span class="id">PYQ-P06-2c</span><span class="mk">10 marks</span><span class="src">Asked once: Dec 2023 UE22ME231A Q2.c (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P06-2c.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 2.c as printed in the Dec 2023 paper"></p></div>
+<p><a href="PYQ_Unit-2.html#PYQ-P06-2c">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P02-2a">
+<div class="qhead"><span class="id">PYQ-P02-2a</span><span class="mk">10 marks</span><span class="src">Asked once: Jul 2023 UE20ME201 Q2.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P02-2a.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 2.a as printed in the Jul 2023 paper"></p></div>
+<p><a href="PYQ_Unit-2.html#PYQ-P02-2a">Solution</a></p>
+</section>
+
+</div><div class="sub"><h3 id="q-diffusion">Diffusion (Unit 1)</h3>
+<section class="q" id="PYQ-P06-1c">
+<div class="qhead"><span class="id">PYQ-P06-1c</span><span class="mk">6 marks</span><span class="src">Asked 2 times: Dec 2023 UE22ME231A Q1.c (6m); Jul 2023 UE20ME201 Q1.b (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P06-1c.png" width="672" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 1.c as printed in the Dec 2023 paper"></p></div>
+<p><a href="PYQ_Unit-1.html#PYQ-P06-1c">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P04-1b">
+<div class="qhead"><span class="id">PYQ-P04-1b</span><span class="mk">6 marks</span><span class="src">Asked once: Dec 2023 UE20ME201 Q1.b (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P04-1b.png" width="672" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 1.b as printed in the Dec 2023 paper"></p></div>
+<p><a href="PYQ_Unit-1.html#PYQ-P04-1b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P01-1b">
+<div class="qhead"><span class="id">PYQ-P01-1b</span><span class="mk">6 marks</span><span class="src">Asked once: Jul 2023 UE19ME201 Q1.b (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P01-1b.png" width="679" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 1.b as printed in the Jul 2023 paper"></p></div>
+<p><a href="PYQ_Unit-1.html#PYQ-P01-1b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P09-1b">
+<div class="qhead"><span class="id">PYQ-P09-1b</span><span class="mk">8 marks</span><span class="src">Asked once: Dec 2024 UE23ME231A Q1.b (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P09-1b.png" width="672" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 1.b as printed in the Dec 2024 paper"></p></div>
+<p><a href="PYQ_Unit-1.html#PYQ-P09-1b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P13-1b">
+<div class="qhead"><span class="id">PYQ-P13-1b</span><span class="mk">10 marks</span><span class="src">Asked 2 times: May 2026 UE20ME201 Q1.b (10m); Dec 2025 UE24ME231A Q1.b (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P13-1b.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 1.b as printed in the May 2026 paper"></p></div>
+<p><a href="PYQ_Unit-1.html#PYQ-P13-1b">Solution</a></p>
+</section>
+
+</div><div class="sub"><h3 id="q-ttt-diagram">TTT diagram (Unit 3)</h3>
+<section class="q" id="PYQ-P02-4b">
+<div class="qhead"><span class="id">PYQ-P02-4b</span><span class="mk">6 marks</span><span class="src">Asked once: Jul 2023 UE20ME201 Q4.b (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P02-4b.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.b as printed in the Jul 2023 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P02-4b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P03-4c">
+<div class="qhead"><span class="id">PYQ-P03-4c</span><span class="mk">8 marks</span><span class="src">Asked once: Jul 2023 UE21ME231A Q4.c (8m) - check with faculty: the slides and notes draw the TTT diagram for one composition only and give no separate hypo or hyper eutectoid curves</span></div>
+<div class="qtext"><p><img src="pyq-img/P03-4c.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.c as printed in the Jul 2023 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P03-4c">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P11-4b">
+<div class="qhead"><span class="id">PYQ-P11-4b</span><span class="mk">10 marks</span><span class="src">Asked once: Jul 2025 UE20ME201 Q4.b (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P11-4b.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.b as printed in the Jul 2025 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P11-4b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P10-4b">
+<div class="qhead"><span class="id">PYQ-P10-4b</span><span class="mk">10 marks</span><span class="src">Asked 3 times: Jul 2025 UE19ME201 Q4.b (10m); Dec 2023 UE21ME231A Q4.b (10m); Jul 2023 UE19ME201 Q4.a (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P10-4b.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.b as printed in the Jul 2025 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P10-4b">Solution</a></p>
+</section>
+
+</div><div class="sub"><h3 id="q-hardness-and-impact-testing">Hardness and impact testing (Unit 4)</h3>
+<section class="q" id="PYQ-P02-5b">
+<div class="qhead"><span class="id">PYQ-P02-5b</span><span class="mk">6 marks</span><span class="src">Asked once: Jul 2023 UE20ME201 Q5.b (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P02-5b.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.b as printed in the Jul 2023 paper"></p></div>
+<p><a href="PYQ_Unit-4.html#PYQ-P02-5b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P12-4b">
+<div class="qhead"><span class="id">PYQ-P12-4b</span><span class="mk">8 marks</span><span class="src">Asked 3 times: Dec 2025 UE24ME231A Q4.b (8m); Jul 2025 UE20ME201 Q5.b (10m); May 2024 UE20ME201 Q5.b (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P12-4b.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.b as printed in the Dec 2025 paper"></p></div>
+<p><a href="PYQ_Unit-4.html#PYQ-P12-4b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P08-5b">
+<div class="qhead"><span class="id">PYQ-P08-5b</span><span class="mk">10 marks</span><span class="src">Asked once: May 2024 UE21ME231A Q5.b (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P08-5b.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.b as printed in the May 2024 paper"></p></div>
+<p><a href="PYQ_Unit-4.html#PYQ-P08-5b">Solution</a></p>
+</section>
+
+</div><div class="sub"><h3 id="q-heat-treatment">Heat treatment (Unit 3)</h3>
+<section class="q" id="PYQ-P01-4b">
+<div class="qhead"><span class="id">PYQ-P01-4b</span><span class="mk">6 marks</span><span class="src">Asked once: Jul 2023 UE19ME201 Q4.b (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P01-4b.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.b as printed in the Jul 2023 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P01-4b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P09-3c">
+<div class="qhead"><span class="id">PYQ-P09-3c</span><span class="mk">8 marks</span><span class="src">Asked once: Dec 2024 UE23ME231A Q3.c (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P09-3c.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.c as printed in the Dec 2024 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P09-3c">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P13-4b">
+<div class="qhead"><span class="id">PYQ-P13-4b</span><span class="mk">10 marks</span><span class="src">Asked once: May 2026 UE20ME201 Q4.b (10m) - the paper prints Heat Transfer processes; read as heat treatment</span></div>
+<div class="qtext"><p><img src="pyq-img/P13-4b.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.b as printed in the May 2026 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P13-4b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P07-4b">
+<div class="qhead"><span class="id">PYQ-P07-4b</span><span class="mk">10 marks</span><span class="src">Asked once: May 2024 UE20ME201 Q4.b (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P07-4b.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.b as printed in the May 2024 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P07-4b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P04-4a">
+<div class="qhead"><span class="id">PYQ-P04-4a</span><span class="mk">10 marks</span><span class="src">Asked once: Dec 2023 UE20ME201 Q4.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P04-4a.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.a as printed in the Dec 2023 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P04-4a">Solution</a></p>
+</section>
+
+</div><div class="sub"><h3 id="q-solidification">Solidification (Unit 3)</h3>
+<section class="q" id="PYQ-P09-3a">
+<div class="qhead"><span class="id">PYQ-P09-3a</span><span class="mk">8 marks</span><span class="src">Asked once: Dec 2024 UE23ME231A Q3.a (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P09-3a.png" width="674" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.a as printed in the Dec 2024 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P09-3a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P13-3b">
+<div class="qhead"><span class="id">PYQ-P13-3b</span><span class="mk">10 marks</span><span class="src">Asked 4 times: May 2026 UE20ME201 Q3.b (10m); Jul 2025 UE20ME201 Q3.a (10m); Jul 2025 UE19ME201 Q3.b (10m); Dec 2023 UE21ME231A Q3.c (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P13-3b.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.b as printed in the May 2026 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P13-3b">Solution</a></p>
+</section>
+
+</div><div class="sub"><h3 id="q-polymers">Polymers (Unit 2)</h3>
+<section class="q" id="PYQ-P04-2b">
+<div class="qhead"><span class="id">PYQ-P04-2b</span><span class="mk">6 marks</span><span class="src">Asked 2 times: Dec 2023 UE20ME201 Q2.b (6m); Jul 2023 UE21ME231A Q2.b (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P04-2b.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 2.b as printed in the Dec 2023 paper"></p></div>
+<p><a href="PYQ_Unit-2.html#PYQ-P04-2b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P01-2a">
+<div class="qhead"><span class="id">PYQ-P01-2a</span><span class="mk">6 marks</span><span class="src">Asked once: Jul 2023 UE19ME201 Q2.a (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P01-2a.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 2.a as printed in the Jul 2023 paper"></p></div>
+<p><a href="PYQ_Unit-2.html#PYQ-P01-2a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P06-2b">
+<div class="qhead"><span class="id">PYQ-P06-2b</span><span class="mk">8 marks</span><span class="src">Asked once: Dec 2023 UE22ME231A Q2.b (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P06-2b.png" width="674" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 2.b as printed in the Dec 2023 paper"></p></div>
+<p><a href="PYQ_Unit-2.html#PYQ-P06-2b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P08-2b">
+<div class="qhead"><span class="id">PYQ-P08-2b</span><span class="mk">10 marks</span><span class="src">Asked once: May 2024 UE21ME231A Q2.b (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P08-2b.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 2.b as printed in the May 2024 paper"></p></div>
+<p><a href="PYQ_Unit-2.html#PYQ-P08-2b">Solution</a></p>
+</section>
+
+</div><div class="sub"><h3 id="q-surface-hardening">Surface hardening (Unit 3)</h3>
+<section class="q" id="PYQ-P03-4b">
+<div class="qhead"><span class="id">PYQ-P03-4b</span><span class="mk">6 marks</span><span class="src">Asked once: Jul 2023 UE21ME231A Q4.b (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P03-4b.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.b as printed in the Jul 2023 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P03-4b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P02-4a">
+<div class="qhead"><span class="id">PYQ-P02-4a</span><span class="mk">6 marks</span><span class="src">Asked once: Jul 2023 UE20ME201 Q4.a (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P02-4a.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.a as printed in the Jul 2023 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P02-4a">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P06-3b">
+<div class="qhead"><span class="id">PYQ-P06-3b</span><span class="mk">8 marks</span><span class="src">Asked once: Dec 2023 UE22ME231A Q3.b (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P06-3b.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.b as printed in the Dec 2023 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P06-3b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P12-3c">
+<div class="qhead"><span class="id">PYQ-P12-3c</span><span class="mk">9 marks</span><span class="src">Asked once: Dec 2025 UE24ME231A Q3.c (9m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P12-3c.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.c as printed in the Dec 2025 paper"></p></div>
+<p><a href="PYQ_Unit-3.html#PYQ-P12-3c">Solution</a></p>
+</section>
+
+</div><div class="sub"><h3 id="q-characterization-and-coatings">Characterization and coatings (Unit 4)</h3>
+<section class="q" id="PYQ-P12-4c">
+<div class="qhead"><span class="id">PYQ-P12-4c</span><span class="mk">8 marks</span><span class="src">Asked 2 times: Dec 2025 UE24ME231A Q4.c (8m); Dec 2024 UE23ME231A Q4.b (9m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P12-4c.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.c as printed in the Dec 2025 paper"></p></div>
+<p><a href="PYQ_Unit-4.html#PYQ-P12-4c">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P09-4c">
+<div class="qhead"><span class="id">PYQ-P09-4c</span><span class="mk">8 marks</span><span class="src">Asked once: Dec 2024 UE23ME231A Q4.c (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P09-4c.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.c as printed in the Dec 2024 paper"></p></div>
+<p><a href="PYQ_Unit-4.html#PYQ-P09-4c">Solution</a></p>
+</section>
+
+</div><div class="sub"><h3 id="q-miller-indices">Miller indices (Unit 1)</h3>
+<section class="q" id="PYQ-P12-1c">
+<div class="qhead"><span class="id">PYQ-P12-1c</span><span class="mk">9 marks</span><span class="src">Asked once: Dec 2025 UE24ME231A Q1.c (9m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P12-1c.png" width="674" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 1.c as printed in the Dec 2025 paper"></p></div>
+<p><a href="PYQ_Unit-1.html#PYQ-P12-1c">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P09-1c">
+<div class="qhead"><span class="id">PYQ-P09-1c</span><span class="mk">9 marks</span><span class="src">Asked once: Dec 2024 UE23ME231A Q1.c (9m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P09-1c.png" width="672" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 1.c as printed in the Dec 2024 paper"></p></div>
+<p><a href="PYQ_Unit-1.html#PYQ-P09-1c">Solution</a></p>
+</section>
+
+</div><div class="sub"><h3 id="q-ceramics-and-glass">Ceramics and glass (Unit 2)</h3>
+<section class="q" id="PYQ-P12-2c">
+<div class="qhead"><span class="id">PYQ-P12-2c</span><span class="mk">8 marks</span><span class="src">Asked once: Dec 2025 UE24ME231A Q2.c (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P12-2c.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 2.c as printed in the Dec 2025 paper"></p></div>
+<p><a href="PYQ_Unit-2.html#PYQ-P12-2c">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P09-2b">
+<div class="qhead"><span class="id">PYQ-P09-2b</span><span class="mk">8 marks</span><span class="src">Asked once: Dec 2024 UE23ME231A Q2.b (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P09-2b.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 2.b as printed in the Dec 2024 paper"></p></div>
+<p><a href="PYQ_Unit-2.html#PYQ-P09-2b">Solution</a></p>
+</section>
+
+</div><div class="sub"><h3 id="q-carburizing-numericals">Carburizing numericals (Unit 1)</h3>
+<section class="q" id="PYQ-P06-1b">
+<div class="qhead"><span class="id">PYQ-P06-1b</span><span class="mk">6 marks</span><span class="src">Asked once: Dec 2023 UE22ME231A Q1.b (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P06-1b.png" width="674" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 1.b as printed in the Dec 2023 paper"></p></div>
+<p><a href="PYQ_Unit-1.html#PYQ-P06-1b">Solution</a></p>
+</section>
+
+<section class="q" id="PYQ-P03-1a">
+<div class="qhead"><span class="id">PYQ-P03-1a</span><span class="mk">6 marks</span><span class="src">Asked once: Jul 2023 UE21ME231A Q1.a (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P03-1a.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 1.a as printed in the Jul 2023 paper"></p></div>
+<p><a href="PYQ_Unit-1.html#PYQ-P03-1a">Solution</a></p>
+</section>
+
+</div><div class="sub"><h3 id="q-non-ferrous-metals">Non-ferrous metals (Unit 2)</h3>
+<section class="q" id="PYQ-P08-2a">
+<div class="qhead"><span class="id">PYQ-P08-2a</span><span class="mk">10 marks</span><span class="src">Asked once: May 2024 UE21ME231A Q2.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P08-2a.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 2.a as printed in the May 2024 paper"></p></div>
+<p><a href="PYQ_Unit-2.html#PYQ-P08-2a">Solution</a></p>
+</section></div></section></main><a class="fab" href="#top">Top &uarr;</a></body></html>

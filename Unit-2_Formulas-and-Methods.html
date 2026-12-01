@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unit 2: Classification, Properties and Applications of Engineering Materials - Formula Sheet and Methods</title><style>
+:root{--u:#3b6fd4;--bg:#f6f6f3;--fg:#1d2125;--mut:#5d646d;--card:#ffffff;--soft:#f3f4f6;--line:#e2e4e8;--box:#f5f8fc;--boxl:#dce5f2;--ok:#eef6f0;--okl:#b9d9c3}
+@media (prefers-color-scheme:dark){:root{--bg:#17191d;--fg:#e3e5e8;--mut:#a2a9b2;--card:#1f2227;--soft:#262a30;--line:#33383f;--box:#1d2330;--boxl:#2f3b50;--ok:#1b2a21;--okl:#2f4a39}}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+[id]{scroll-margin-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ut:color-mix(in srgb,var(--u) 80%,#000000)}
+@media (prefers-color-scheme:dark){body{--ut:color-mix(in srgb,var(--u) 45%,#ffffff)}}
+main{max-width:880px;margin:0 auto;padding:16px 20px 96px}
+.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--u);display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.top a,.top .off{white-space:nowrap;color:var(--fg);text-decoration:none;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--line);background:var(--card)}
+.top a:hover{background:var(--soft)}
+.top a.on{background:var(--u);border-color:var(--u);color:#fff;font-weight:600}
+.top .off{color:var(--mut);opacity:.6;cursor:not-allowed}
+.top .sep{width:1px;align-self:stretch;background:var(--line);margin:2px 4px}
+h1{font-size:1.55em;line-height:1.3;margin:.6em 0 .15em;font-weight:700}
+h1+p{color:var(--mut);margin:0 0 10px}
+h2{font-size:1.28em;line-height:1.35;border-bottom:2px solid var(--u);padding-bottom:5px;margin:2.4em 0 .8em;font-weight:700}
+h3{font-size:1.08em;margin:1.8em 0 .55em;font-weight:700;color:var(--fg);padding-left:10px;border-left:4px solid var(--u)}
+a{color:var(--ut)}
+p{margin:.6em 0}
+ul,ol{padding-left:1.5em;margin:.55em 0}
+li{margin:.35em 0}
+strong,b{font-weight:650}
+code{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:.9em}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.jump a{border:1px solid var(--line);color:var(--fg);background:var(--soft);border-radius:999px;padding:5px 12px;font-size:14px;line-height:1.3;text-decoration:none}
+.jump a:hover{border-color:var(--u)}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 11px;vertical-align:top;text-align:left;overflow-wrap:break-word}
+th{background:var(--soft);font-weight:650}
+.box{background:var(--box);border:1px solid var(--boxl);border-radius:10px;margin:14px 0 16px;overflow:hidden}
+.frow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 18px;padding:10px 16px;border-top:1px solid var(--boxl);align-items:baseline}
+.frow:first-child{border-top:0}
+.frow.wide{grid-template-columns:minmax(0,1fr)}
+.flab{font-weight:650;font-size:14.5px;color:var(--fg)}
+.fml{min-width:0}
+.fml>p{margin:.2em 0}
+.fml math{font-size:1.12em}
+.fml math[display=block]{width:fit-content;max-width:100%;margin:2px 0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:20px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.qhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mut);margin-bottom:8px;line-height:1.4}
+.qhead .id{background:var(--soft);border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:1px 8px;font-weight:700}
+.qhead .mk{border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:0 8px;font-weight:600}
+.qtext>p:first-child{margin-top:0}
+.opts{list-style:none;padding:0;margin:10px 0 6px;display:grid;gap:6px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts li{margin:0;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.opts .ok{color:var(--mut);margin-right:2px}
+details{margin-top:10px}
+details>summary{cursor:pointer;font-weight:650;color:var(--fg);list-style:none;padding:4px 0;display:inline-flex;align-items:center;gap:8px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--u);border-bottom:2px solid var(--u);transform:rotate(-45deg)}
+details[open]>summary::before{transform:rotate(45deg)}
+.ans{border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.ans li{margin:.45em 0}
+math{font-size:1.07em}
+math:not([display=block]),mstyle[displaystyle=false]{math-style:normal}
+math:not([display=block]) munder,math:not([display=block]) munderover{math-style:compact}
+math[display=block]{overflow-x:auto;overflow-y:hidden;padding:6px 0;margin:4px 0}
+.mw{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}
+.texerr{color:#cf222e}
+.mw,math[display=block]{scrollbar-width:thin}
+menclose[notation~=box]{border:1.5px solid var(--okl);padding:4px 10px;border-radius:6px;background:var(--ok)}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px}
+.card{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:16px 18px;background:var(--card)}
+.card h2{margin:0 0 2px;font-size:1.2em;border:0;padding:0}
+.card p{color:var(--mut);margin:0 0 12px}
+.card a{display:block;margin:8px 0;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--fg);text-decoration:none;font-weight:600}
+.card a:hover{border-color:var(--c)}
+.fab{position:fixed;right:14px;bottom:14px;z-index:6;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.dm-w{display:block}.dm-n{display:none}
+.tsc{overflow-x:auto;scrollbar-width:thin;margin:14px 0}.tsc table{margin:0}
+table.t-alt{display:none;width:auto;min-width:60%}
+@media (max-width:1000px){table.t-wide.t10{display:none}table.t-alt.t10{display:table}}
+@media (max-width:700px){table.t-wide{display:none}table.t-alt{display:table}}
+@media (max-width:700px){.dm-w{display:none}.dm-n{display:block}table.stk,table.stk tbody,table.stk tr,table.stk td{display:block;width:100%}table.stk thead{display:none}table.stk tr{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;overflow:hidden;background:var(--card)}table.stk td{border:0;border-top:1px solid var(--line);padding:6px 10px}table.stk td:first-child{border-top:0;background:var(--soft);font-weight:600}table.stk td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--mut)}}
+@media (max-width:640px){body{font-size:16px}main{padding:10px 12px 88px}.q{padding:12px 13px}h1{font-size:1.32em}h2{font-size:1.16em}.opts.two{grid-template-columns:1fr}table{font-size:14px}th,td{padding:6px 7px}.frow{grid-template-columns:minmax(0,1fr);padding:9px 12px}.flab{font-size:13.5px;color:var(--mut)}.top{gap:5px;padding:6px 8px}.top a,.top .off{padding:5px 9px;font-size:13.5px}.fab{right:10px;bottom:10px;padding:7px 13px;font-size:13px}}
+:root{--navh:52px;--h2h:46px}
+.lg{display:inline}.sh{display:none}
+.sec>h2{position:sticky;top:var(--navh);z-index:3;background:var(--bg);height:var(--h2h);margin:2.2em 0 .6em;padding:12px 0 6px;font-size:1.15em;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+.sub>h3{position:sticky;top:calc(var(--navh) + var(--h2h));z-index:2;background:var(--bg);margin:1.4em 0 .5em;padding:7px 10px;line-height:1.35;font-size:1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 6px -6px rgba(0,0,0,.12)}
+[id]{scroll-margin-top:calc(var(--navh) + var(--h2h) + 44px)}
+.sec>h2[id],.sub>h3[id]{scroll-margin-top:var(--navh)}
+.idx{display:none}
+.idx b,.idxp b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:4px 8px 8px}
+.idx a,.idxp a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:var(--fg);border-radius:6px;padding:5px 8px;font-size:13.5px;line-height:1.35}
+.idx a:hover,.idxp a:hover{background:var(--soft)}
+.idx a.i2,.idxp a.i2{font-weight:700;margin-top:10px;border-top:1px solid var(--line);border-radius:0 0 6px 6px;padding-top:9px}
+.idx a.i3,.idxp a.i3{padding-left:18px;color:var(--fg)}
+.idx .n,.idxp .n{flex:0 0 auto;color:var(--mut);font-size:12px;font-weight:600;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 7px;height:fit-content}
+.idxm{position:static;margin-left:auto}
+.idxm>summary{list-style:none;cursor:pointer;white-space:nowrap;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--u);background:var(--u);color:#fff;font-weight:600}
+.idxm>summary::-webkit-details-marker{display:none}
+.idxm>summary::before{content:"\2630  Index"}
+.idxm[open]>summary::before{content:"\2715  Close"}
+.top .idxp a{border:0;background:none;white-space:normal;color:var(--fg);font-size:14px;padding:7px 8px}
+.top .idxp a:hover{background:var(--soft)}
+.top .idxp a.i2{border-top:1px solid var(--line);border-radius:0}
+.idxm[open]>summary{background:var(--card);color:var(--fg)}
+details.idxm>summary::before,details.idxm[open]>summary::before{width:auto;height:auto;border:0;transform:none;display:inline}
+.idxp{position:absolute;left:8px;right:8px;top:100%;margin-top:6px;max-height:62vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:9}
+@media (min-width:1180px){
+ body.has-idx{padding-left:290px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:var(--navh);bottom:0;width:280px;overflow-y:auto;padding:12px 10px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (min-width:701px) and (max-width:1179px){:root{--navh:60px}}
+@media (max-width:700px){:root{--navh:86px;--h2h:42px}.lg{display:none}.sh{display:inline}.top{height:var(--navh);align-content:flex-start}.sec>h2{font-size:1.02em;padding:11px 0 6px}.sub>h3{font-size:.95em}}
+@media print{.idx,.idxm{display:none}body.has-idx{padding-left:0}.sec>h2,.sub>h3{position:static}}
+.top{display:block;padding:0}
+.top .row1,.top .row2{display:flex;align-items:center;gap:6px;padding:7px 12px;overflow-x:auto;scrollbar-width:none}
+.top .row2{border-top:1px solid var(--line);background:var(--soft)}
+.top .row1{overflow:visible}
+.top .row2 a,.top .row2 .off{flex:0 0 auto}
+.idxm .idxp{left:8px;right:8px}
+.idx details.iu>summary,.idxp details.iu>summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:7px 8px;border-top:1px solid var(--line)}
+.idx a.on,.idxp a.on,.top .idxp a.on{background:var(--u);color:#fff}
+.idx b{margin-top:14px}
+.mrow .mlink{display:flex;justify-content:space-between;gap:10px}
+:root{--navh:98px}
+@media (min-width:701px){:root{--navh:98px}}
+@media (min-width:780px){
+ body.has-idx{padding-left:226px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:0;bottom:0;width:216px;overflow-y:auto;padding:4px 8px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (max-width:700px){:root{--navh:92px}.top{height:var(--navh)}.top .row1,.top .row2{padding:6px 8px;gap:4px}.top .row1 a,.top .row1 .off{padding:6px 8px}.top .idxm>summary{padding:6px 9px;font-size:13px}}
+@media print{body.has-idx{padding-left:0}.idx{display:none!important}}
+@media print{.top,.jump,.fab{display:none}body{font-size:12pt;background:#fff;color:#000}.q,.box{break-inside:avoid;box-shadow:none}details>summary{display:none}}
+.sbars{margin:10px 0 16px}
+.sbar{display:grid;grid-template-columns:minmax(0,17em) minmax(60px,1fr) 3.6em;gap:10px;align-items:center;margin:6px 0}
+.sbar .sl{line-height:1.3}.sbar .st{height:12px}
+.sbar .st i{display:block;height:100%;background:#3b6fd4;border-radius:0 4px 4px 0}
+.sbar .sv{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.sbar{grid-template-columns:1fr 3.6em;gap:3px 8px}.sbar .sl{grid-column:1/-1}}
+@media print{.sbar .st i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* reading layout shared with the other subjects: compact lines, one idea per line */
+body{font-size:16px;line-height:1.5}
+main{max-width:760px}
+p{margin:5px 0}
+ul,ol{margin:4px 0 8px;padding-left:1.6em}
+li{margin:2px 0;line-height:1.5}
+li>p{margin:2px 0}
+li>ul,li>ol{margin:2px 0}
+.ans{padding-top:8px}
+.ans>p,.qtext>p{margin:5px 0}
+.ans>p>strong:first-child{display:block;margin-bottom:2px}
+math{line-height:1.4;font-size:1.1em}
+math[display=block]{margin:8px 0;padding:2px 0;white-space:nowrap}
+.q{padding:14px 18px;margin:20px 0}
+.qhead{margin-bottom:8px}
+.box{margin:14px 0}
+table{margin:10px 0;line-height:1.45}
+th,td{padding:6px 10px}
+h2{margin:1.8em 0 .6em}
+h3{margin:1.2em 0 .4em}
+/* detailed index: question links under each heading */
+.qn{display:flex;flex-wrap:wrap;gap:4px;padding:3px 8px 8px 12px}
+.idx .qn a,.top .idxp .qn a,.toc .qn a{display:inline-block;font-size:11.5px;line-height:1.2;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--soft);color:var(--fg);text-decoration:none;white-space:nowrap}
+.idx .qn a:hover,.top .idxp .qn a:hover,.toc .qn a:hover{border-color:var(--u)}
+/* detailed home page */
+.units{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.units a{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:6px 10px;text-decoration:none;color:var(--fg);font-size:14px;background:var(--card)}
+.home.detail{display:block}
+.home.detail .card{margin:16px 0;scroll-margin-top:calc(var(--navh) + 8px)}
+.home.detail .card a.open{display:block;margin:10px 0 0;font-weight:650}
+.toc{margin:6px 0 4px}
+.toc>a{display:flex;justify-content:space-between;gap:8px;margin:0;padding:4px 8px;border:0;background:none;border-radius:6px;font-size:14px;line-height:1.35;text-decoration:none;color:var(--fg)}
+.toc>a.t2{font-weight:650;border-top:1px solid var(--line);border-radius:0;margin-top:4px;padding-top:7px}
+.toc>a.t3{padding-left:20px}
+.toc .n,.idx .n,.idxp .n{color:var(--mut);font-size:12px}
+@media (max-width:640px){body{font-size:16px}.q{padding:12px 12px}}
+.home.detail h3.bm{border:0;padding:0;margin:14px 0 4px;font-size:1em}
+.mrow{border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:2px 8px 4px}
+.home.detail .card .mrow a.mlink{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;padding:8px 2px 4px;border:0;background:none;text-decoration:none;color:var(--fg)}
+.mrow .toc{margin:0}
+.mrow .toc>summary{font-weight:500;font-size:13.5px;color:var(--mut)}
+.jump.marks a.on{background:var(--u);border-color:var(--u);color:#fff}
+/* headings wrap in full and scroll with the page; only the header stays pinned */
+.sec>h2,.sub>h3{position:static;height:auto;white-space:normal;overflow:visible;text-overflow:clip;box-shadow:none}
+.sub>h3{padding:0 0 0 10px}
+[id],.sec>h2[id],.sub>h3[id]{scroll-margin-top:calc(var(--navh) + 12px)}
+.top .row2 .sh,.top .row1 .sh{display:none}
+.idx b{margin-top:10px}
+.mw .katex,.ans .katex,.qtext .katex{max-width:100%}
+@media (max-width:900px){.top .row2 a,.top .row2 .off{padding:6px 8px;font-size:13px}}
+@media (max-width:700px){.top .row1 .lg,.top .row2 .lg{display:none}.top .row1 .sh,.top .row2 .sh{display:inline}
+ .top .row2 a,.top .row2 .off{flex:1 1 auto;text-align:center;padding:6px 3px;font-size:12.5px}.top .row2{gap:3px}
+ math[display=block]{font-size:.94em}.dm-n math[display=block]{font-size:.86em}.q{padding:12px 10px}
+ main .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;scrollbar-width:thin}
+ .dm-w .katex,.dm-n .katex,main .katex:has(math[display=block]){display:block}}
+@media (min-width:780px){body.has-idx .jump:not(.marks),body.has-idx .units{display:none}}
+@media (max-width:700px){.top:not(:has(.row2)){height:auto}:root:not(:has(.row2)){--navh:52px}}
+.fig{margin:14px 0;padding:10px 10px 6px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;font-family:system-ui,"Segoe UI",sans-serif}
+.fig figcaption{font-size:13.5px;color:var(--mut);text-align:center;margin-top:4px}
+@media (min-width:780px) and (max-width:900px){.dm-w{display:none}.dm-n{display:block}table.t-wide{display:none}table.t-alt{display:table}}
+table.t-wide.t10 th,table.t-wide.t10 td{padding:5px 4px;font-size:13px}
+table.t-wide.t10 math{font-size:1em}
+/* figures */
+.mrow .mlink{gap:10px}.mrow .mlink .n{white-space:nowrap}
+@media (max-width:420px){li>.katex,p>.katex,li>.mw>.katex,p>.mw>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
+.fig{margin:14px auto;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:14px;color:var(--mut)}
+.fig svg text{fill:var(--fg)}
+.fig{margin:24px auto}
+.exam{border:1px solid var(--u);border-left:5px solid var(--u);border-radius:10px;padding:10px 16px;margin:12px 0 18px;background:color-mix(in srgb,var(--u) 7%,transparent)}.exam>p:first-child{margin-top:0;color:var(--u);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.04em}.exam h4{margin:12px 0 4px}.fig{margin:14px auto;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:14px;color:var(--mut)}
+.fig svg text{fill:var(--fg)}
+.fig{margin:14px auto}
+.exam h4{margin:8px 0 2px}
+:root{--u:#7a5bc7}:root{--u:#7a5bc7}</style></head><body id="top" class="has-idx"><nav class="top"><div class="row1"><a href="index.html">Home</a><a href="Unit-1_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>1</a><a href="Unit-2_Notes.html" class="on"><span class="lg">Unit </span><span class="sh">U</span>2</a><a href="Unit-3_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>3</a><a href="Unit-4_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>4</a><a href="PYQ_Home.html">PYQ</a><details class="idxm"><summary></summary><div class="idxp"><b>On this page</b><a class="i2" href="#sheet">1. Formula and rule sheet</a><a class="i3" href="#rules">1.1 The calculation rules</a><a class="i3" href="#steel">1.2 Steels</a><a class="i3" href="#iron">1.3 Cast irons</a><a class="i3" href="#metals">1.4 Non-ferrous metals</a><a class="i3" href="#grades">1.5 Standout grade values</a><a class="i3" href="#ceramic">1.6 Ceramics, refractories and glass</a><a class="i3" href="#polymer">1.7 Polymers</a><a class="i3" href="#composite">1.8 Composites</a><a class="i3" href="#advanced">1.9 Nanomaterials, smart materials, aerogel</a><a class="i2" href="#methods">2. Methods with one solved example each</a><a class="i3" href="#m1">Method 1. Composite density from volume fractions</a><a class="i3" href="#m2">Method 2. Composite density from masses and void volume</a><a class="i3" href="#m3">Method 3. Missing fraction, with voids</a><a class="i3" href="#m4">Method 4. Fibre aspect ratio</a><a class="i3" href="#m5">Method 5. Reading an AISI steel number</a><a class="i2" href="#www">3. What, when and why</a><a class="i2" href="#pick">4. Which method to pick</a></div></details></div><div class="row2"><a href="Unit-2_Notes.html">Notes</a><a href="Unit-2_Formulas-and-Methods.html" class="on"><span class="lg">Formula Sheet</span><span class="sh">Formulas</span></a><a href="Unit-2_Question-Bank-Solved.html"><span class="lg">Question Bank</span><span class="sh">QB</span></a><a href="PYQ_Unit-2.html">PYQs</a><span class="off">Derivations</span><span class="off"><span class="lg">Marks-wise</span><span class="sh">Marks</span></span></div></nav><aside class="idx"><b>On this page</b><a class="i2" href="#sheet">1. Formula and rule sheet</a><a class="i3" href="#rules">1.1 The calculation rules</a><a class="i3" href="#steel">1.2 Steels</a><a class="i3" href="#iron">1.3 Cast irons</a><a class="i3" href="#metals">1.4 Non-ferrous metals</a><a class="i3" href="#grades">1.5 Standout grade values</a><a class="i3" href="#ceramic">1.6 Ceramics, refractories and glass</a><a class="i3" href="#polymer">1.7 Polymers</a><a class="i3" href="#composite">1.8 Composites</a><a class="i3" href="#advanced">1.9 Nanomaterials, smart materials, aerogel</a><a class="i2" href="#methods">2. Methods with one solved example each</a><a class="i3" href="#m1">Method 1. Composite density from volume fractions</a><a class="i3" href="#m2">Method 2. Composite density from masses and void volume</a><a class="i3" href="#m3">Method 3. Missing fraction, with voids</a><a class="i3" href="#m4">Method 4. Fibre aspect ratio</a><a class="i3" href="#m5">Method 5. Reading an AISI steel number</a><a class="i2" href="#www">3. What, when and why</a><a class="i2" href="#pick">4. Which method to pick</a></aside><main><h1>Unit 2: Classification, Properties and Applications of Engineering Materials - Formula Sheet and Methods</h1><p>Material Science and Metallurgy (UE25ME231A)</p><div class="jump"><a href="#sheet">1. Formula and rule sheet</a><a href="#methods">2. Methods with one solved example each</a><a href="#www">3. What, when and why</a><a href="#pick">4. Which method to pick</a></div><section class="sec"><h2 id="sheet">1. Formula and rule sheet</h2>
+<p>Unit 2 is mostly theory. It has two formulas and one numbering rule; the rest of this sheet is the limits, compositions and values worth remembering.</p>
+<div class="sub"><h3 id="rules">1.1 The calculation rules</h3>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Item</th>
+<th>Rule</th>
+<th>When to use</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Item">Composite density, volume fractions</td><td data-l="Rule"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mi>c</mi></msub><mo>=</mo><msub><mi>ρ</mi><mi>f</mi></msub><msub><mi>V</mi><mi>f</mi></msub><mo>+</mo><msub><mi>ρ</mi><mi>m</mi></msub><msub><mi>V</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">\rho_c=\rho_fV_f+\rho_mV_m</annotation></semantics></math></span></td><td data-l="When to use">densities and volume fractions are known</td></tr>
+<tr><td data-l="Item">Composite density, masses</td><td data-l="Rule"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">\rho_c</annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><msub><mi>m</mi><mi>c</mi></msub><mrow><msub><mi>m</mi><mi>f</mi></msub><mi mathvariant="normal">/</mi><msub><mi>ρ</mi><mi>f</mi></msub><mo>+</mo><msub><mi>m</mi><mi>m</mi></msub><mi mathvariant="normal">/</mi><msub><mi>ρ</mi><mi>m</mi></msub><mo>+</mo><msub><mi>v</mi><mi>v</mi></msub></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">=\dfrac{m_c}{m_f/\rho_f+m_m/\rho_m+v_v}</annotation></semantics></math></span> (brackets corrected)</td><td data-l="When to use">masses and void volume are known</td></tr>
+<tr><td data-l="Item">Mass balance</td><td data-l="Rule"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>c</mi></msub><mo>=</mo><msub><mi>m</mi><mi>f</mi></msub><mo>+</mo><msub><mi>m</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">m_c=m_f+m_m</annotation></semantics></math></span></td><td data-l="When to use">voids have no mass</td></tr>
+<tr><td data-l="Item">Volume balance</td><td data-l="Rule"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>c</mi></msub><mo>=</mo><msub><mi>v</mi><mi>f</mi></msub><mo>+</mo><msub><mi>v</mi><mi>m</mi></msub><mo>+</mo><msub><mi>v</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">v_c=v_f+v_m+v_v</annotation></semantics></math></span></td><td data-l="When to use">voids do take volume</td></tr>
+<tr><td data-l="Item">Fractions</td><td data-l="Rule"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>f</mi></msub><mo>+</mo><msub><mi>M</mi><mi>m</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">M_f+M_m=1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>f</mi></msub><mo>+</mo><msub><mi>V</mi><mi>m</mi></msub><mo>+</mo><msub><mi>V</mi><mi>v</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">V_f+V_m+V_v=1</annotation></semantics></math></span></td><td data-l="When to use">finding the missing fraction</td></tr>
+<tr><td data-l="Item">Aspect ratio of a fibre</td><td data-l="Rule">length divided by diameter</td><td data-l="When to use">describing fibre shape</td></tr>
+<tr><td data-l="Item">AISI steel number</td><td data-l="Rule">family digit, alloy digit, carbon in hundredths of a per cent</td><td data-l="When to use">reading a grade such as 1040</td></tr>
+</tbody>
+</table></div>
+<p>Symbols: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span> mass, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span> volume, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span> mass fraction, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span> volume fraction, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\rho</annotation></semantics></math></span> density; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span> composite, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span> fibre, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span> matrix, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span> voids.</p>
+</div><div class="sub"><h3 id="steel">1.2 Steels</h3>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Group</th>
+<th>Limit to remember</th>
+<th>Key point</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Group">Low carbon</td><td data-l="Limit to remember">below 0.25 % C</td><td data-l="Key point">cold worked, weldable, cheapest</td></tr>
+<tr><td data-l="Group">Medium carbon</td><td data-l="Limit to remember">0.25 to 0.60 % C</td><td data-l="Key point">austenitize, quench, temper</td></tr>
+<tr><td data-l="Group">High carbon</td><td data-l="Limit to remember">0.6 to 1.4 % C; also printed 0.6 to 2.1 %</td><td data-l="Key point">hardened and tempered; tools and dies</td></tr>
+<tr><td data-l="Group">HSLA</td><td data-l="Limit to remember">alloying up to 10 %</td><td data-l="Key point">stronger than plain low carbon steel</td></tr>
+<tr><td data-l="Group">Stainless</td><td data-l="Limit to remember">at least 11 % Cr</td><td data-l="Key point">five families</td></tr>
+</tbody>
+</table></div>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Stainless family</th>
+<th>One line</th>
+<th>Example grade</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Stainless family">Ferritic</td><td data-l="One line">alpha ferrite, BCC</td><td data-l="Example grade">409, 446</td></tr>
+<tr><td data-l="Stainless family">Martensitic</td><td data-l="One line">heat treatable</td><td data-l="Example grade">410, 440A</td></tr>
+<tr><td data-l="Stainless family">Austenitic</td><td data-l="One line">austenite at room temperature; most corrosion resistant</td><td data-l="Example grade">304, 316L</td></tr>
+<tr><td data-l="Stainless family">Precipitation hardening</td><td data-l="One line">ultra-high strength</td><td data-l="Example grade">17-7PH</td></tr>
+<tr><td data-l="Stainless family">Duplex</td><td data-l="One line">ferrite plus austenite</td><td data-l="Example grade">none given</td></tr>
+</tbody>
+</table></div>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Element in steel</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mn</td>
+<td>strength and hardness up; ductility and weldability down</td>
+</tr>
+<tr>
+<td>P</td>
+<td>strength up; ductility and impact toughness down</td>
+</tr>
+<tr>
+<td>S</td>
+<td>ductility, impact toughness, weldability down</td>
+</tr>
+<tr>
+<td>Si</td>
+<td>deoxidizer</td>
+</tr>
+<tr>
+<td>Cu</td>
+<td>corrosion resistance above 0.20 %; harmful in hot working</td>
+</tr>
+<tr>
+<td>Ni</td>
+<td>strengthens ferrite; hardenability and impact strength up</td>
+</tr>
+<tr>
+<td>Mo</td>
+<td>hardenability and creep resistance up</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="sub"><h3 id="iron">1.3 Cast irons</h3>
+<p>Carbon 2.1 to 4.5 %, silicon normally 1 to 3 %. Eutectic at 1153 deg C and 4.2 % C.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Type</th>
+<th>Carbon %</th>
+<th>Silicon %</th>
+<th>Carbon form</th>
+<th>Remember</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Type">Grey</td><td data-l="Carbon %">3.0 to 4.0</td><td data-l="Silicon %">1.0 to 3.0</td><td data-l="Carbon form">flakes</td><td data-l="Remember">damping; weak in tension</td></tr>
+<tr><td data-l="Type">Nodular</td><td data-l="Carbon %">not given</td><td data-l="Silicon %">not given</td><td data-l="Carbon form">nodules</td><td data-l="Remember">Mg or Ce added; ductile</td></tr>
+<tr><td data-l="Type">White</td><td data-l="Carbon %">2.5 to 3</td><td data-l="Silicon %">0.5 to 1.5</td><td data-l="Carbon form">cementite</td><td data-l="Remember">fast cooled; hard, brittle</td></tr>
+<tr><td data-l="Type">Malleable</td><td data-l="Carbon %">2.3 to 2.7</td><td data-l="Silicon %">1.0 to 1.75</td><td data-l="Carbon form">rosettes</td><td data-l="Remember">white iron held at 950 then 720 deg C</td></tr>
+</tbody>
+</table></div>
+</div><div class="sub"><h3 id="metals">1.4 Non-ferrous metals</h3>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Metal</th>
+<th>Density g/cm3</th>
+<th>Melting point deg C</th>
+<th>Key fact</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Metal">Aluminium</td><td data-l="Density g/cm3">2.7</td><td data-l="Melting point deg C">not given</td><td data-l="Key fact">high strength to weight</td></tr>
+<tr><td data-l="Metal">Titanium</td><td data-l="Density g/cm3">4.51</td><td data-l="Melting point deg C">1670</td><td data-l="Key fact">alpha (HCP) changes to beta (BCC) above 882 deg C</td></tr>
+<tr><td data-l="Metal">Magnesium</td><td data-l="Density g/cm3">1.7</td><td data-l="Melting point deg C">650</td><td data-l="Key fact">lightest common metal; HCP</td></tr>
+</tbody>
+</table></div>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brass</td>
+<td>copper plus zinc; cartridge 70 % Cu, yellow 65 %, naval 59 %</td>
+</tr>
+<tr>
+<td>Bronze</td>
+<td>copper with tin, lead, aluminium, silicon or nickel; stronger than brass</td>
+</tr>
+<tr>
+<td>Beryllium copper</td>
+<td>up to 2.7 % Be dissolves at 866 deg C, so it precipitation hardens</td>
+</tr>
+<tr>
+<td>Titanium alpha stabiliser</td>
+<td>fewer than 4 electrons: Al, O, Ga</td>
+</tr>
+<tr>
+<td>Titanium neutral</td>
+<td>4 electrons: Sn, Zr</td>
+</tr>
+<tr>
+<td>Titanium beta stabiliser</td>
+<td>more than 4 electrons: V, Mo, Ta, W</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Wrought aluminium series</th>
+<th>Main element</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1xxx</td>
+<td>at least 99 % Al</td>
+</tr>
+<tr>
+<td>2xxx</td>
+<td>copper</td>
+</tr>
+<tr>
+<td>3xxx</td>
+<td>manganese</td>
+</tr>
+<tr>
+<td>4xxx</td>
+<td>silicon</td>
+</tr>
+<tr>
+<td>5xxx</td>
+<td>magnesium</td>
+</tr>
+<tr>
+<td>6xxx</td>
+<td>magnesium and silicon</td>
+</tr>
+<tr>
+<td>7xxx</td>
+<td>zinc</td>
+</tr>
+<tr>
+<td>8xxx</td>
+<td>others</td>
+</tr>
+</tbody>
+</table></div>
+<p>In cast numbers, the digit after the decimal point is 0 for a casting and 1 for ingot.</p>
+</div><div class="sub"><h3 id="grades">1.5 Standout grade values</h3>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Question asked</th>
+<th>Grade</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Question asked">Strongest plain or HSLA steel in the table</td><td data-l="Grade">A656 Grade 1</td><td data-l="Value">UTS 655 MPa</td></tr>
+<tr><td data-l="Question asked">Strongest stainless steel</td><td data-l="Grade">440A, quenched and tempered</td><td data-l="Value">UTS 1790 MPa</td></tr>
+<tr><td data-l="Question asked">Strongest copper alloy</td><td data-l="Grade">beryllium copper C17200</td><td data-l="Value">UTS 1140 MPa</td></tr>
+<tr><td data-l="Question asked">Most ductile copper alloy</td><td data-l="Grade">phosphor bronze</td><td data-l="Value">elongation 64 %</td></tr>
+<tr><td data-l="Question asked">Strongest aluminium alloy</td><td data-l="Grade">7075 T6</td><td data-l="Value">UTS 570 MPa</td></tr>
+<tr><td data-l="Question asked">Strongest titanium alloy</td><td data-l="Grade">Ti-10V-2Fe-3Al</td><td data-l="Value">UTS 1223 MPa</td></tr>
+<tr><td data-l="Question asked">Strongest magnesium alloy</td><td data-l="Grade">ZK60A</td><td data-l="Value">UTS 350 MPa</td></tr>
+</tbody>
+</table></div>
+</div><div class="sub"><h3 id="ceramic">1.6 Ceramics, refractories and glass</h3>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value or rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ceramic</td>
+<td>inorganic, non-metallic, formed by heating and cooling</td>
+</tr>
+<tr>
+<td>Refractory</td>
+<td>keeps strength above 500 deg C</td>
+</tr>
+<tr>
+<td>Fireclay</td>
+<td>25 to 45 % alumina, 50 to 70 % silica</td>
+</tr>
+<tr>
+<td>Silica brick</td>
+<td>96.3 % silica</td>
+</tr>
+<tr>
+<td>Periclase</td>
+<td>90 % magnesia</td>
+</tr>
+<tr>
+<td>Si3N4, SiC, ZrO2</td>
+<td>valves and bearings; field-effect transistors; sensors</td>
+</tr>
+<tr>
+<td>Abrasives</td>
+<td>diamond, SiC, WC, alumina, silica sand</td>
+</tr>
+<tr>
+<td>Silica fusion</td>
+<td>1700 deg C; with soda ash 800 deg C (75 % silica, 25 % soda)</td>
+</tr>
+<tr>
+<td>Lime and magnesia in glass</td>
+<td>give stability</td>
+</tr>
+<tr>
+<td>Borosilicate glass</td>
+<td>81 % silica, 13 % boric oxide</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="sub"><h3 id="polymer">1.7 Polymers</h3>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Group</th>
+<th>Rule</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Group">Thermoplastic</td><td data-l="Rule">softens on heating, reversible</td><td data-l="Examples">polyethylene, nylon, Teflon, polystyrene</td></tr>
+<tr><td data-l="Group">Thermoset</td><td data-l="Rule">network; does not soften</td><td data-l="Examples">epoxy, phenolic, polyester</td></tr>
+<tr><td data-l="Group">Elastomer</td><td data-l="Rule">cross linked, used above glass transition</td><td data-l="Examples">NR, SBR, NBR, CR</td></tr>
+<tr><td data-l="Group">UHMWPE</td><td data-l="Rule">molecular weight about 4 million g/mol</td><td data-l="Examples">hip cups, bullet-proof vests</td></tr>
+</tbody>
+</table></div>
+</div><div class="sub"><h3 id="composite">1.8 Composites</h3>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Composite</td>
+<td>combined at macroscopic level; constituents do not dissolve</td>
+</tr>
+<tr>
+<td>Matrix</td>
+<td>continuous phase: polymer, metal or ceramic</td>
+</tr>
+<tr>
+<td>Particulate size, large particle</td>
+<td>1 to 50 micrometres, 15 to 40 % by volume</td>
+</tr>
+<tr>
+<td>Particulate size, dispersion strengthened</td>
+<td>below 0.1 micrometre</td>
+</tr>
+<tr>
+<td>Other printed size division</td>
+<td>dispersoids below 10, large above 10 micrometres</td>
+</tr>
+<tr>
+<td>Sandwich panel</td>
+<td>skins take tension and compression; core takes shear</td>
+</tr>
+<tr>
+<td>Carbon fibre against steel</td>
+<td>about 5 times stronger, twice as stiff, two thirds less weight</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="sub"><h3 id="advanced">1.9 Nanomaterials, smart materials, aerogel</h3>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value or rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nanoscale</td>
+<td>up to 100 nm</td>
+</tr>
+<tr>
+<td>0-D, 1-D, 2-D, 3-D</td>
+<td>3, 2, 1, 0 dimensions at the nanoscale</td>
+</tr>
+<tr>
+<td>Graphite</td>
+<td>0.142 nm in a layer, 0.335 nm between layers</td>
+</tr>
+<tr>
+<td>Nanotube</td>
+<td>1000 times copper in current; twice diamond in heat conduction</td>
+</tr>
+<tr>
+<td>Smart material loop</td>
+<td>sensor, processor, actuator</td>
+</tr>
+<tr>
+<td>Aerogel route</td>
+<td>mixing, gelation, drying, product</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section class="sec"><h2 id="methods">2. Methods with one solved example each</h2>
+<p>Unit 2 has little calculation. The course gives the AISI examples but no numerical for composite density or aspect ratio, so those examples are labelled illustrations: their numbers are chosen only to show the method.</p>
+<div class="sub"><h3 id="m1">Method 1. Composite density from volume fractions</h3>
+<ol>
+<li>Write the volume fraction of fibre and of matrix as decimals.</li>
+<li>If one is missing, find it with Method 3.</li>
+<li>Multiply each density by its volume fraction and add.</li>
+</ol>
+<p><strong>Illustration:</strong> fibre density 2.5 g/cm3, matrix density 1.2 g/cm3, fibre volume fraction 0.60, no voids, so matrix fraction 0.40.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ρ</mi><mi>c</mi></msub><mo>=</mo><msub><mi>ρ</mi><mi>f</mi></msub><msub><mi>V</mi><mi>f</mi></msub><mo>+</mo><msub><mi>ρ</mi><mi>m</mi></msub><msub><mi>V</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">\rho_c=\rho_fV_f+\rho_mV_m</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ρ</mi><mi>c</mi></msub><mo>=</mo><mn>2.5</mn><mo stretchy="false">(</mo><mn>0.60</mn><mo stretchy="false">)</mo><mo>+</mo><mn>1.2</mn><mo stretchy="false">(</mo><mn>0.40</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\rho_c=2.5(0.60)+1.2(0.40)</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ρ</mi><mi>c</mi></msub><mo>=</mo><mn>1.50</mn><mo>+</mo><mn>0.48</mn></mrow><annotation encoding="application/x-tex">\rho_c=1.50+0.48</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><msub><mi>ρ</mi><mi>c</mi></msub><mo>=</mo><mn>1.98</mn><mtext> </mtext><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">c</mi><msup><mi mathvariant="normal">m</mi><mn>3</mn></msup></mrow></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\rho_c=1.98\ \mathrm{g/cm^3}}</annotation></semantics></math></span></p>
+</div><div class="sub"><h3 id="m2">Method 2. Composite density from masses and void volume</h3>
+<ol>
+<li>Add the masses to get the composite mass.</li>
+<li>Find each volume as mass divided by density.</li>
+<li>Add the fibre, matrix and void volumes.</li>
+<li>Divide mass by volume.</li>
+</ol>
+<p><strong>Illustration:</strong> 50 g of fibre (2.5 g/cm3), 30 g of matrix (1.2 g/cm3), 1 cm3 of voids.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>m</mi><mi>c</mi></msub><mo>=</mo><mn>50</mn><mo>+</mo><mn>30</mn><mo>=</mo><mn>80</mn><mtext> </mtext><mi mathvariant="normal">g</mi></mrow><annotation encoding="application/x-tex">m_c=50+30=80\ \mathrm{g}</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mi>f</mi></msub><mo>=</mo><mfrac><mn>50</mn><mn>2.5</mn></mfrac><mo>=</mo><mn>20</mn><mtext> </mtext><mrow><mi mathvariant="normal">c</mi><msup><mi mathvariant="normal">m</mi><mn>3</mn></msup></mrow></mrow><annotation encoding="application/x-tex">v_f=\frac{50}{2.5}=20\ \mathrm{cm^3}</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mi>m</mi></msub><mo>=</mo><mfrac><mn>30</mn><mn>1.2</mn></mfrac><mo>=</mo><mn>25</mn><mtext> </mtext><mrow><mi mathvariant="normal">c</mi><msup><mi mathvariant="normal">m</mi><mn>3</mn></msup></mrow></mrow><annotation encoding="application/x-tex">v_m=\frac{30}{1.2}=25\ \mathrm{cm^3}</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mi>c</mi></msub><mo>=</mo><mn>20</mn><mo>+</mo><mn>25</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>46</mn><mtext> </mtext><mrow><mi mathvariant="normal">c</mi><msup><mi mathvariant="normal">m</mi><mn>3</mn></msup></mrow></mrow><annotation encoding="application/x-tex">v_c=20+25+1=46\ \mathrm{cm^3}</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ρ</mi><mi>c</mi></msub><mo>=</mo><mfrac><mn>80</mn><mn>46</mn></mfrac></mrow><annotation encoding="application/x-tex">\rho_c=\frac{80}{46}</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><msub><mi>ρ</mi><mi>c</mi></msub><mo>≈</mo><mn>1.74</mn><mtext> </mtext><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">c</mi><msup><mi mathvariant="normal">m</mi><mn>3</mn></msup></mrow></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\rho_c\approx1.74\ \mathrm{g/cm^3}}</annotation></semantics></math></span></p>
+</div><div class="sub"><h3 id="m3">Method 3. Missing fraction, with voids</h3>
+<ol>
+<li>Use the volume balance: the three volume fractions add to 1.</li>
+<li>Subtract the known fractions.</li>
+<li>Use the result in the density formula. Voids add no term because they have no mass.</li>
+</ol>
+<p><strong>Illustration:</strong> fibre fraction 0.60, void fraction 0.02, densities as in Method 1.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>m</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>V</mi><mi>f</mi></msub><mo>−</mo><msub><mi>V</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">V_m=1-V_f-V_v</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>m</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><mn>0.60</mn><mo>−</mo><mn>0.02</mn><mo>=</mo><mn>0.38</mn></mrow><annotation encoding="application/x-tex">V_m=1-0.60-0.02=0.38</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ρ</mi><mi>c</mi></msub><mo>=</mo><mn>2.5</mn><mo stretchy="false">(</mo><mn>0.60</mn><mo stretchy="false">)</mo><mo>+</mo><mn>1.2</mn><mo stretchy="false">(</mo><mn>0.38</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\rho_c=2.5(0.60)+1.2(0.38)</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><msub><mi>ρ</mi><mi>c</mi></msub><mo>≈</mo><mn>1.96</mn><mtext> </mtext><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">c</mi><msup><mi mathvariant="normal">m</mi><mn>3</mn></msup></mrow></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\rho_c\approx1.96\ \mathrm{g/cm^3}}</annotation></semantics></math></span></p>
+<p>The 2 per cent of voids lowers the density from 1.98 to about 1.96. For mass fractions use the same idea: they add to 1, since voids have no mass.</p>
+</div><div class="sub"><h3 id="m4">Method 4. Fibre aspect ratio</h3>
+<ol>
+<li>Put length and diameter in the same unit.</li>
+<li>Divide length by diameter.</li>
+<li>The answer has no unit.</li>
+</ol>
+<p><strong>Illustration:</strong> length 3 mm, diameter 15 micrometres, so length is 3000 micrometres.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>aspect ratio</mtext><mo>=</mo><mfrac><mn>3000</mn><mn>15</mn></mfrac></mrow><annotation encoding="application/x-tex">\text{aspect ratio}=\frac{3000}{15}</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mtext>aspect ratio</mtext><mo>=</mo><mn>200</mn></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\text{aspect ratio}=200}</annotation></semantics></math></span></p>
+</div><div class="sub"><h3 id="m5">Method 5. Reading an AISI steel number</h3>
+<ol>
+<li>First digit: the family (1 carbon, 2 nickel, 3 nickel chromium).</li>
+<li>Second digit: the amount of the main alloy; 0 means plain carbon steel.</li>
+<li>Last two digits: divide by 100 to get the per cent of carbon.</li>
+</ol>
+<p><strong>Example (AISI 1040, course).</strong> 1 is carbon steel, 0 is plain carbon, 40 gives the carbon.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mi>C</mi><mo>=</mo><mfrac><mn>40</mn><mn>100</mn></mfrac></mrow><annotation encoding="application/x-tex">\%C=\frac{40}{100}</annotation></semantics></math></span></p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mtext>plain carbon steel with 0.40 % C</mtext></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\text{plain carbon steel with 0.40 \% C}}</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mtext>plain carbon steel with</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mtext>0.40 % C</mtext></mrow></mstyle></mtd></mtr></mtable></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\begin{aligned}&amp;\text{plain carbon steel with}  \\  &amp;\text{0.40 \% C}\end{aligned}}</annotation></semantics></math></span></span></p>
+<p><strong>Second course example (AISI 2515).</strong> Nickel steel with 5 % nickel.</p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mtext>nickel steel, 5 % Ni, 0.15 % C</mtext></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\text{nickel steel, 5 \% Ni, 0.15 \% C}}</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mtext>nickel steel, 5 % Ni,</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mtext>0.15 % C</mtext></mrow></mstyle></mtd></mtr></mtable></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\begin{aligned}&amp;\text{nickel steel, 5 \% Ni,}  \\  &amp;\text{0.15 \% C}\end{aligned}}</annotation></semantics></math></span></span></p>
+</div></section><section class="sec"><h2 id="www">3. What, when and why</h2>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>What</th>
+<th>When you see it</th>
+<th>Why it works</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="What">Density from volume fractions</td><td data-l="When you see it">fractions or percentages by volume given</td><td data-l="Why it works">each phase gives mass in proportion to its volume share</td></tr>
+<tr><td data-l="What">Density from masses</td><td data-l="When you see it">weights of fibre and matrix given</td><td data-l="Why it works">density is total mass over total volume</td></tr>
+<tr><td data-l="What">Volume balance</td><td data-l="When you see it">one fraction missing, or voids mentioned</td><td data-l="Why it works">the parts fill the whole volume</td></tr>
+<tr><td data-l="What">Aspect ratio</td><td data-l="When you see it">fibre length and diameter given</td><td data-l="Why it works">it describes the shape of the fibre</td></tr>
+<tr><td data-l="What">AISI rule</td><td data-l="When you see it">a four digit grade is named</td><td data-l="Why it works">each digit position carries one fact</td></tr>
+</tbody>
+</table></div>
+</section><section class="sec"><h2 id="pick">4. Which method to pick</h2>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Question</th>
+<th>Use</th>
+<th>Do not use</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Question">Volume fractions given</td><td data-l="Use">Method 1</td><td data-l="Do not use">masses formula</td></tr>
+<tr><td data-l="Question">Masses and densities given</td><td data-l="Use">Method 2</td><td data-l="Do not use">mass values in place of volume fractions</td></tr>
+<tr><td data-l="Question">Voids mentioned with fractions</td><td data-l="Use">Method 3</td><td data-l="Do not use">fibre and matrix fractions forced to add to 1</td></tr>
+<tr><td data-l="Question">Fibre length and diameter</td><td data-l="Use">Method 4</td><td data-l="Do not use">mixed units</td></tr>
+<tr><td data-l="Question">Name or decode a steel grade</td><td data-l="Use">Method 5</td><td data-l="Do not use">reading the last two digits as whole per cent</td></tr>
+</tbody>
+</table></div></section></main><a class="fab" href="#top">Top &uarr;</a></body></html>

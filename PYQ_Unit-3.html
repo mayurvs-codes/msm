@@ -1,0 +1,1569 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PYQ - Unit 3: Phase Diagrams, Heat Treatment and Structure-Property Correlation</title><style>
+:root{--u:#3b6fd4;--bg:#f6f6f3;--fg:#1d2125;--mut:#5d646d;--card:#ffffff;--soft:#f3f4f6;--line:#e2e4e8;--box:#f5f8fc;--boxl:#dce5f2;--ok:#eef6f0;--okl:#b9d9c3}
+@media (prefers-color-scheme:dark){:root{--bg:#17191d;--fg:#e3e5e8;--mut:#a2a9b2;--card:#1f2227;--soft:#262a30;--line:#33383f;--box:#1d2330;--boxl:#2f3b50;--ok:#1b2a21;--okl:#2f4a39}}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+[id]{scroll-margin-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ut:color-mix(in srgb,var(--u) 80%,#000000)}
+@media (prefers-color-scheme:dark){body{--ut:color-mix(in srgb,var(--u) 45%,#ffffff)}}
+main{max-width:880px;margin:0 auto;padding:16px 20px 96px}
+.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--u);display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.top a,.top .off{white-space:nowrap;color:var(--fg);text-decoration:none;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--line);background:var(--card)}
+.top a:hover{background:var(--soft)}
+.top a.on{background:var(--u);border-color:var(--u);color:#fff;font-weight:600}
+.top .off{color:var(--mut);opacity:.6;cursor:not-allowed}
+.top .sep{width:1px;align-self:stretch;background:var(--line);margin:2px 4px}
+h1{font-size:1.55em;line-height:1.3;margin:.6em 0 .15em;font-weight:700}
+h1+p{color:var(--mut);margin:0 0 10px}
+h2{font-size:1.28em;line-height:1.35;border-bottom:2px solid var(--u);padding-bottom:5px;margin:2.4em 0 .8em;font-weight:700}
+h3{font-size:1.08em;margin:1.8em 0 .55em;font-weight:700;color:var(--fg);padding-left:10px;border-left:4px solid var(--u)}
+a{color:var(--ut)}
+p{margin:.6em 0}
+ul,ol{padding-left:1.5em;margin:.55em 0}
+li{margin:.35em 0}
+strong,b{font-weight:650}
+code{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:.9em}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.jump a{border:1px solid var(--line);color:var(--fg);background:var(--soft);border-radius:999px;padding:5px 12px;font-size:14px;line-height:1.3;text-decoration:none}
+.jump a:hover{border-color:var(--u)}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 11px;vertical-align:top;text-align:left;overflow-wrap:break-word}
+th{background:var(--soft);font-weight:650}
+.box{background:var(--box);border:1px solid var(--boxl);border-radius:10px;margin:14px 0 16px;overflow:hidden}
+.frow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 18px;padding:10px 16px;border-top:1px solid var(--boxl);align-items:baseline}
+.frow:first-child{border-top:0}
+.frow.wide{grid-template-columns:minmax(0,1fr)}
+.flab{font-weight:650;font-size:14.5px;color:var(--fg)}
+.fml{min-width:0}
+.fml>p{margin:.2em 0}
+.fml math{font-size:1.12em}
+.fml math[display=block]{width:fit-content;max-width:100%;margin:2px 0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:20px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.qhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mut);margin-bottom:8px;line-height:1.4}
+.qhead .id{background:var(--soft);border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:1px 8px;font-weight:700}
+.qhead .mk{border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:0 8px;font-weight:600}
+.qtext>p:first-child{margin-top:0}
+.opts{list-style:none;padding:0;margin:10px 0 6px;display:grid;gap:6px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts li{margin:0;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.opts .ok{color:var(--mut);margin-right:2px}
+details{margin-top:10px}
+details>summary{cursor:pointer;font-weight:650;color:var(--fg);list-style:none;padding:4px 0;display:inline-flex;align-items:center;gap:8px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--u);border-bottom:2px solid var(--u);transform:rotate(-45deg)}
+details[open]>summary::before{transform:rotate(45deg)}
+.ans{border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.ans li{margin:.45em 0}
+math{font-size:1.07em}
+math:not([display=block]),mstyle[displaystyle=false]{math-style:normal}
+math:not([display=block]) munder,math:not([display=block]) munderover{math-style:compact}
+math[display=block]{overflow-x:auto;overflow-y:hidden;padding:6px 0;margin:4px 0}
+.mw{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}
+.texerr{color:#cf222e}
+.mw,math[display=block]{scrollbar-width:thin}
+menclose[notation~=box]{border:1.5px solid var(--okl);padding:4px 10px;border-radius:6px;background:var(--ok)}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px}
+.card{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:16px 18px;background:var(--card)}
+.card h2{margin:0 0 2px;font-size:1.2em;border:0;padding:0}
+.card p{color:var(--mut);margin:0 0 12px}
+.card a{display:block;margin:8px 0;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--fg);text-decoration:none;font-weight:600}
+.card a:hover{border-color:var(--c)}
+.fab{position:fixed;right:14px;bottom:14px;z-index:6;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.dm-w{display:block}.dm-n{display:none}
+.tsc{overflow-x:auto;scrollbar-width:thin;margin:14px 0}.tsc table{margin:0}
+table.t-alt{display:none;width:auto;min-width:60%}
+@media (max-width:1000px){table.t-wide.t10{display:none}table.t-alt.t10{display:table}}
+@media (max-width:700px){table.t-wide{display:none}table.t-alt{display:table}}
+@media (max-width:700px){.dm-w{display:none}.dm-n{display:block}table.stk,table.stk tbody,table.stk tr,table.stk td{display:block;width:100%}table.stk thead{display:none}table.stk tr{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;overflow:hidden;background:var(--card)}table.stk td{border:0;border-top:1px solid var(--line);padding:6px 10px}table.stk td:first-child{border-top:0;background:var(--soft);font-weight:600}table.stk td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--mut)}}
+@media (max-width:640px){body{font-size:16px}main{padding:10px 12px 88px}.q{padding:12px 13px}h1{font-size:1.32em}h2{font-size:1.16em}.opts.two{grid-template-columns:1fr}table{font-size:14px}th,td{padding:6px 7px}.frow{grid-template-columns:minmax(0,1fr);padding:9px 12px}.flab{font-size:13.5px;color:var(--mut)}.top{gap:5px;padding:6px 8px}.top a,.top .off{padding:5px 9px;font-size:13.5px}.fab{right:10px;bottom:10px;padding:7px 13px;font-size:13px}}
+:root{--navh:52px;--h2h:46px}
+.lg{display:inline}.sh{display:none}
+.sec>h2{position:sticky;top:var(--navh);z-index:3;background:var(--bg);height:var(--h2h);margin:2.2em 0 .6em;padding:12px 0 6px;font-size:1.15em;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+.sub>h3{position:sticky;top:calc(var(--navh) + var(--h2h));z-index:2;background:var(--bg);margin:1.4em 0 .5em;padding:7px 10px;line-height:1.35;font-size:1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 6px -6px rgba(0,0,0,.12)}
+[id]{scroll-margin-top:calc(var(--navh) + var(--h2h) + 44px)}
+.sec>h2[id],.sub>h3[id]{scroll-margin-top:var(--navh)}
+.idx{display:none}
+.idx b,.idxp b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:4px 8px 8px}
+.idx a,.idxp a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:var(--fg);border-radius:6px;padding:5px 8px;font-size:13.5px;line-height:1.35}
+.idx a:hover,.idxp a:hover{background:var(--soft)}
+.idx a.i2,.idxp a.i2{font-weight:700;margin-top:10px;border-top:1px solid var(--line);border-radius:0 0 6px 6px;padding-top:9px}
+.idx a.i3,.idxp a.i3{padding-left:18px;color:var(--fg)}
+.idx .n,.idxp .n{flex:0 0 auto;color:var(--mut);font-size:12px;font-weight:600;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 7px;height:fit-content}
+.idxm{position:static;margin-left:auto}
+.idxm>summary{list-style:none;cursor:pointer;white-space:nowrap;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--u);background:var(--u);color:#fff;font-weight:600}
+.idxm>summary::-webkit-details-marker{display:none}
+.idxm>summary::before{content:"\2630  Index"}
+.idxm[open]>summary::before{content:"\2715  Close"}
+.top .idxp a{border:0;background:none;white-space:normal;color:var(--fg);font-size:14px;padding:7px 8px}
+.top .idxp a:hover{background:var(--soft)}
+.top .idxp a.i2{border-top:1px solid var(--line);border-radius:0}
+.idxm[open]>summary{background:var(--card);color:var(--fg)}
+details.idxm>summary::before,details.idxm[open]>summary::before{width:auto;height:auto;border:0;transform:none;display:inline}
+.idxp{position:absolute;left:8px;right:8px;top:100%;margin-top:6px;max-height:62vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:9}
+@media (min-width:1180px){
+ body.has-idx{padding-left:290px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:var(--navh);bottom:0;width:280px;overflow-y:auto;padding:12px 10px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (min-width:701px) and (max-width:1179px){:root{--navh:60px}}
+@media (max-width:700px){:root{--navh:86px;--h2h:42px}.lg{display:none}.sh{display:inline}.top{height:var(--navh);align-content:flex-start}.sec>h2{font-size:1.02em;padding:11px 0 6px}.sub>h3{font-size:.95em}}
+@media print{.idx,.idxm{display:none}body.has-idx{padding-left:0}.sec>h2,.sub>h3{position:static}}
+.top{display:block;padding:0}
+.top .row1,.top .row2{display:flex;align-items:center;gap:6px;padding:7px 12px;overflow-x:auto;scrollbar-width:none}
+.top .row2{border-top:1px solid var(--line);background:var(--soft)}
+.top .row1{overflow:visible}
+.top .row2 a,.top .row2 .off{flex:0 0 auto}
+.idxm .idxp{left:8px;right:8px}
+.idx details.iu>summary,.idxp details.iu>summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:7px 8px;border-top:1px solid var(--line)}
+.idx a.on,.idxp a.on,.top .idxp a.on{background:var(--u);color:#fff}
+.idx b{margin-top:14px}
+.mrow .mlink{display:flex;justify-content:space-between;gap:10px}
+:root{--navh:98px}
+@media (min-width:701px){:root{--navh:98px}}
+@media (min-width:780px){
+ body.has-idx{padding-left:226px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:0;bottom:0;width:216px;overflow-y:auto;padding:4px 8px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (max-width:700px){:root{--navh:92px}.top{height:var(--navh)}.top .row1,.top .row2{padding:6px 8px;gap:4px}.top .row1 a,.top .row1 .off{padding:6px 8px}.top .idxm>summary{padding:6px 9px;font-size:13px}}
+@media print{body.has-idx{padding-left:0}.idx{display:none!important}}
+@media print{.top,.jump,.fab{display:none}body{font-size:12pt;background:#fff;color:#000}.q,.box{break-inside:avoid;box-shadow:none}details>summary{display:none}}
+.sbars{margin:10px 0 16px}
+.sbar{display:grid;grid-template-columns:minmax(0,17em) minmax(60px,1fr) 3.6em;gap:10px;align-items:center;margin:6px 0}
+.sbar .sl{line-height:1.3}.sbar .st{height:12px}
+.sbar .st i{display:block;height:100%;background:#3b6fd4;border-radius:0 4px 4px 0}
+.sbar .sv{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.sbar{grid-template-columns:1fr 3.6em;gap:3px 8px}.sbar .sl{grid-column:1/-1}}
+@media print{.sbar .st i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* reading layout shared with the other subjects: compact lines, one idea per line */
+body{font-size:16px;line-height:1.5}
+main{max-width:760px}
+p{margin:5px 0}
+ul,ol{margin:4px 0 8px;padding-left:1.6em}
+li{margin:2px 0;line-height:1.5}
+li>p{margin:2px 0}
+li>ul,li>ol{margin:2px 0}
+.ans{padding-top:8px}
+.ans>p,.qtext>p{margin:5px 0}
+.ans>p>strong:first-child{display:block;margin-bottom:2px}
+math{line-height:1.4;font-size:1.1em}
+math[display=block]{margin:8px 0;padding:2px 0;white-space:nowrap}
+.q{padding:14px 18px;margin:20px 0}
+.qhead{margin-bottom:8px}
+.box{margin:14px 0}
+table{margin:10px 0;line-height:1.45}
+th,td{padding:6px 10px}
+h2{margin:1.8em 0 .6em}
+h3{margin:1.2em 0 .4em}
+/* detailed index: question links under each heading */
+.qn{display:flex;flex-wrap:wrap;gap:4px;padding:3px 8px 8px 12px}
+.idx .qn a,.top .idxp .qn a,.toc .qn a{display:inline-block;font-size:11.5px;line-height:1.2;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--soft);color:var(--fg);text-decoration:none;white-space:nowrap}
+.idx .qn a:hover,.top .idxp .qn a:hover,.toc .qn a:hover{border-color:var(--u)}
+/* detailed home page */
+.units{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.units a{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:6px 10px;text-decoration:none;color:var(--fg);font-size:14px;background:var(--card)}
+.home.detail{display:block}
+.home.detail .card{margin:16px 0;scroll-margin-top:calc(var(--navh) + 8px)}
+.home.detail .card a.open{display:block;margin:10px 0 0;font-weight:650}
+.toc{margin:6px 0 4px}
+.toc>a{display:flex;justify-content:space-between;gap:8px;margin:0;padding:4px 8px;border:0;background:none;border-radius:6px;font-size:14px;line-height:1.35;text-decoration:none;color:var(--fg)}
+.toc>a.t2{font-weight:650;border-top:1px solid var(--line);border-radius:0;margin-top:4px;padding-top:7px}
+.toc>a.t3{padding-left:20px}
+.toc .n,.idx .n,.idxp .n{color:var(--mut);font-size:12px}
+@media (max-width:640px){body{font-size:16px}.q{padding:12px 12px}}
+.home.detail h3.bm{border:0;padding:0;margin:14px 0 4px;font-size:1em}
+.mrow{border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:2px 8px 4px}
+.home.detail .card .mrow a.mlink{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;padding:8px 2px 4px;border:0;background:none;text-decoration:none;color:var(--fg)}
+.mrow .toc{margin:0}
+.mrow .toc>summary{font-weight:500;font-size:13.5px;color:var(--mut)}
+.jump.marks a.on{background:var(--u);border-color:var(--u);color:#fff}
+/* headings wrap in full and scroll with the page; only the header stays pinned */
+.sec>h2,.sub>h3{position:static;height:auto;white-space:normal;overflow:visible;text-overflow:clip;box-shadow:none}
+.sub>h3{padding:0 0 0 10px}
+[id],.sec>h2[id],.sub>h3[id]{scroll-margin-top:calc(var(--navh) + 12px)}
+.top .row2 .sh,.top .row1 .sh{display:none}
+.idx b{margin-top:10px}
+.mw .katex,.ans .katex,.qtext .katex{max-width:100%}
+@media (max-width:900px){.top .row2 a,.top .row2 .off{padding:6px 8px;font-size:13px}}
+@media (max-width:700px){.top .row1 .lg,.top .row2 .lg{display:none}.top .row1 .sh,.top .row2 .sh{display:inline}
+ .top .row2 a,.top .row2 .off{flex:1 1 auto;text-align:center;padding:6px 3px;font-size:12.5px}.top .row2{gap:3px}
+ math[display=block]{font-size:.94em}.dm-n math[display=block]{font-size:.86em}.q{padding:12px 10px}
+ main .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;scrollbar-width:thin}
+ .dm-w .katex,.dm-n .katex,main .katex:has(math[display=block]){display:block}}
+@media (min-width:780px){body.has-idx .jump:not(.marks),body.has-idx .units{display:none}}
+@media (max-width:700px){.top:not(:has(.row2)){height:auto}:root:not(:has(.row2)){--navh:52px}}
+.fig{margin:14px 0;padding:10px 10px 6px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;font-family:system-ui,"Segoe UI",sans-serif}
+.fig figcaption{font-size:13.5px;color:var(--mut);text-align:center;margin-top:4px}
+@media (min-width:780px) and (max-width:900px){.dm-w{display:none}.dm-n{display:block}table.t-wide{display:none}table.t-alt{display:table}}
+table.t-wide.t10 th,table.t-wide.t10 td{padding:5px 4px;font-size:13px}
+table.t-wide.t10 math{font-size:1em}
+/* figures */
+.mrow .mlink{gap:10px}.mrow .mlink .n{white-space:nowrap}
+@media (max-width:420px){li>.katex,p>.katex,li>.mw>.katex,p>.mw>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
+.fig{margin:14px auto;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:14px;color:var(--mut)}
+.fig svg text{fill:var(--fg)}
+.fig{margin:24px auto}
+.exam{border:1px solid var(--u);border-left:5px solid var(--u);border-radius:10px;padding:10px 16px;margin:12px 0 18px;background:color-mix(in srgb,var(--u) 7%,transparent)}.exam>p:first-child{margin-top:0;color:var(--u);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.04em}.exam h4{margin:12px 0 4px}.fig{margin:14px auto;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:14px;color:var(--mut)}
+.fig svg text{fill:var(--fg)}
+.fig{margin:14px auto}
+.exam h4{margin:8px 0 2px}
+:root{--u:#2f855a}:root{--u:#2f855a}</style></head><body id="top" class="has-idx"><nav class="top"><div class="row1"><a href="index.html">Home</a><a href="Unit-1_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>1</a><a href="Unit-2_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>2</a><a href="Unit-3_Notes.html" class="on"><span class="lg">Unit </span><span class="sh">U</span>3</a><a href="Unit-4_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>4</a><a href="PYQ_Home.html">PYQ</a><details class="idxm"><summary></summary><div class="idxp"><b>On this page</b><a class="i2" href="#t-solid-solutions">Solid solutions<span class="n">4</span></a><a class="i3" href="#t-solid-solutions-m6">6 marks<span class="n">2</span></a><a class="i3" href="#t-solid-solutions-m10">10 marks<span class="n">2</span></a><a class="i2" href="#t-phase-diagrams-and-lever-rule">Phase diagrams and lever rule<span class="n">6</span></a><a class="i3" href="#t-phase-diagrams-and-lever-rule-m6">6 marks<span class="n">1</span></a><a class="i3" href="#t-phase-diagrams-and-lever-rule-m8">8 marks<span class="n">3</span></a><a class="i3" href="#t-phase-diagrams-and-lever-rule-m10">10 marks<span class="n">2</span></a><a class="i2" href="#t-solidification">Solidification<span class="n">2</span></a><a class="i3" href="#t-solidification-m8">8 marks<span class="n">1</span></a><a class="i3" href="#t-solidification-m10">10 marks<span class="n">1</span></a><a class="i2" href="#t-iron-carbon-diagram-and-steels">Iron-carbon diagram and steels<span class="n">9</span></a><a class="i3" href="#t-iron-carbon-diagram-and-steels-m6">6 marks<span class="n">1</span></a><a class="i3" href="#t-iron-carbon-diagram-and-steels-m8">8 marks<span class="n">1</span></a><a class="i3" href="#t-iron-carbon-diagram-and-steels-m9">9 marks<span class="n">1</span></a><a class="i3" href="#t-iron-carbon-diagram-and-steels-m10">10 marks<span class="n">6</span></a><a class="i2" href="#t-ttt-diagram">TTT diagram<span class="n">4</span></a><a class="i3" href="#t-ttt-diagram-m6">6 marks<span class="n">1</span></a><a class="i3" href="#t-ttt-diagram-m8">8 marks<span class="n">1</span></a><a class="i3" href="#t-ttt-diagram-m10">10 marks<span class="n">2</span></a><a class="i2" href="#t-heat-treatment">Heat treatment<span class="n">5</span></a><a class="i3" href="#t-heat-treatment-m6">6 marks<span class="n">1</span></a><a class="i3" href="#t-heat-treatment-m8">8 marks<span class="n">1</span></a><a class="i3" href="#t-heat-treatment-m10">10 marks<span class="n">3</span></a><a class="i2" href="#t-surface-hardening">Surface hardening<span class="n">4</span></a><a class="i3" href="#t-surface-hardening-m6">6 marks<span class="n">2</span></a><a class="i3" href="#t-surface-hardening-m8">8 marks<span class="n">1</span></a><a class="i3" href="#t-surface-hardening-m9">9 marks<span class="n">1</span></a></div></details></div><div class="row2"><a href="Unit-3_Notes.html">Notes</a><a href="Unit-3_Formulas-and-Methods.html"><span class="lg">Formula Sheet</span><span class="sh">Formulas</span></a><a href="Unit-3_Question-Bank-Solved.html"><span class="lg">Question Bank</span><span class="sh">QB</span></a><a href="PYQ_Unit-3.html" class="on">PYQs</a><span class="off">Derivations</span><span class="off"><span class="lg">Marks-wise</span><span class="sh">Marks</span></span></div></nav><aside class="idx"><b>On this page</b><a class="i2" href="#t-solid-solutions">Solid solutions<span class="n">4</span></a><a class="i3" href="#t-solid-solutions-m6">6 marks<span class="n">2</span></a><a class="i3" href="#t-solid-solutions-m10">10 marks<span class="n">2</span></a><a class="i2" href="#t-phase-diagrams-and-lever-rule">Phase diagrams and lever rule<span class="n">6</span></a><a class="i3" href="#t-phase-diagrams-and-lever-rule-m6">6 marks<span class="n">1</span></a><a class="i3" href="#t-phase-diagrams-and-lever-rule-m8">8 marks<span class="n">3</span></a><a class="i3" href="#t-phase-diagrams-and-lever-rule-m10">10 marks<span class="n">2</span></a><a class="i2" href="#t-solidification">Solidification<span class="n">2</span></a><a class="i3" href="#t-solidification-m8">8 marks<span class="n">1</span></a><a class="i3" href="#t-solidification-m10">10 marks<span class="n">1</span></a><a class="i2" href="#t-iron-carbon-diagram-and-steels">Iron-carbon diagram and steels<span class="n">9</span></a><a class="i3" href="#t-iron-carbon-diagram-and-steels-m6">6 marks<span class="n">1</span></a><a class="i3" href="#t-iron-carbon-diagram-and-steels-m8">8 marks<span class="n">1</span></a><a class="i3" href="#t-iron-carbon-diagram-and-steels-m9">9 marks<span class="n">1</span></a><a class="i3" href="#t-iron-carbon-diagram-and-steels-m10">10 marks<span class="n">6</span></a><a class="i2" href="#t-ttt-diagram">TTT diagram<span class="n">4</span></a><a class="i3" href="#t-ttt-diagram-m6">6 marks<span class="n">1</span></a><a class="i3" href="#t-ttt-diagram-m8">8 marks<span class="n">1</span></a><a class="i3" href="#t-ttt-diagram-m10">10 marks<span class="n">2</span></a><a class="i2" href="#t-heat-treatment">Heat treatment<span class="n">5</span></a><a class="i3" href="#t-heat-treatment-m6">6 marks<span class="n">1</span></a><a class="i3" href="#t-heat-treatment-m8">8 marks<span class="n">1</span></a><a class="i3" href="#t-heat-treatment-m10">10 marks<span class="n">3</span></a><a class="i2" href="#t-surface-hardening">Surface hardening<span class="n">4</span></a><a class="i3" href="#t-surface-hardening-m6">6 marks<span class="n">2</span></a><a class="i3" href="#t-surface-hardening-m8">8 marks<span class="n">1</span></a><a class="i3" href="#t-surface-hardening-m9">9 marks<span class="n">1</span></a></aside><main><h1>PYQ - Unit 3: Phase Diagrams, Heat Treatment and Structure-Property Correlation</h1><p>Material Science and Metallurgy (UE25ME231A). Previous year questions arranged topic-wise, then marks-wise (newest paper first): 34 of 34 solved. Parts asked in several papers appear once.</p><div class="jump"><a href="#t-solid-solutions">Solid solutions</a><a href="#t-phase-diagrams-and-lever-rule">Phase diagrams and lever rule</a><a href="#t-solidification">Solidification</a><a href="#t-iron-carbon-diagram-and-steels">Iron-carbon diagram and steels</a><a href="#t-ttt-diagram">TTT diagram</a><a href="#t-heat-treatment">Heat treatment</a><a href="#t-surface-hardening">Surface hardening</a></div><section class="sec"><h2 id="t-solid-solutions">Solid solutions</h2>
+<div class="jump marks"><a href="#t-solid-solutions-m6">6 marks (2)</a><a href="#t-solid-solutions-m10">10 marks (2)</a></div>
+
+<div class="sub"><h3 id="t-solid-solutions-m6">6 marks</h3>
+<section class="q" id="PYQ-P05-3b">
+<div class="qhead"><span class="id">PYQ-P05-3b</span><span class="mk">6 marks</span><span class="src">Asked 3 times: Dec 2023 UE21ME231A Q3.b (6m); Dec 2023 UE20ME201 Q3.a (6m); Jul 2023 UE19ME201 Q3.b (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P05-3b.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.b as printed in the Dec 2023 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definition</h4>
+<p>The Hume-Rothery rules are four rules that decide when one metal can dissolve substitutionally in another. If all four are met, solubility can be large, even complete.</p>
+<h4>The four rules</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Rule</th>
+<th>Condition</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Rule">Size factor</td><td data-l="Condition">radii differ by no more than about 15 %</td><td data-l="Reason">a big gap strains the lattice</td></tr>
+<tr><td data-l="Rule">Crystal structure</td><td data-l="Condition">same structure (both FCC, BCC or HCP)</td><td data-l="Reason">with different structures solubility must stop somewhere</td></tr>
+<tr><td data-l="Rule">Valence</td><td data-l="Condition">same valence</td><td data-l="Reason">a different valence favours compounds</td></tr>
+<tr><td data-l="Rule">Electronegativity</td><td data-l="Condition">nearly equal</td><td data-l="Reason">a large difference favours compounds, for example NaCl</td></tr>
+</tbody>
+</table></div>
+<h4>Size-factor formula</h4>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mtext> size difference</mtext><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>u</mi><mi>t</mi><mi>e</mi></mrow></msub><mo>−</mo><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\ \text{size difference}=\dfrac{r_{solute}-r_{solvent}}{r_{solvent}}\times100</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mi mathvariant="normal">%</mi><mtext> </mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mtext>size difference</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>u</mi><mi>t</mi><mi>e</mi></mrow></msub><mo>−</mo><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mfrac><mo>×</mo><mn>100</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}&amp;\%\  \\ &amp; \text{size difference} \\ &amp;=\dfrac{r_{solute}-r_{solvent}}{r_{solvent}}\times100\end{aligned}</annotation></semantics></math></span></span></p>
+<p>The rule asks for a value within 15 %.</p>
+<h4>Example</h4>
+<p>Cu and Ni have similar atomic size and both are FCC, so they dissolve completely in the liquid and the solid.</p>
+<p><strong>Exam-ready conclusion:</strong> maximum substitutional solubility is favoured by similar atomic size, the same crystal structure, the same valence and similar electronegativity.</p>
+<p>Read more: <a href="Unit-3_Notes.html#b">Unit 3 notes, topic B</a>.</p></div></details>
+</section>
+
+<section class="q" id="PYQ-P03-3b">
+<div class="qhead"><span class="id">PYQ-P03-3b</span><span class="mk">6 marks</span><span class="src">Asked 2 times: Jul 2023 UE21ME231A Q3.b (6m); Jul 2023 UE20ME201 Q3.b (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P03-3b.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.b as printed in the Jul 2023 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definition</h4>
+<p>An alloy is a solid solution of two or more metals, mixed uniformly in the solid state.</p>
+<ul>
+<li><strong>Solvent:</strong> the base metal, the host lattice.</li>
+<li><strong>Solute:</strong> the alloying element, dissolved in the host.</li>
+</ul>
+<h4>Types of solid solution</h4>
+<p><strong>A. Substitutional:</strong> the solute atom takes the place of a solvent atom on a normal lattice site.</p>
+<ul>
+<li>Disordered (random): no pattern, common at high temperature.</li>
+<li>Ordered: definite regular positions, seen at lower temperature or fixed atom ratios.</li>
+<li>Examples: Cu in Ni (Monel), brass.</li>
+</ul>
+<p><strong>B. Interstitial:</strong> the solute atom sits in the gaps between solvent atoms.</p>
+<ul>
+<li>The solute must be small: atomic radius below about 1 A.</li>
+<li>Examples: carbon and nitrogen in ferrite harden steel; hydrogen in steel during welding causes embrittlement.</li>
+</ul>
+<h4>Substitutional against interstitial</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Substitutional</th>
+<th>Interstitial</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Solute position</td><td data-l="Substitutional">on a lattice site</td><td data-l="Interstitial">in the gaps</td></tr>
+<tr><td data-l="">Solute size</td><td data-l="Substitutional">similar to solvent</td><td data-l="Interstitial">much smaller</td></tr>
+<tr><td data-l="">Sub-types</td><td data-l="Substitutional">disordered, ordered</td><td data-l="Interstitial">none</td></tr>
+<tr><td data-l="">Example</td><td data-l="Substitutional">Cu-Ni</td><td data-l="Interstitial">C in ferrite</td></tr>
+</tbody>
+</table></div>
+<p><strong>Exam-ready conclusion:</strong> a solid solution has one phase with uniformly distributed atoms; substitutional solutes replace solvent atoms, interstitial solutes occupy the gaps.</p>
+<p>Read more: <a href="Unit-3_Notes.html#a">Unit 3 notes, topic A</a>.</p></div></details>
+</section>
+
+</div><div class="sub"><h3 id="t-solid-solutions-m10">10 marks</h3>
+<section class="q" id="PYQ-P13-3a">
+<div class="qhead"><span class="id">PYQ-P13-3a</span><span class="mk">10 marks</span><span class="src">Asked 3 times: May 2026 UE20ME201 Q3.a (10m); Jul 2025 UE19ME201 Q3.a (10m); May 2024 UE21ME231A Q3.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P13-3a.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.a as printed in the May 2026 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definition</h4>
+<p>An alloy is a solid solution of two or more metals, mixed uniformly in the solid state.</p>
+<ul>
+<li><strong>Solvent:</strong> the base metal, the host lattice.</li>
+<li><strong>Solute:</strong> the alloying element, dissolved in the host.</li>
+</ul>
+<h4>Types of solid solution</h4>
+<p><strong>A. Substitutional:</strong> the solute atom takes the place of a solvent atom on a normal lattice site.</p>
+<ul>
+<li>Disordered (random): no pattern, common at high temperature.</li>
+<li>Ordered: definite regular positions, seen at lower temperature or fixed atom ratios.</li>
+<li>Examples: Cu in Ni (Monel), brass.</li>
+</ul>
+<p><strong>B. Interstitial:</strong> the solute atom sits in the gaps between solvent atoms.</p>
+<ul>
+<li>The solute must be small: atomic radius below about 1 A.</li>
+<li>Examples: carbon and nitrogen in ferrite harden steel; hydrogen in steel during welding causes embrittlement.</li>
+</ul>
+<h4>Substitutional against interstitial</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Substitutional</th>
+<th>Interstitial</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Solute position</td><td data-l="Substitutional">on a lattice site</td><td data-l="Interstitial">in the gaps</td></tr>
+<tr><td data-l="">Solute size</td><td data-l="Substitutional">similar to solvent</td><td data-l="Interstitial">much smaller</td></tr>
+<tr><td data-l="">Sub-types</td><td data-l="Substitutional">disordered, ordered</td><td data-l="Interstitial">none</td></tr>
+<tr><td data-l="">Example</td><td data-l="Substitutional">Cu-Ni</td><td data-l="Interstitial">C in ferrite</td></tr>
+</tbody>
+</table></div>
+<p><strong>Exam-ready conclusion:</strong> a solid solution has one phase with uniformly distributed atoms; substitutional solutes replace solvent atoms, interstitial solutes occupy the gaps.</p>
+<p>Read more: <a href="Unit-3_Notes.html#a">Unit 3 notes, topic A</a>.</p></div></details>
+</section>
+
+<section class="q" id="PYQ-P07-3a">
+<div class="qhead"><span class="id">PYQ-P07-3a</span><span class="mk">10 marks</span><span class="src">Asked once: May 2024 UE20ME201 Q3.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P07-3a.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.a as printed in the May 2024 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definition</h4>
+<p>An alloy is a solid solution of two or more metals, mixed uniformly in the solid state.</p>
+<ul>
+<li><strong>Solvent:</strong> the base metal, the host lattice.</li>
+<li><strong>Solute:</strong> the alloying element, dissolved in the host.</li>
+</ul>
+<h4>Types of solid solution</h4>
+<p><strong>A. Substitutional:</strong> the solute atom takes the place of a solvent atom on a normal lattice site.</p>
+<ul>
+<li>Disordered (random): no pattern, common at high temperature.</li>
+<li>Ordered: definite regular positions, seen at lower temperature or fixed atom ratios.</li>
+<li>Examples: Cu in Ni (Monel), brass.</li>
+</ul>
+<p><strong>B. Interstitial:</strong> the solute atom sits in the gaps between solvent atoms.</p>
+<ul>
+<li>The solute must be small: atomic radius below about 1 A.</li>
+<li>Examples: carbon and nitrogen in ferrite harden steel; hydrogen in steel during welding causes embrittlement.</li>
+</ul>
+<h4>The four rules</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Rule</th>
+<th>Condition</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Rule">Size factor</td><td data-l="Condition">radii differ by no more than about 15 %</td><td data-l="Reason">a big gap strains the lattice</td></tr>
+<tr><td data-l="Rule">Crystal structure</td><td data-l="Condition">same structure (both FCC, BCC or HCP)</td><td data-l="Reason">with different structures solubility must stop somewhere</td></tr>
+<tr><td data-l="Rule">Valence</td><td data-l="Condition">same valence</td><td data-l="Reason">a different valence favours compounds</td></tr>
+<tr><td data-l="Rule">Electronegativity</td><td data-l="Condition">nearly equal</td><td data-l="Reason">a large difference favours compounds, for example NaCl</td></tr>
+</tbody>
+</table></div>
+<h4>Size-factor formula</h4>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mtext> size difference</mtext><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>u</mi><mi>t</mi><mi>e</mi></mrow></msub><mo>−</mo><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\ \text{size difference}=\dfrac{r_{solute}-r_{solvent}}{r_{solvent}}\times100</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mi mathvariant="normal">%</mi><mtext> </mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mtext>size difference</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>u</mi><mi>t</mi><mi>e</mi></mrow></msub><mo>−</mo><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mfrac><mo>×</mo><mn>100</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}&amp;\%\  \\ &amp; \text{size difference} \\ &amp;=\dfrac{r_{solute}-r_{solvent}}{r_{solvent}}\times100\end{aligned}</annotation></semantics></math></span></span></p>
+<p>The rule asks for a value within 15 %.</p>
+<h4>Example</h4>
+<p>Cu and Ni have similar atomic size and both are FCC, so they dissolve completely in the liquid and the solid.</p>
+<p>Read more: <a href="Unit-3_Notes.html#b">Unit 3 notes, topic B</a>.</p></div></details>
+</section>
+
+</div></section><section class="sec"><h2 id="t-phase-diagrams-and-lever-rule">Phase diagrams and lever rule</h2>
+<div class="jump marks"><a href="#t-phase-diagrams-and-lever-rule-m6">6 marks (1)</a><a href="#t-phase-diagrams-and-lever-rule-m8">8 marks (3)</a><a href="#t-phase-diagrams-and-lever-rule-m10">10 marks (2)</a></div>
+
+<div class="sub"><h3 id="t-phase-diagrams-and-lever-rule-m6">6 marks</h3>
+<section class="q" id="PYQ-P04-3b">
+<div class="qhead"><span class="id">PYQ-P04-3b</span><span class="mk">6 marks</span><span class="src">Asked 3 times: Dec 2023 UE20ME201 Q3.b (6m); Jul 2023 UE20ME201 Q3.a (6m); Jul 2023 UE19ME201 Q3.a (6m) - read from the copper-silver figure in the Unit 3 slides</span></div>
+<div class="qtext"><p><img src="pyq-img/P04-3b.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.b as printed in the Dec 2023 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><p><strong>Copper-silver system:</strong> a binary eutectic diagram with limited solid solubility on both sides.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" font-family="sans-serif" font-size="13" fill="none" stroke="currentColor" stroke-width="1.5" style="max-width:100%;height:auto"><rect x="60.0" y="40.0" width="500" height="300.0"/><path d="M60 70 L420 166 L560 100" stroke="#c0392b" stroke-width="2"/><path d="M60 70 Q105 115 100 166 L516 166 L560 100" stroke="#2b7cb5" stroke-width="2"/><path d="M100 166 Q65 220 62 310 M516 166 Q545 220 555 310" stroke="#2f855a" stroke-width="2"/><text x="285" y="73" text-anchor="middle" fill="currentColor" stroke="none">Liquid</text><text x="210" y="142" text-anchor="middle" fill="currentColor" stroke="none">&#945; + L</text><text x="485" y="159" text-anchor="middle" fill="currentColor" stroke="none">&#946; + L</text><text x="75" y="145" text-anchor="middle" fill="currentColor" stroke="none">&#945;</text><text x="540" y="190" text-anchor="middle" fill="currentColor" stroke="none">&#946;</text><text x="285" y="250" text-anchor="middle" fill="currentColor" stroke="none">&#945; + &#946;</text><text x="225" y="102" text-anchor="middle" fill="currentColor" stroke="none">Liquidus</text><text x="150" y="128" text-anchor="middle" fill="currentColor" stroke="none">Solidus</text><text x="125" y="244" text-anchor="middle" fill="currentColor" stroke="none">Solvus</text><text x="235" y="161" text-anchor="middle" fill="currentColor" stroke="none">779 deg C</text><text x="50" y="68" text-anchor="middle" fill="currentColor" stroke="none">A</text><text x="112" y="160" text-anchor="middle" fill="currentColor" stroke="none">B</text><text x="69" y="286" text-anchor="middle" fill="currentColor" stroke="none">C</text><text x="420" y="160" text-anchor="middle" fill="currentColor" stroke="none">E</text><text x="568" y="100" text-anchor="middle" fill="currentColor" stroke="none">F</text><text x="502" y="160" text-anchor="middle" fill="currentColor" stroke="none">G</text><text x="542" y="301" text-anchor="middle" fill="currentColor" stroke="none">H</text><line x1="100" y1="166" x2="100" y2="178" stroke-dasharray="3 3"/><text x="100" y="186" text-anchor="middle" fill="currentColor" stroke="none">8.0</text><line x1="420" y1="166" x2="420" y2="178" stroke-dasharray="3 3"/><text x="420" y="186" text-anchor="middle" fill="currentColor" stroke="none">71.9</text><line x1="516" y1="166" x2="516" y2="178" stroke-dasharray="3 3"/><text x="516" y="186" text-anchor="middle" fill="currentColor" stroke="none">91.2</text><text x="52" y="344" text-anchor="end" fill="currentColor" stroke="none">200</text><text x="52" y="284" text-anchor="end" fill="currentColor" stroke="none">400</text><text x="52" y="224" text-anchor="end" fill="currentColor" stroke="none">600</text><text x="52" y="164" text-anchor="end" fill="currentColor" stroke="none">800</text><text x="52" y="104" text-anchor="end" fill="currentColor" stroke="none">1000</text><text x="52" y="44" text-anchor="end" fill="currentColor" stroke="none">1200</text><text x="60" y="358" text-anchor="middle" fill="currentColor" stroke="none">0</text><text x="160" y="358" text-anchor="middle" fill="currentColor" stroke="none">20</text><text x="260" y="358" text-anchor="middle" fill="currentColor" stroke="none">40</text><text x="360" y="358" text-anchor="middle" fill="currentColor" stroke="none">60</text><text x="460" y="358" text-anchor="middle" fill="currentColor" stroke="none">80</text><text x="560" y="358" text-anchor="middle" fill="currentColor" stroke="none">100</text><text x="60" y="376" text-anchor="middle" fill="currentColor" stroke="none">Cu</text><text x="560" y="376" text-anchor="middle" fill="currentColor" stroke="none">Ag</text><text x="310" y="376" text-anchor="middle" fill="currentColor" stroke="none">Composition (wt% Ag)</text><text x="60" y="32" text-anchor="start" fill="currentColor" stroke="none">Temperature (deg C)</text></svg><figcaption>Copper-silver phase diagram (redrawn from the Unit 3 slides)</figcaption></figure>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Components</td>
+<td>Cu and Ag, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">C=2</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span></td>
+<td>copper-rich solid solution (silver dissolved in copper)</td>
+</tr>
+<tr>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span></td>
+<td>silver-rich solid solution (copper dissolved in silver)</td>
+</tr>
+<tr>
+<td>Liquidus AEF</td>
+<td>above it the alloy is fully liquid</td>
+</tr>
+<tr>
+<td>Solidus ABEGF</td>
+<td>below it the alloy is fully solid; BEG is the eutectic horizontal</td>
+</tr>
+<tr>
+<td>Solvus BC and GH</td>
+<td>limit of solid solubility</td>
+</tr>
+<tr>
+<td>Two-phase regions</td>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>+</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">\alpha+L</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>+</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">\beta+L</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>+</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha+\beta</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td>Eutectic point E</td>
+<td>779 deg C, 71.9 wt% Ag</td>
+</tr>
+<tr>
+<td>Maximum solubility</td>
+<td>8.0 wt% Ag in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span>; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span> at 91.2 wt% Ag</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Eutectic reaction</strong> on cooling at E:</p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mtext>  </mtext><mo stretchy="false">(</mo><mn>71.9</mn><mi mathvariant="normal">%</mi><mtext> </mtext><mtext>Ag</mtext><mo stretchy="false">)</mo><mo>→</mo><mi>α</mi><mtext>  </mtext><mo stretchy="false">(</mo><mn>8.0</mn><mi mathvariant="normal">%</mi><mtext> </mtext><mtext>Ag</mtext><mo stretchy="false">)</mo><mo>+</mo><mi>β</mi><mtext>  </mtext><mo stretchy="false">(</mo><mn>91.2</mn><mi mathvariant="normal">%</mi><mtext> </mtext><mtext>Ag</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">L\;(71.9\%\,\text{Ag})\rightarrow\alpha\;(8.0\%\,\text{Ag})+\beta\;(91.2\%\,\text{Ag})</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mi>L</mi><mtext>  </mtext><mo stretchy="false">(</mo><mn>71.9</mn><mi mathvariant="normal">%</mi><mtext> </mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mtext>Ag</mtext><mo stretchy="false">)</mo><mo>→</mo><mi>α</mi><mtext>  </mtext><mo stretchy="false">(</mo><mn>8.0</mn><mi mathvariant="normal">%</mi><mtext> </mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mtext>Ag</mtext><mo stretchy="false">)</mo><mo>+</mo><mi>β</mi><mtext>  </mtext><mo stretchy="false">(</mo><mn>91.2</mn><mi mathvariant="normal">%</mi><mtext> </mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mtext>Ag</mtext><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}&amp;L\;(71.9\%\,  \\  &amp;\text{Ag})\rightarrow\alpha\;(8.0\%\,  \\  &amp;\text{Ag})+\beta\;(91.2\%\,  \\  &amp;\text{Ag})\end{aligned}</annotation></semantics></math></span></span></p>
+<p><strong>Gibbs phase rule (slide example):</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>+</mo><mi>F</mi><mo>=</mo><mi>C</mi><mo>+</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">P+F=C+N</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N=1</annotation></semantics></math></span> at 1 atm. In a single-phase region <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">F=2+1-1=2</annotation></semantics></math></span>.</p>
+<p>Read more: <a href="Unit-3_Notes.html#c">Unit 3 notes, topic C</a>.</p></div></details>
+</section>
+
+</div><div class="sub"><h3 id="t-phase-diagrams-and-lever-rule-m8">8 marks</h3>
+<section class="q" id="PYQ-P12-3a">
+<div class="qhead"><span class="id">PYQ-P12-3a</span><span class="mk">8 marks</span><span class="src">Asked once: Dec 2025 UE24ME231A Q3.a (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P12-3a.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.a as printed in the Dec 2025 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definitions</h4>
+<ul>
+<li><strong>Isomorphous system:</strong> the two components dissolve in each other completely, in the liquid and in the solid. Cu-Ni is the classic example.</li>
+<li><strong>Liquidus:</strong> the line below which solidification begins; above it the alloy is fully liquid.</li>
+<li><strong>Solidus:</strong> the line at and below which the alloy is completely solid.</li>
+</ul>
+<h4>Regions of the Cu-Ni diagram</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Region</th>
+<th>Phases</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Region">L</td><td data-l="Phases">liquid</td><td data-l="Where">high temperature</td></tr>
+<tr><td data-l="Region">alpha + L</td><td data-l="Phases">liquid and solid</td><td data-l="Where">between liquidus and solidus</td></tr>
+<tr><td data-l="Region">alpha</td><td data-l="Phases">solid solution</td><td data-l="Where">low temperature</td></tr>
+</tbody>
+</table></div>
+<p>A pure metal freezes at one temperature (Cu 1085 deg C, Ni 1453 deg C on the slide); an alloy freezes over a range.</p>
+<h4>Reading the diagram</h4>
+<ol>
+<li>Temperature and composition C0 give the phases present.</li>
+<li>They also give the composition of each phase (tie line).</li>
+<li>They also give the amount of each phase (lever rule).</li>
+</ol>
+<p>Read more: <a href="Unit-3_Notes.html#d">Unit 3 notes, topic D</a>.</p></div></details>
+</section>
+
+<section class="q" id="PYQ-P05-3a">
+<div class="qhead"><span class="id">PYQ-P05-3a</span><span class="mk">8 marks</span><span class="src">Asked once: Dec 2023 UE21ME231A Q3.a (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P05-3a.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.a as printed in the Dec 2023 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definition</h4>
+<p>An invariant reaction takes place at one fixed temperature and fixed compositions; it appears as a horizontal line on the diagram. The Fe-Fe3C diagram has three.</p>
+<h4>The three reactions</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Reaction</th>
+<th>Temperature</th>
+<th>Carbon</th>
+<th>On cooling</th>
+<th>Product</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Reaction">Peritectic</td><td data-l="Temperature">1493 deg C</td><td data-l="Carbon">0.09 wt%</td><td data-l="On cooling">liquid (0.53) + delta ferrite (0.09) gives austenite (0.17)</td><td data-l="Product">austenite</td></tr>
+<tr><td data-l="Reaction">Eutectic</td><td data-l="Temperature">1147 deg C</td><td data-l="Carbon">4.3 wt%</td><td data-l="On cooling">liquid (4.3) gives austenite (2.14) + cementite (6.67)</td><td data-l="Product">ledeburite (cast irons)</td></tr>
+<tr><td data-l="Reaction">Eutectoid</td><td data-l="Temperature">727 deg C</td><td data-l="Carbon">0.76 wt%</td><td data-l="On cooling">austenite (0.76) gives ferrite (0.022) + cementite (6.67)</td><td data-l="Product">pearlite (steels)</td></tr>
+</tbody>
+</table></div>
+<h4>How to tell them apart</h4>
+<ul>
+<li><strong>Eutectic:</strong> a liquid gives two solids.</li>
+<li><strong>Eutectoid:</strong> a solid gives two other solids.</li>
+<li><strong>Peritectic:</strong> a liquid and a solid give a new solid.</li>
+</ul>
+<h4>Importance</h4>
+<p>The peritectic is at low carbon and has almost no engineering importance. The eutectic gives cast irons. The eutectoid gives steels.</p>
+<p><strong>Exam-ready conclusion:</strong> peritectic 1493 deg C, eutectic 1147 deg C and eutectoid 727 deg C are the three invariant reactions; the eutectoid at 0.76 wt% C gives pearlite.</p>
+<p>Read more: <a href="Unit-3_Notes.html#i">Unit 3 notes, topic I</a>.</p></div></details>
+</section>
+
+<section class="q" id="PYQ-P03-3c">
+<div class="qhead"><span class="id">PYQ-P03-3c</span><span class="mk">8 marks</span><span class="src">Asked once: Jul 2023 UE21ME231A Q3.c (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P03-3c.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.c as printed in the Jul 2023 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Tie line</h4>
+<p>In a two-phase region:</p>
+<ol>
+<li>Draw a horizontal line at the alloy temperature across the region.</li>
+<li>Read the composition where it meets the left boundary and the right boundary.</li>
+<li>The two ends give the phase compositions.</li>
+</ol>
+<p>Slide example: 35 wt% Ni at 1250 deg C gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>L</mi></msub><mo>=</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">C_L=32</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>=</mo><mn>43</mn></mrow><annotation encoding="application/x-tex">C_\alpha=43</annotation></semantics></math></span> wt% Ni.</p>
+<h4>Lever rule</h4>
+<p>The fraction of a phase is the lever arm on the opposite side divided by the whole tie line.</p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mi>L</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mn>0</mn></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac><mspace width="2em"/><msub><mi>W</mi><mi>α</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac><mspace width="2em"/><msub><mi>W</mi><mi>L</mi></msub><mo>+</mo><msub><mi>W</mi><mi>α</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">W_L=\dfrac{C_\alpha-C_0}{C_\alpha-C_L}\qquad W_\alpha=\dfrac{C_0-C_L}{C_\alpha-C_L}\qquad W_L+W_\alpha=1</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>W</mi><mi>L</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mn>0</mn></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>W</mi><mi>α</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><msub><mi>W</mi><mi>L</mi></msub><mo>+</mo><msub><mi>W</mi><mi>α</mi></msub></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>1</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}W_L&amp;=\dfrac{C_\alpha-C_0}{C_\alpha-C_L}  \\  W_\alpha&amp;=\dfrac{C_0-C_L}{C_\alpha-C_L}  \\  W_L+W_\alpha&amp;=1\end{aligned}</annotation></semantics></math></span></span></p>
+<p>Mass of a phase = fraction x total mass.</p>
+<h4>Derivation (mass balance; a step the slides skip)</h4>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>=</mo><msub><mi>W</mi><mi>L</mi></msub><msub><mi>C</mi><mi>L</mi></msub><mo>+</mo><msub><mi>W</mi><mi>α</mi></msub><msub><mi>C</mi><mi>α</mi></msub><mo separator="true">,</mo><mspace width="1em"/><msub><mi>W</mi><mi>α</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>W</mi><mi>L</mi></msub><mtext> </mtext><mo>⇒</mo><mtext> </mtext><msub><mi>W</mi><mi>L</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mn>0</mn></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">C_0=W_LC_L+W_\alpha C_\alpha,\quad W_\alpha=1-W_L\ \Rightarrow\ W_L=\dfrac{C_\alpha-C_0}{C_\alpha-C_L}</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>C</mi><mn>0</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>W</mi><mi>L</mi></msub><msub><mi>C</mi><mi>L</mi></msub><mo>+</mo><msub><mi>W</mi><mi>α</mi></msub><msub><mi>C</mi><mi>α</mi></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>W</mi><mi>α</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>W</mi><mi>L</mi></msub><mtext> </mtext><mo>⇒</mo><mtext> </mtext><msub><mi>W</mi><mi>L</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mn>0</mn></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}C_0&amp;=W_LC_L+W_\alpha C_\alpha,  \\  W_\alpha&amp;=1-W_L\ \Rightarrow\ W_L=\dfrac{C_\alpha-C_0}{C_\alpha-C_L}\end{aligned}</annotation></semantics></math></span></span></p>
+<h4>Worked example</h4>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mi>L</mi></msub><mo>=</mo><mfrac><mrow><mn>43</mn><mo>−</mo><mn>35</mn></mrow><mrow><mn>43</mn><mo>−</mo><mn>32</mn></mrow></mfrac><mo>=</mo><mn>0.727</mn><mspace width="2em"/><msub><mi>W</mi><mi>α</mi></msub><mo>=</mo><mfrac><mrow><mn>35</mn><mo>−</mo><mn>32</mn></mrow><mrow><mn>43</mn><mo>−</mo><mn>32</mn></mrow></mfrac><mo>=</mo><mn>0.273</mn></mrow><annotation encoding="application/x-tex">W_L=\dfrac{43-35}{43-32}=0.727\qquad W_\alpha=\dfrac{35-32}{43-32}=0.273</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>W</mi><mi>L</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mn>43</mn><mo>−</mo><mn>35</mn></mrow><mrow><mn>43</mn><mo>−</mo><mn>32</mn></mrow></mfrac><mo>=</mo><mn>0.727</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>W</mi><mi>α</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mn>35</mn><mo>−</mo><mn>32</mn></mrow><mrow><mn>43</mn><mo>−</mo><mn>32</mn></mrow></mfrac><mo>=</mo><mn>0.273</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}W_L&amp;=\dfrac{43-35}{43-32}=0.727  \\  W_\alpha&amp;=\dfrac{35-32}{43-32}=0.273\end{aligned}</annotation></semantics></math></span></span></p>
+<p>So 72.7 % liquid and 27.3 % alpha. reads the same tie line as 31.5 and 42.5, giving 68 % and 32 %; state which reading you use.</p>
+<p><strong>Exam-ready conclusion:</strong> the tie line gives the compositions of the two phases and the lever rule gives their amounts.</p>
+<p>Read more: <a href="Unit-3_Notes.html#e">Unit 3 notes, topic E</a>.</p></div></details>
+</section>
+
+</div><div class="sub"><h3 id="t-phase-diagrams-and-lever-rule-m10">10 marks</h3>
+<section class="q" id="PYQ-P11-3b">
+<div class="qhead"><span class="id">PYQ-P11-3b</span><span class="mk">10 marks</span><span class="src">Asked 5 times: Jul 2025 UE20ME201 Q3.b (10m); Dec 2023 UE22ME231A Q3.a (7m); Dec 2023 UE20ME201 Q3.c (8m); Jul 2023 UE20ME201 Q3.c (8m); Jul 2023 UE19ME201 Q3.c (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P11-3b.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.b as printed in the Jul 2025 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definitions</h4>
+<ul>
+<li><strong>Isomorphous system:</strong> the two components dissolve in each other completely, in the liquid and in the solid. Cu-Ni is the classic example.</li>
+<li><strong>Liquidus:</strong> the line below which solidification begins; above it the alloy is fully liquid.</li>
+<li><strong>Solidus:</strong> the line at and below which the alloy is completely solid.</li>
+</ul>
+<h4>Regions of the Cu-Ni diagram</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Region</th>
+<th>Phases</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Region">L</td><td data-l="Phases">liquid</td><td data-l="Where">high temperature</td></tr>
+<tr><td data-l="Region">alpha + L</td><td data-l="Phases">liquid and solid</td><td data-l="Where">between liquidus and solidus</td></tr>
+<tr><td data-l="Region">alpha</td><td data-l="Phases">solid solution</td><td data-l="Where">low temperature</td></tr>
+</tbody>
+</table></div>
+<p>A pure metal freezes at one temperature (Cu 1085 deg C, Ni 1453 deg C on the slide); an alloy freezes over a range.</p>
+<h4>Reading the diagram</h4>
+<ol>
+<li>Temperature and composition C0 give the phases present.</li>
+<li>They also give the composition of each phase (tie line).</li>
+<li>They also give the amount of each phase (lever rule).</li>
+</ol>
+<h4>Gibbs phase rule</h4>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo>+</mo><mi>F</mi><mo>=</mo><mi>C</mi><mo>+</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">P+F=C+N</annotation></semantics></math></span></p>
+<p>P phases present, F degrees of freedom, C components, N non-compositional variables (temperature and pressure). At constant pressure N = 1:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo>+</mo><mi>F</mi><mo>=</mo><mi>C</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">P+F=C+1</annotation></semantics></math></span></p>
+<p>Example: Cu-Ag single phase, C = 2, P = 1, so F = 2 + 1 - 1 = 2.</p>
+<p><strong>Exam-ready conclusion:</strong> the Cu-Ni diagram has liquid, alpha + L and alpha regions; the phase rule at constant pressure is P + F = C + 1.</p>
+<p>Read more: <a href="Unit-3_Notes.html#d">Unit 3 notes, topic D</a>.</p></div></details>
+</section>
+
+<section class="q" id="PYQ-P08-3b">
+<div class="qhead"><span class="id">PYQ-P08-3b</span><span class="mk">10 marks</span><span class="src">Asked 2 times: May 2024 UE21ME231A Q3.b (10m); May 2024 UE20ME201 Q3.b (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P08-3b.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.b as printed in the May 2024 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><p><strong>1. Copper-nickel system.</strong></p>
+<h4>Definitions</h4>
+<ul>
+<li><strong>Isomorphous system:</strong> the two components dissolve in each other completely, in the liquid and in the solid. Cu-Ni is the classic example.</li>
+<li><strong>Liquidus:</strong> the line below which solidification begins; above it the alloy is fully liquid.</li>
+<li><strong>Solidus:</strong> the line at and below which the alloy is completely solid.</li>
+</ul>
+<h4>Regions of the Cu-Ni diagram</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Region</th>
+<th>Phases</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Region">L</td><td data-l="Phases">liquid</td><td data-l="Where">high temperature</td></tr>
+<tr><td data-l="Region">alpha + L</td><td data-l="Phases">liquid and solid</td><td data-l="Where">between liquidus and solidus</td></tr>
+<tr><td data-l="Region">alpha</td><td data-l="Phases">solid solution</td><td data-l="Where">low temperature</td></tr>
+</tbody>
+</table></div>
+<p>A pure metal freezes at one temperature (Cu 1085 deg C, Ni 1453 deg C on the slide); an alloy freezes over a range.</p>
+<h4>Reading the diagram</h4>
+<ol>
+<li>Temperature and composition C0 give the phases present.</li>
+<li>They also give the composition of each phase (tie line).</li>
+<li>They also give the amount of each phase (lever rule).</li>
+</ol>
+<p><strong>2. Copper-silver system.</strong>
+<strong>Copper-silver system:</strong> a binary eutectic diagram with limited solid solubility on both sides.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" font-family="sans-serif" font-size="13" fill="none" stroke="currentColor" stroke-width="1.5" style="max-width:100%;height:auto"><rect x="60.0" y="40.0" width="500" height="300.0"/><path d="M60 70 L420 166 L560 100" stroke="#c0392b" stroke-width="2"/><path d="M60 70 Q105 115 100 166 L516 166 L560 100" stroke="#2b7cb5" stroke-width="2"/><path d="M100 166 Q65 220 62 310 M516 166 Q545 220 555 310" stroke="#2f855a" stroke-width="2"/><text x="285" y="73" text-anchor="middle" fill="currentColor" stroke="none">Liquid</text><text x="210" y="142" text-anchor="middle" fill="currentColor" stroke="none">&#945; + L</text><text x="485" y="159" text-anchor="middle" fill="currentColor" stroke="none">&#946; + L</text><text x="75" y="145" text-anchor="middle" fill="currentColor" stroke="none">&#945;</text><text x="540" y="190" text-anchor="middle" fill="currentColor" stroke="none">&#946;</text><text x="285" y="250" text-anchor="middle" fill="currentColor" stroke="none">&#945; + &#946;</text><text x="225" y="102" text-anchor="middle" fill="currentColor" stroke="none">Liquidus</text><text x="150" y="128" text-anchor="middle" fill="currentColor" stroke="none">Solidus</text><text x="125" y="244" text-anchor="middle" fill="currentColor" stroke="none">Solvus</text><text x="235" y="161" text-anchor="middle" fill="currentColor" stroke="none">779 deg C</text><text x="50" y="68" text-anchor="middle" fill="currentColor" stroke="none">A</text><text x="112" y="160" text-anchor="middle" fill="currentColor" stroke="none">B</text><text x="69" y="286" text-anchor="middle" fill="currentColor" stroke="none">C</text><text x="420" y="160" text-anchor="middle" fill="currentColor" stroke="none">E</text><text x="568" y="100" text-anchor="middle" fill="currentColor" stroke="none">F</text><text x="502" y="160" text-anchor="middle" fill="currentColor" stroke="none">G</text><text x="542" y="301" text-anchor="middle" fill="currentColor" stroke="none">H</text><line x1="100" y1="166" x2="100" y2="178" stroke-dasharray="3 3"/><text x="100" y="186" text-anchor="middle" fill="currentColor" stroke="none">8.0</text><line x1="420" y1="166" x2="420" y2="178" stroke-dasharray="3 3"/><text x="420" y="186" text-anchor="middle" fill="currentColor" stroke="none">71.9</text><line x1="516" y1="166" x2="516" y2="178" stroke-dasharray="3 3"/><text x="516" y="186" text-anchor="middle" fill="currentColor" stroke="none">91.2</text><text x="52" y="344" text-anchor="end" fill="currentColor" stroke="none">200</text><text x="52" y="284" text-anchor="end" fill="currentColor" stroke="none">400</text><text x="52" y="224" text-anchor="end" fill="currentColor" stroke="none">600</text><text x="52" y="164" text-anchor="end" fill="currentColor" stroke="none">800</text><text x="52" y="104" text-anchor="end" fill="currentColor" stroke="none">1000</text><text x="52" y="44" text-anchor="end" fill="currentColor" stroke="none">1200</text><text x="60" y="358" text-anchor="middle" fill="currentColor" stroke="none">0</text><text x="160" y="358" text-anchor="middle" fill="currentColor" stroke="none">20</text><text x="260" y="358" text-anchor="middle" fill="currentColor" stroke="none">40</text><text x="360" y="358" text-anchor="middle" fill="currentColor" stroke="none">60</text><text x="460" y="358" text-anchor="middle" fill="currentColor" stroke="none">80</text><text x="560" y="358" text-anchor="middle" fill="currentColor" stroke="none">100</text><text x="60" y="376" text-anchor="middle" fill="currentColor" stroke="none">Cu</text><text x="560" y="376" text-anchor="middle" fill="currentColor" stroke="none">Ag</text><text x="310" y="376" text-anchor="middle" fill="currentColor" stroke="none">Composition (wt% Ag)</text><text x="60" y="32" text-anchor="start" fill="currentColor" stroke="none">Temperature (deg C)</text></svg><figcaption>Copper-silver phase diagram (redrawn from the Unit 3 slides)</figcaption></figure>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Components</td>
+<td>Cu and Ag, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">C=2</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span></td>
+<td>copper-rich solid solution (silver dissolved in copper)</td>
+</tr>
+<tr>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span></td>
+<td>silver-rich solid solution (copper dissolved in silver)</td>
+</tr>
+<tr>
+<td>Liquidus AEF</td>
+<td>above it the alloy is fully liquid</td>
+</tr>
+<tr>
+<td>Solidus ABEGF</td>
+<td>below it the alloy is fully solid; BEG is the eutectic horizontal</td>
+</tr>
+<tr>
+<td>Solvus BC and GH</td>
+<td>limit of solid solubility</td>
+</tr>
+<tr>
+<td>Two-phase regions</td>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>+</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">\alpha+L</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>+</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">\beta+L</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>+</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha+\beta</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td>Eutectic point E</td>
+<td>779 deg C, 71.9 wt% Ag</td>
+</tr>
+<tr>
+<td>Maximum solubility</td>
+<td>8.0 wt% Ag in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span>; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span> at 91.2 wt% Ag</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Eutectic reaction</strong> on cooling at E:</p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mtext>  </mtext><mo stretchy="false">(</mo><mn>71.9</mn><mi mathvariant="normal">%</mi><mtext> </mtext><mtext>Ag</mtext><mo stretchy="false">)</mo><mo>→</mo><mi>α</mi><mtext>  </mtext><mo stretchy="false">(</mo><mn>8.0</mn><mi mathvariant="normal">%</mi><mtext> </mtext><mtext>Ag</mtext><mo stretchy="false">)</mo><mo>+</mo><mi>β</mi><mtext>  </mtext><mo stretchy="false">(</mo><mn>91.2</mn><mi mathvariant="normal">%</mi><mtext> </mtext><mtext>Ag</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">L\;(71.9\%\,\text{Ag})\rightarrow\alpha\;(8.0\%\,\text{Ag})+\beta\;(91.2\%\,\text{Ag})</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mi>L</mi><mtext>  </mtext><mo stretchy="false">(</mo><mn>71.9</mn><mi mathvariant="normal">%</mi><mtext> </mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mtext>Ag</mtext><mo stretchy="false">)</mo><mo>→</mo><mi>α</mi><mtext>  </mtext><mo stretchy="false">(</mo><mn>8.0</mn><mi mathvariant="normal">%</mi><mtext> </mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mtext>Ag</mtext><mo stretchy="false">)</mo><mo>+</mo><mi>β</mi><mtext>  </mtext><mo stretchy="false">(</mo><mn>91.2</mn><mi mathvariant="normal">%</mi><mtext> </mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mtext>Ag</mtext><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}&amp;L\;(71.9\%\,  \\  &amp;\text{Ag})\rightarrow\alpha\;(8.0\%\,  \\  &amp;\text{Ag})+\beta\;(91.2\%\,  \\  &amp;\text{Ag})\end{aligned}</annotation></semantics></math></span></span></p>
+<p><strong>Gibbs phase rule (slide example):</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>+</mo><mi>F</mi><mo>=</mo><mi>C</mi><mo>+</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">P+F=C+N</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N=1</annotation></semantics></math></span> at 1 atm. In a single-phase region <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">F=2+1-1=2</annotation></semantics></math></span>.</p></div></details>
+</section>
+
+</div></section><section class="sec"><h2 id="t-solidification">Solidification</h2>
+<div class="jump marks"><a href="#t-solidification-m8">8 marks (1)</a><a href="#t-solidification-m10">10 marks (1)</a></div>
+
+<div class="sub"><h3 id="t-solidification-m8">8 marks</h3>
+<section class="q" id="PYQ-P09-3a">
+<div class="qhead"><span class="id">PYQ-P09-3a</span><span class="mk">8 marks</span><span class="src">Asked once: Dec 2024 UE23ME231A Q3.a (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P09-3a.png" width="674" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.a as printed in the Dec 2024 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definition</h4>
+<p>Solidification is the change from liquid to solid by nucleation and growth.</p>
+<ol>
+<li><strong>Nucleation:</strong> tiny stable solid nuclei form in the liquid.</li>
+<li><strong>Growth:</strong> each nucleus grows by adding atoms until neighbouring crystals meet.</li>
+</ol>
+<h4>Undercooling</h4>
+<p>At the melting point liquid and solid have equal free energy, so nothing freezes. The liquid must cool below it:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>T</mi><mo>=</mo><msub><mi>T</mi><mi>m</mi></msub><mo>−</mo><msub><mi>T</mi><mrow><mi>a</mi><mi>c</mi><mi>t</mi><mi>u</mi><mi>a</mi><mi>l</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta T=T_m-T_{actual}</annotation></semantics></math></span></p>
+<h4>Embryo and nucleus</h4>
+<ul>
+<li><strong>Embryo:</strong> a cluster smaller than the critical size, unstable.</li>
+<li><strong>Nucleus:</strong> a cluster larger than the critical size, stable and growing.</li>
+</ul>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>G</mi><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mi>π</mi><msup><mi>r</mi><mn>3</mn></msup><mi mathvariant="normal">Δ</mi><msub><mi>G</mi><mi>v</mi></msub><mo>+</mo><mn>4</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><msub><mi>γ</mi><mrow><mi>s</mi><mi>l</mi></mrow></msub><mspace width="2em"/><msup><mi>r</mi><mo>∗</mo></msup><mo>=</mo><mfrac><mrow><mn>2</mn><msub><mi>γ</mi><mrow><mi>s</mi><mi>l</mi></mrow></msub><msub><mi>T</mi><mi>m</mi></msub></mrow><mrow><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mi>f</mi></msub><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\Delta G=\dfrac43\pi r^3\Delta G_v+4\pi r^2\gamma_{sl}\qquad r^*=\dfrac{2\gamma_{sl}T_m}{\Delta H_f\,\Delta T}</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi mathvariant="normal">Δ</mi><mi>G</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mi>π</mi><msup><mi>r</mi><mn>3</mn></msup><mi mathvariant="normal">Δ</mi><msub><mi>G</mi><mi>v</mi></msub><mo>+</mo><mn>4</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><msub><mi>γ</mi><mrow><mi>s</mi><mi>l</mi></mrow></msub></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msup><mi>r</mi><mo>∗</mo></msup></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mn>2</mn><msub><mi>γ</mi><mrow><mi>s</mi><mi>l</mi></mrow></msub><msub><mi>T</mi><mi>m</mi></msub></mrow><mrow><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mi>f</mi></msub><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow></mfrac></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}\Delta G&amp;=\dfrac43\pi r^3\Delta G_v+4\pi r^2\gamma_{sl}  \\  r^*&amp;=\dfrac{2\gamma_{sl}T_m}{\Delta H_f\,\Delta T}\end{aligned}</annotation></semantics></math></span></span></p>
+<p>More undercooling gives a smaller critical radius, so nucleation is easier.</p>
+<h4>Homogeneous and heterogeneous nucleation</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Homogeneous</th>
+<th>Heterogeneous</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Where</td><td data-l="Homogeneous">inside the bulk liquid</td><td data-l="Heterogeneous">on impurities, mould walls, inoculants</td></tr>
+<tr><td data-l="">Undercooling</td><td data-l="Homogeneous">very high</td><td data-l="Heterogeneous">very small</td></tr>
+<tr><td data-l="">Reason</td><td data-l="Homogeneous">large surface-energy barrier</td><td data-l="Heterogeneous">foreign surface lowers the barrier</td></tr>
+</tbody>
+</table></div>
+<p><strong>Exam-ready conclusion:</strong> a nucleus must exceed the critical radius; heterogeneous nucleation needs far less undercooling than homogeneous.</p>
+<p>Read more: <a href="Unit-3_Notes.html#f">Unit 3 notes, topic F</a>.</p></div></details>
+</section>
+
+</div><div class="sub"><h3 id="t-solidification-m10">10 marks</h3>
+<section class="q" id="PYQ-P13-3b">
+<div class="qhead"><span class="id">PYQ-P13-3b</span><span class="mk">10 marks</span><span class="src">Asked 4 times: May 2026 UE20ME201 Q3.b (10m); Jul 2025 UE20ME201 Q3.a (10m); Jul 2025 UE19ME201 Q3.b (10m); Dec 2023 UE21ME231A Q3.c (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P13-3b.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.b as printed in the May 2026 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definition</h4>
+<p>Solidification is the change from liquid to solid by nucleation and growth.</p>
+<ol>
+<li><strong>Nucleation:</strong> tiny stable solid nuclei form in the liquid.</li>
+<li><strong>Growth:</strong> each nucleus grows by adding atoms until neighbouring crystals meet.</li>
+</ol>
+<h4>Undercooling</h4>
+<p>At the melting point liquid and solid have equal free energy, so nothing freezes. The liquid must cool below it:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>T</mi><mo>=</mo><msub><mi>T</mi><mi>m</mi></msub><mo>−</mo><msub><mi>T</mi><mrow><mi>a</mi><mi>c</mi><mi>t</mi><mi>u</mi><mi>a</mi><mi>l</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta T=T_m-T_{actual}</annotation></semantics></math></span></p>
+<h4>Embryo and nucleus</h4>
+<ul>
+<li><strong>Embryo:</strong> a cluster smaller than the critical size, unstable.</li>
+<li><strong>Nucleus:</strong> a cluster larger than the critical size, stable and growing.</li>
+</ul>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>G</mi><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mi>π</mi><msup><mi>r</mi><mn>3</mn></msup><mi mathvariant="normal">Δ</mi><msub><mi>G</mi><mi>v</mi></msub><mo>+</mo><mn>4</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><msub><mi>γ</mi><mrow><mi>s</mi><mi>l</mi></mrow></msub><mspace width="2em"/><msup><mi>r</mi><mo>∗</mo></msup><mo>=</mo><mfrac><mrow><mn>2</mn><msub><mi>γ</mi><mrow><mi>s</mi><mi>l</mi></mrow></msub><msub><mi>T</mi><mi>m</mi></msub></mrow><mrow><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mi>f</mi></msub><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\Delta G=\dfrac43\pi r^3\Delta G_v+4\pi r^2\gamma_{sl}\qquad r^*=\dfrac{2\gamma_{sl}T_m}{\Delta H_f\,\Delta T}</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi mathvariant="normal">Δ</mi><mi>G</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mi>π</mi><msup><mi>r</mi><mn>3</mn></msup><mi mathvariant="normal">Δ</mi><msub><mi>G</mi><mi>v</mi></msub><mo>+</mo><mn>4</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><msub><mi>γ</mi><mrow><mi>s</mi><mi>l</mi></mrow></msub></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msup><mi>r</mi><mo>∗</mo></msup></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mn>2</mn><msub><mi>γ</mi><mrow><mi>s</mi><mi>l</mi></mrow></msub><msub><mi>T</mi><mi>m</mi></msub></mrow><mrow><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mi>f</mi></msub><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow></mfrac></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}\Delta G&amp;=\dfrac43\pi r^3\Delta G_v+4\pi r^2\gamma_{sl}  \\  r^*&amp;=\dfrac{2\gamma_{sl}T_m}{\Delta H_f\,\Delta T}\end{aligned}</annotation></semantics></math></span></span></p>
+<p>More undercooling gives a smaller critical radius, so nucleation is easier.</p>
+<h4>Homogeneous and heterogeneous nucleation</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Homogeneous</th>
+<th>Heterogeneous</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Where</td><td data-l="Homogeneous">inside the bulk liquid</td><td data-l="Heterogeneous">on impurities, mould walls, inoculants</td></tr>
+<tr><td data-l="">Undercooling</td><td data-l="Homogeneous">very high</td><td data-l="Heterogeneous">very small</td></tr>
+<tr><td data-l="">Reason</td><td data-l="Homogeneous">large surface-energy barrier</td><td data-l="Heterogeneous">foreign surface lowers the barrier</td></tr>
+</tbody>
+</table></div>
+<p><strong>Exam-ready conclusion:</strong> a nucleus must exceed the critical radius; heterogeneous nucleation needs far less undercooling than homogeneous.</p>
+<p>Read more: <a href="Unit-3_Notes.html#f">Unit 3 notes, topic F</a>.</p></div></details>
+</section>
+
+</div></section><section class="sec"><h2 id="t-iron-carbon-diagram-and-steels">Iron-carbon diagram and steels</h2>
+<div class="jump marks"><a href="#t-iron-carbon-diagram-and-steels-m6">6 marks (1)</a><a href="#t-iron-carbon-diagram-and-steels-m8">8 marks (1)</a><a href="#t-iron-carbon-diagram-and-steels-m9">9 marks (1)</a><a href="#t-iron-carbon-diagram-and-steels-m10">10 marks (6)</a></div>
+
+<div class="sub"><h3 id="t-iron-carbon-diagram-and-steels-m6">6 marks</h3>
+<section class="q" id="PYQ-P03-4a">
+<div class="qhead"><span class="id">PYQ-P03-4a</span><span class="mk">6 marks</span><span class="src">Asked once: Jul 2023 UE21ME231A Q4.a (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P03-4a.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.a as printed in the Jul 2023 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Phases</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Phase</th>
+<th>Structure</th>
+<th>Carbon solubility</th>
+<th>Key facts</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Phase">Ferrite (alpha)</td><td data-l="Structure">BCC</td><td data-l="Carbon solubility">0.022 wt% at 727 deg C; 0.008 at room temperature</td><td data-l="Key facts">softest, ductile, magnetic</td></tr>
+<tr><td data-l="Phase">Austenite (gamma)</td><td data-l="Structure">FCC</td><td data-l="Carbon solubility">up to 2.14 wt% at 1147 deg C</td><td data-l="Key facts">soft, formable, non-magnetic; not stable below 727 deg C</td></tr>
+<tr><td data-l="Phase">Delta ferrite</td><td data-l="Structure">BCC</td><td data-l="Carbon solubility">about 0.1 wt% at high temperature</td><td data-l="Key facts">no technological importance</td></tr>
+<tr><td data-l="Phase">Cementite (Fe3C)</td><td data-l="Structure">orthorhombic</td><td data-l="Carbon solubility">exactly 6.67 wt% C</td><td data-l="Key facts">very hard and brittle; intermetallic compound</td></tr>
+</tbody>
+</table></div>
+<p>Austenite dissolves more carbon because FCC has larger interstitial voids than BCC.</p>
+<h4>Microconstituents</h4>
+<ul>
+<li><strong>Pearlite:</strong> lamellar mixture of ferrite and cementite, 0.76 wt% C, formed at 727 deg C from austenite.</li>
+<li><strong>Ledeburite:</strong> eutectic mixture of austenite and cementite, 4.3 wt% C, formed at 1147 deg C in cast irons.</li>
+</ul>
+<p>Read more: <a href="Unit-3_Notes.html#h">Unit 3 notes, topic H</a>.</p></div></details>
+</section>
+
+</div><div class="sub"><h3 id="t-iron-carbon-diagram-and-steels-m8">8 marks</h3>
+<section class="q" id="PYQ-P12-3b">
+<div class="qhead"><span class="id">PYQ-P12-3b</span><span class="mk">8 marks</span><span class="src">Asked once: Dec 2025 UE24ME231A Q3.b (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P12-3b.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.b as printed in the Dec 2025 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definition</h4>
+<p>Plain carbon steels are classified by carbon compared with the eutectoid composition, 0.76 wt% C, for slow equilibrium cooling.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Steel</th>
+<th>Carbon</th>
+<th>Pro-eutectoid phase</th>
+<th>Final structure</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Steel">Hypo-eutectoid</td><td data-l="Carbon">below 0.76 wt%</td><td data-l="Pro-eutectoid phase">ferrite</td><td data-l="Final structure">ferrite + pearlite</td></tr>
+<tr><td data-l="Steel">Eutectoid</td><td data-l="Carbon">0.76 wt%</td><td data-l="Pro-eutectoid phase">none</td><td data-l="Final structure">100 % pearlite</td></tr>
+<tr><td data-l="Steel">Hyper-eutectoid</td><td data-l="Carbon">0.76 to 2.14 wt%</td><td data-l="Pro-eutectoid phase">cementite</td><td data-l="Final structure">pearlite + cementite network</td></tr>
+</tbody>
+</table></div>
+<h4>Hypo-eutectoid steel</h4>
+<ol>
+<li>All austenite at the start.</li>
+<li>On cooling into the ferrite + austenite region, low-carbon ferrite forms first along austenite grain boundaries.</li>
+<li>The remaining austenite gets richer in carbon.</li>
+<li>At 727 deg C it has 0.76 wt% C and changes to pearlite.</li>
+</ol>
+<h4>Slow cooling only</h4>
+<p>All of this assumes equilibrium cooling; rapid cooling gives different results and the diagram is no longer valid. TTT diagrams are used instead.</p>
+<p>Read more: <a href="Unit-3_Notes.html#j">Unit 3 notes, topic J</a>.</p></div></details>
+</section>
+
+</div><div class="sub"><h3 id="t-iron-carbon-diagram-and-steels-m9">9 marks</h3>
+<section class="q" id="PYQ-P09-3b">
+<div class="qhead"><span class="id">PYQ-P09-3b</span><span class="mk">9 marks</span><span class="src">Asked once: Dec 2024 UE23ME231A Q3.b (9m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P09-3b.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.b as printed in the Dec 2024 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definition</h4>
+<p>The Fe-Fe3C diagram is the map of the phases of iron and carbon under very slow cooling. It stops at 6.67 wt% C, where cementite (Fe3C) forms.</p>
+<h4>Phases</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Phase</th>
+<th>Structure</th>
+<th>Carbon solubility</th>
+<th>Key facts</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Phase">Ferrite (alpha)</td><td data-l="Structure">BCC</td><td data-l="Carbon solubility">0.022 wt% at 727 deg C; 0.008 at room temperature</td><td data-l="Key facts">softest, ductile, magnetic</td></tr>
+<tr><td data-l="Phase">Austenite (gamma)</td><td data-l="Structure">FCC</td><td data-l="Carbon solubility">up to 2.14 wt% at 1147 deg C</td><td data-l="Key facts">soft, formable, non-magnetic; not stable below 727 deg C</td></tr>
+<tr><td data-l="Phase">Delta ferrite</td><td data-l="Structure">BCC</td><td data-l="Carbon solubility">about 0.1 wt% at high temperature</td><td data-l="Key facts">no technological importance</td></tr>
+<tr><td data-l="Phase">Cementite (Fe3C)</td><td data-l="Structure">orthorhombic</td><td data-l="Carbon solubility">exactly 6.67 wt% C</td><td data-l="Key facts">very hard and brittle; intermetallic compound</td></tr>
+</tbody>
+</table></div>
+<p>Austenite dissolves more carbon because FCC has larger interstitial voids than BCC.</p>
+<h4>Microconstituents</h4>
+<ul>
+<li><strong>Pearlite:</strong> lamellar mixture of ferrite and cementite, 0.76 wt% C, formed at 727 deg C from austenite.</li>
+<li><strong>Ledeburite:</strong> eutectic mixture of austenite and cementite, 4.3 wt% C, formed at 1147 deg C in cast irons.</li>
+</ul>
+<p>Read more: <a href="Unit-3_Notes.html#h">Unit 3 notes, topic H</a>.</p></div></details>
+</section>
+
+</div><div class="sub"><h3 id="t-iron-carbon-diagram-and-steels-m10">10 marks</h3>
+<section class="q" id="PYQ-P13-4a">
+<div class="qhead"><span class="id">PYQ-P13-4a</span><span class="mk">10 marks</span><span class="src">Asked 2 times: May 2026 UE20ME201 Q4.a (10m); Jul 2025 UE19ME201 Q4.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P13-4a.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.a as printed in the May 2026 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definition</h4>
+<p>The Fe-Fe3C diagram is the map of the phases of iron and carbon under very slow cooling. It stops at 6.67 wt% C, where cementite (Fe3C) forms.</p>
+<h4>Phases</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Phase</th>
+<th>Structure</th>
+<th>Carbon solubility</th>
+<th>Key facts</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Phase">Ferrite (alpha)</td><td data-l="Structure">BCC</td><td data-l="Carbon solubility">0.022 wt% at 727 deg C; 0.008 at room temperature</td><td data-l="Key facts">softest, ductile, magnetic</td></tr>
+<tr><td data-l="Phase">Austenite (gamma)</td><td data-l="Structure">FCC</td><td data-l="Carbon solubility">up to 2.14 wt% at 1147 deg C</td><td data-l="Key facts">soft, formable, non-magnetic; not stable below 727 deg C</td></tr>
+<tr><td data-l="Phase">Delta ferrite</td><td data-l="Structure">BCC</td><td data-l="Carbon solubility">about 0.1 wt% at high temperature</td><td data-l="Key facts">no technological importance</td></tr>
+<tr><td data-l="Phase">Cementite (Fe3C)</td><td data-l="Structure">orthorhombic</td><td data-l="Carbon solubility">exactly 6.67 wt% C</td><td data-l="Key facts">very hard and brittle; intermetallic compound</td></tr>
+</tbody>
+</table></div>
+<p>Austenite dissolves more carbon because FCC has larger interstitial voids than BCC.</p>
+<h4>Microconstituents</h4>
+<ul>
+<li><strong>Pearlite:</strong> lamellar mixture of ferrite and cementite, 0.76 wt% C, formed at 727 deg C from austenite.</li>
+<li><strong>Ledeburite:</strong> eutectic mixture of austenite and cementite, 4.3 wt% C, formed at 1147 deg C in cast irons.</li>
+</ul>
+<p>Read more: <a href="Unit-3_Notes.html#h">Unit 3 notes, topic H</a>.</p></div></details>
+</section>
+
+<section class="q" id="PYQ-P11-4a">
+<div class="qhead"><span class="id">PYQ-P11-4a</span><span class="mk">10 marks</span><span class="src">Asked 2 times: Jul 2025 UE20ME201 Q4.a (10m); Dec 2023 UE20ME201 Q4.b (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P11-4a.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.a as printed in the Jul 2025 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definition</h4>
+<p>The Fe-Fe3C diagram is the map of the phases of iron and carbon under very slow cooling. It stops at 6.67 wt% C, where cementite (Fe3C) forms.</p>
+<h4>Allotropy of pure iron</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Temperature</th>
+<th>Form</th>
+<th>Structure</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Temperature">room to 912 deg C</td><td data-l="Form">alpha iron (ferrite)</td><td data-l="Structure">BCC</td></tr>
+<tr><td data-l="Temperature">912 to 1394 deg C</td><td data-l="Form">gamma iron (austenite)</td><td data-l="Structure">FCC</td></tr>
+<tr><td data-l="Temperature">1394 to 1538 deg C</td><td data-l="Form">delta ferrite</td><td data-l="Structure">BCC</td></tr>
+</tbody>
+</table></div>
+<p>Melting is at 1538 deg C.</p>
+<h4>Phases</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Phase</th>
+<th>Structure</th>
+<th>Carbon solubility</th>
+<th>Key facts</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Phase">Ferrite (alpha)</td><td data-l="Structure">BCC</td><td data-l="Carbon solubility">0.022 wt% at 727 deg C; 0.008 at room temperature</td><td data-l="Key facts">softest, ductile, magnetic</td></tr>
+<tr><td data-l="Phase">Austenite (gamma)</td><td data-l="Structure">FCC</td><td data-l="Carbon solubility">up to 2.14 wt% at 1147 deg C</td><td data-l="Key facts">soft, formable, non-magnetic; not stable below 727 deg C</td></tr>
+<tr><td data-l="Phase">Delta ferrite</td><td data-l="Structure">BCC</td><td data-l="Carbon solubility">about 0.1 wt% at high temperature</td><td data-l="Key facts">no technological importance</td></tr>
+<tr><td data-l="Phase">Cementite (Fe3C)</td><td data-l="Structure">orthorhombic</td><td data-l="Carbon solubility">exactly 6.67 wt% C</td><td data-l="Key facts">very hard and brittle; intermetallic compound</td></tr>
+</tbody>
+</table></div>
+<p>Austenite dissolves more carbon because FCC has larger interstitial voids than BCC.</p>
+<p><strong>Invariant reactions.</strong></p>
+<h4>The three reactions</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Reaction</th>
+<th>Temperature</th>
+<th>Carbon</th>
+<th>On cooling</th>
+<th>Product</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Reaction">Peritectic</td><td data-l="Temperature">1493 deg C</td><td data-l="Carbon">0.09 wt%</td><td data-l="On cooling">liquid (0.53) + delta ferrite (0.09) gives austenite (0.17)</td><td data-l="Product">austenite</td></tr>
+<tr><td data-l="Reaction">Eutectic</td><td data-l="Temperature">1147 deg C</td><td data-l="Carbon">4.3 wt%</td><td data-l="On cooling">liquid (4.3) gives austenite (2.14) + cementite (6.67)</td><td data-l="Product">ledeburite (cast irons)</td></tr>
+<tr><td data-l="Reaction">Eutectoid</td><td data-l="Temperature">727 deg C</td><td data-l="Carbon">0.76 wt%</td><td data-l="On cooling">austenite (0.76) gives ferrite (0.022) + cementite (6.67)</td><td data-l="Product">pearlite (steels)</td></tr>
+</tbody>
+</table></div>
+<h4>How to tell them apart</h4>
+<ul>
+<li><strong>Eutectic:</strong> a liquid gives two solids.</li>
+<li><strong>Eutectoid:</strong> a solid gives two other solids.</li>
+<li><strong>Peritectic:</strong> a liquid and a solid give a new solid.</li>
+</ul>
+<p>Read more: <a href="Unit-3_Notes.html#i">Unit 3 notes, topic I</a>.</p></div></details>
+</section>
+
+<section class="q" id="PYQ-P08-4a">
+<div class="qhead"><span class="id">PYQ-P08-4a</span><span class="mk">10 marks</span><span class="src">Asked once: May 2024 UE21ME231A Q4.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P08-4a.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.a as printed in the May 2024 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definition</h4>
+<p>The Fe-Fe3C diagram is the map of the phases of iron and carbon under very slow cooling. It stops at 6.67 wt% C, where cementite (Fe3C) forms.</p>
+<h4>Allotropy of pure iron</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Temperature</th>
+<th>Form</th>
+<th>Structure</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Temperature">room to 912 deg C</td><td data-l="Form">alpha iron (ferrite)</td><td data-l="Structure">BCC</td></tr>
+<tr><td data-l="Temperature">912 to 1394 deg C</td><td data-l="Form">gamma iron (austenite)</td><td data-l="Structure">FCC</td></tr>
+<tr><td data-l="Temperature">1394 to 1538 deg C</td><td data-l="Form">delta ferrite</td><td data-l="Structure">BCC</td></tr>
+</tbody>
+</table></div>
+<p>Melting is at 1538 deg C.</p>
+<h4>Phases</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Phase</th>
+<th>Structure</th>
+<th>Carbon solubility</th>
+<th>Key facts</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Phase">Ferrite (alpha)</td><td data-l="Structure">BCC</td><td data-l="Carbon solubility">0.022 wt% at 727 deg C; 0.008 at room temperature</td><td data-l="Key facts">softest, ductile, magnetic</td></tr>
+<tr><td data-l="Phase">Austenite (gamma)</td><td data-l="Structure">FCC</td><td data-l="Carbon solubility">up to 2.14 wt% at 1147 deg C</td><td data-l="Key facts">soft, formable, non-magnetic; not stable below 727 deg C</td></tr>
+<tr><td data-l="Phase">Delta ferrite</td><td data-l="Structure">BCC</td><td data-l="Carbon solubility">about 0.1 wt% at high temperature</td><td data-l="Key facts">no technological importance</td></tr>
+<tr><td data-l="Phase">Cementite (Fe3C)</td><td data-l="Structure">orthorhombic</td><td data-l="Carbon solubility">exactly 6.67 wt% C</td><td data-l="Key facts">very hard and brittle; intermetallic compound</td></tr>
+</tbody>
+</table></div>
+<p>Austenite dissolves more carbon because FCC has larger interstitial voids than BCC.</p>
+<h4>Microconstituents</h4>
+<ul>
+<li><strong>Pearlite:</strong> lamellar mixture of ferrite and cementite, 0.76 wt% C, formed at 727 deg C from austenite.</li>
+<li><strong>Ledeburite:</strong> eutectic mixture of austenite and cementite, 4.3 wt% C, formed at 1147 deg C in cast irons.</li>
+</ul>
+<p>Read more: <a href="Unit-3_Notes.html#h">Unit 3 notes, topic H</a>.</p></div></details>
+</section>
+
+<section class="q" id="PYQ-P08-4b">
+<div class="qhead"><span class="id">PYQ-P08-4b</span><span class="mk">10 marks</span><span class="src">Asked once: May 2024 UE21ME231A Q4.b (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P08-4b.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.b as printed in the May 2024 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Hypo-eutectoid steel</h4>
+<ol>
+<li>All austenite at the start.</li>
+<li>On cooling into the ferrite + austenite region, low-carbon ferrite forms first along austenite grain boundaries.</li>
+<li>The remaining austenite gets richer in carbon.</li>
+<li>At 727 deg C it has 0.76 wt% C and changes to pearlite.</li>
+</ol>
+<h4>Hyper-eutectoid steel</h4>
+<p>Same path, but cementite forms first along the grain boundaries; the austenite falls to 0.76 wt% C and then changes to pearlite. A continuous cementite network makes the steel extremely brittle.</p>
+<h4>Slow cooling only</h4>
+<p>All of this assumes equilibrium cooling; rapid cooling gives different results and the diagram is no longer valid. TTT diagrams are used instead.</p>
+<p>Read more: <a href="Unit-3_Notes.html#j">Unit 3 notes, topic J</a>.</p></div></details>
+</section>
+
+<section class="q" id="PYQ-P07-4a">
+<div class="qhead"><span class="id">PYQ-P07-4a</span><span class="mk">10 marks</span><span class="src">Asked once: May 2024 UE20ME201 Q4.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P07-4a.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.a as printed in the May 2024 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definition</h4>
+<p>The Fe-Fe3C diagram is the map of the phases of iron and carbon under very slow cooling. It stops at 6.67 wt% C, where cementite (Fe3C) forms.</p>
+<h4>Allotropy of pure iron</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Temperature</th>
+<th>Form</th>
+<th>Structure</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Temperature">room to 912 deg C</td><td data-l="Form">alpha iron (ferrite)</td><td data-l="Structure">BCC</td></tr>
+<tr><td data-l="Temperature">912 to 1394 deg C</td><td data-l="Form">gamma iron (austenite)</td><td data-l="Structure">FCC</td></tr>
+<tr><td data-l="Temperature">1394 to 1538 deg C</td><td data-l="Form">delta ferrite</td><td data-l="Structure">BCC</td></tr>
+</tbody>
+</table></div>
+<p>Melting is at 1538 deg C.</p>
+<h4>Phases</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Phase</th>
+<th>Structure</th>
+<th>Carbon solubility</th>
+<th>Key facts</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Phase">Ferrite (alpha)</td><td data-l="Structure">BCC</td><td data-l="Carbon solubility">0.022 wt% at 727 deg C; 0.008 at room temperature</td><td data-l="Key facts">softest, ductile, magnetic</td></tr>
+<tr><td data-l="Phase">Austenite (gamma)</td><td data-l="Structure">FCC</td><td data-l="Carbon solubility">up to 2.14 wt% at 1147 deg C</td><td data-l="Key facts">soft, formable, non-magnetic; not stable below 727 deg C</td></tr>
+<tr><td data-l="Phase">Delta ferrite</td><td data-l="Structure">BCC</td><td data-l="Carbon solubility">about 0.1 wt% at high temperature</td><td data-l="Key facts">no technological importance</td></tr>
+<tr><td data-l="Phase">Cementite (Fe3C)</td><td data-l="Structure">orthorhombic</td><td data-l="Carbon solubility">exactly 6.67 wt% C</td><td data-l="Key facts">very hard and brittle; intermetallic compound</td></tr>
+</tbody>
+</table></div>
+<p>Austenite dissolves more carbon because FCC has larger interstitial voids than BCC.</p>
+<h4>Microconstituents</h4>
+<ul>
+<li><strong>Pearlite:</strong> lamellar mixture of ferrite and cementite, 0.76 wt% C, formed at 727 deg C from austenite.</li>
+<li><strong>Ledeburite:</strong> eutectic mixture of austenite and cementite, 4.3 wt% C, formed at 1147 deg C in cast irons.</li>
+</ul>
+<p>Read more: <a href="Unit-3_Notes.html#h">Unit 3 notes, topic H</a>.</p></div></details>
+</section>
+
+<section class="q" id="PYQ-P06-3c">
+<div class="qhead"><span class="id">PYQ-P06-3c</span><span class="mk">10 marks</span><span class="src">Asked 4 times: Dec 2023 UE22ME231A Q3.c (10m); Dec 2023 UE21ME231A Q4.a (10m); Jul 2023 UE20ME201 Q4.c (8m); Jul 2023 UE19ME201 Q4.c (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P06-3c.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.c as printed in the Dec 2023 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definition</h4>
+<p>The Fe-Fe3C diagram is the map of the phases of iron and carbon under very slow cooling. It stops at 6.67 wt% C, where cementite (Fe3C) forms.</p>
+<h4>Allotropy of pure iron</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Temperature</th>
+<th>Form</th>
+<th>Structure</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Temperature">room to 912 deg C</td><td data-l="Form">alpha iron (ferrite)</td><td data-l="Structure">BCC</td></tr>
+<tr><td data-l="Temperature">912 to 1394 deg C</td><td data-l="Form">gamma iron (austenite)</td><td data-l="Structure">FCC</td></tr>
+<tr><td data-l="Temperature">1394 to 1538 deg C</td><td data-l="Form">delta ferrite</td><td data-l="Structure">BCC</td></tr>
+</tbody>
+</table></div>
+<p>Melting is at 1538 deg C.</p>
+<h4>Phases</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Phase</th>
+<th>Structure</th>
+<th>Carbon solubility</th>
+<th>Key facts</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Phase">Ferrite (alpha)</td><td data-l="Structure">BCC</td><td data-l="Carbon solubility">0.022 wt% at 727 deg C; 0.008 at room temperature</td><td data-l="Key facts">softest, ductile, magnetic</td></tr>
+<tr><td data-l="Phase">Austenite (gamma)</td><td data-l="Structure">FCC</td><td data-l="Carbon solubility">up to 2.14 wt% at 1147 deg C</td><td data-l="Key facts">soft, formable, non-magnetic; not stable below 727 deg C</td></tr>
+<tr><td data-l="Phase">Delta ferrite</td><td data-l="Structure">BCC</td><td data-l="Carbon solubility">about 0.1 wt% at high temperature</td><td data-l="Key facts">no technological importance</td></tr>
+<tr><td data-l="Phase">Cementite (Fe3C)</td><td data-l="Structure">orthorhombic</td><td data-l="Carbon solubility">exactly 6.67 wt% C</td><td data-l="Key facts">very hard and brittle; intermetallic compound</td></tr>
+</tbody>
+</table></div>
+<p>Austenite dissolves more carbon because FCC has larger interstitial voids than BCC.</p>
+<h4>Microconstituents</h4>
+<ul>
+<li><strong>Pearlite:</strong> lamellar mixture of ferrite and cementite, 0.76 wt% C, formed at 727 deg C from austenite.</li>
+<li><strong>Ledeburite:</strong> eutectic mixture of austenite and cementite, 4.3 wt% C, formed at 1147 deg C in cast irons.</li>
+</ul>
+<h4>Classification by carbon</h4>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Carbon (wt%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Iron</td>
+<td>below 0.008</td>
+</tr>
+<tr>
+<td>Steels</td>
+<td>0.008 to 2.14</td>
+</tr>
+<tr>
+<td>Cast irons</td>
+<td>2.14 to 6.7</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Exam-ready conclusion:</strong> iron changes BCC, FCC, BCC on heating; the diagram gives ferrite, austenite, cementite, pearlite and ledeburite, and divides iron-carbon alloys into steels and cast irons at 2.14 wt% C.</p>
+<p>Read more: <a href="Unit-3_Notes.html#h">Unit 3 notes, topic H</a>.</p></div></details>
+</section>
+
+</div></section><section class="sec"><h2 id="t-ttt-diagram">TTT diagram</h2>
+<div class="jump marks"><a href="#t-ttt-diagram-m6">6 marks (1)</a><a href="#t-ttt-diagram-m8">8 marks (1)</a><a href="#t-ttt-diagram-m10">10 marks (2)</a></div>
+
+<div class="sub"><h3 id="t-ttt-diagram-m6">6 marks</h3>
+<section class="q" id="PYQ-P02-4b">
+<div class="qhead"><span class="id">PYQ-P02-4b</span><span class="mk">6 marks</span><span class="src">Asked once: Jul 2023 UE20ME201 Q4.b (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P02-4b.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.b as printed in the Jul 2023 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definition</h4>
+<p>The TTT (time-temperature-transformation) diagram shows the non-equilibrium products formed when austenite is held at a constant temperature below 727 deg C. It is for one composition only and is also called the isothermal transformation diagram, Bain's curve or C-curve.</p>
+<p>Why needed: the Fe-Fe3C diagram holds only for very slow cooling.</p>
+<h4>Construction</h4>
+<ol>
+<li>Cut many small identical samples.</li>
+<li>Heat them to fully austenite.</li>
+<li>Move a set into a salt bath at one constant temperature below 727 deg C.</li>
+<li>Hold each for a different time, then quench.</li>
+<li>Check hardness and microstructure.</li>
+<li>Repeat at other temperatures; join the start points and the finish points to get two C-shaped curves.</li>
+</ol>
+<p>Axes: temperature (vertical), time on a log scale (horizontal).</p>
+<h4>Products</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Product</th>
+<th>Formed</th>
+<th>Structure</th>
+<th>Hardness</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Product">Coarse pearlite</td><td data-l="Formed">about 650 to 727 deg C</td><td data-l="Structure">thick lamellae</td><td data-l="Hardness">low</td></tr>
+<tr><td data-l="Product">Fine pearlite</td><td data-l="Formed">about 540 to 650 deg C (near nose)</td><td data-l="Structure">thin lamellae</td><td data-l="Hardness">higher</td></tr>
+<tr><td data-l="Product">Upper bainite</td><td data-l="Formed">about 300 to 540 deg C</td><td data-l="Structure">feathery, not lamellar</td><td data-l="Hardness">higher still</td></tr>
+<tr><td data-l="Product">Lower bainite</td><td data-l="Formed">about 200 to 300 deg C</td><td data-l="Structure">needle-like</td><td data-l="Hardness">high</td></tr>
+<tr><td data-l="Product">Spheroidite</td><td data-l="Formed">long hold just below 727 deg C</td><td data-l="Structure">cementite spheres in ferrite</td><td data-l="Hardness">lowest</td></tr>
+<tr><td data-l="Product">Martensite</td><td data-l="Formed">quench past the critical rate</td><td data-l="Structure">BCT needles</td><td data-l="Hardness">highest, brittle</td></tr>
+</tbody>
+</table></div>
+<p><strong>Cooling curves on the diagram.</strong></p>
+<h4>The eight curves</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Curve</th>
+<th>Cooling</th>
+<th>Structure obtained</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Curve">1</td><td data-l="Cooling">very slow</td><td data-l="Structure obtained">coarse pearlite</td></tr>
+<tr><td data-l="Curve">2</td><td data-l="Cooling">faster</td><td data-l="Structure obtained">medium pearlite</td></tr>
+<tr><td data-l="Curve">3</td><td data-l="Cooling">faster again</td><td data-l="Structure obtained">medium + fine pearlite</td></tr>
+<tr><td data-l="Curve">4</td><td data-l="Cooling">faster</td><td data-l="Structure obtained">fine pearlite + upper bainite</td></tr>
+<tr><td data-l="Curve">5</td><td data-l="Cooling">fast</td><td data-l="Structure obtained">pearlite + austenite + martensite</td></tr>
+<tr><td data-l="Curve">6</td><td data-l="Cooling">drastic quench, nose avoided</td><td data-l="Structure obtained">fully martensite</td></tr>
+<tr><td data-l="Curve">7</td><td data-l="Cooling">tangent to the nose</td><td data-l="Structure obtained">austenite + martensite (critical cooling rate)</td></tr>
+<tr><td data-l="Curve">8</td><td data-l="Cooling">quench to bainite range, then hold</td><td data-l="Structure obtained">lower bainite</td></tr>
+</tbody>
+</table></div>
+<h4>Critical cooling rate (CCR)</h4>
+<p>The curve that just touches the nose. Faster than CCR gives fully martensite; slower gives at least some pearlite.</p>
+<p>Read more: <a href="Unit-3_Notes.html#l">Unit 3 notes, topic L</a>.</p></div></details>
+</section>
+
+</div><div class="sub"><h3 id="t-ttt-diagram-m8">8 marks</h3>
+<section class="q" id="PYQ-P03-4c">
+<div class="qhead"><span class="id">PYQ-P03-4c</span><span class="mk">8 marks</span><span class="src">Asked once: Jul 2023 UE21ME231A Q4.c (8m) - check with faculty: the slides and notes draw the TTT diagram for one composition only and give no separate hypo or hyper eutectoid curves</span></div>
+<div class="qtext"><p><img src="pyq-img/P03-4c.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.c as printed in the Jul 2023 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><p>The course material gives one TTT diagram. Draw it as below, then state which pro-eutectoid phase forms first in the other two steels, which the course describes for slow cooling.</p>
+<h4>Definition</h4>
+<p>The TTT (time-temperature-transformation) diagram shows the non-equilibrium products formed when austenite is held at a constant temperature below 727 deg C. It is for one composition only and is also called the isothermal transformation diagram, Bain's curve or C-curve.</p>
+<p>Why needed: the Fe-Fe3C diagram holds only for very slow cooling.</p>
+<h4>Construction</h4>
+<ol>
+<li>Cut many small identical samples.</li>
+<li>Heat them to fully austenite.</li>
+<li>Move a set into a salt bath at one constant temperature below 727 deg C.</li>
+<li>Hold each for a different time, then quench.</li>
+<li>Check hardness and microstructure.</li>
+<li>Repeat at other temperatures; join the start points and the finish points to get two C-shaped curves.</li>
+</ol>
+<p>Axes: temperature (vertical), time on a log scale (horizontal).</p>
+<h4>Products</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Product</th>
+<th>Formed</th>
+<th>Structure</th>
+<th>Hardness</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Product">Coarse pearlite</td><td data-l="Formed">about 650 to 727 deg C</td><td data-l="Structure">thick lamellae</td><td data-l="Hardness">low</td></tr>
+<tr><td data-l="Product">Fine pearlite</td><td data-l="Formed">about 540 to 650 deg C (near nose)</td><td data-l="Structure">thin lamellae</td><td data-l="Hardness">higher</td></tr>
+<tr><td data-l="Product">Upper bainite</td><td data-l="Formed">about 300 to 540 deg C</td><td data-l="Structure">feathery, not lamellar</td><td data-l="Hardness">higher still</td></tr>
+<tr><td data-l="Product">Lower bainite</td><td data-l="Formed">about 200 to 300 deg C</td><td data-l="Structure">needle-like</td><td data-l="Hardness">high</td></tr>
+<tr><td data-l="Product">Spheroidite</td><td data-l="Formed">long hold just below 727 deg C</td><td data-l="Structure">cementite spheres in ferrite</td><td data-l="Hardness">lowest</td></tr>
+<tr><td data-l="Product">Martensite</td><td data-l="Formed">quench past the critical rate</td><td data-l="Structure">BCT needles</td><td data-l="Hardness">highest, brittle</td></tr>
+</tbody>
+</table></div>
+<p><strong>Hypo and hyper eutectoid steels (slow cooling).</strong></p>
+<h4>Hypo-eutectoid steel</h4>
+<ol>
+<li>All austenite at the start.</li>
+<li>On cooling into the ferrite + austenite region, low-carbon ferrite forms first along austenite grain boundaries.</li>
+<li>The remaining austenite gets richer in carbon.</li>
+<li>At 727 deg C it has 0.76 wt% C and changes to pearlite.</li>
+</ol>
+<h4>Hyper-eutectoid steel</h4>
+<p>Same path, but cementite forms first along the grain boundaries; the austenite falls to 0.76 wt% C and then changes to pearlite. A continuous cementite network makes the steel extremely brittle.</p>
+<p>Read more: <a href="Unit-3_Notes.html#k">Unit 3 notes, topic K</a>.</p></div></details>
+</section>
+
+</div><div class="sub"><h3 id="t-ttt-diagram-m10">10 marks</h3>
+<section class="q" id="PYQ-P11-4b">
+<div class="qhead"><span class="id">PYQ-P11-4b</span><span class="mk">10 marks</span><span class="src">Asked once: Jul 2025 UE20ME201 Q4.b (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P11-4b.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.b as printed in the Jul 2025 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definition</h4>
+<p>The TTT (time-temperature-transformation) diagram shows the non-equilibrium products formed when austenite is held at a constant temperature below 727 deg C. It is for one composition only and is also called the isothermal transformation diagram, Bain's curve or C-curve.</p>
+<p>Why needed: the Fe-Fe3C diagram holds only for very slow cooling.</p>
+<h4>Construction</h4>
+<ol>
+<li>Cut many small identical samples.</li>
+<li>Heat them to fully austenite.</li>
+<li>Move a set into a salt bath at one constant temperature below 727 deg C.</li>
+<li>Hold each for a different time, then quench.</li>
+<li>Check hardness and microstructure.</li>
+<li>Repeat at other temperatures; join the start points and the finish points to get two C-shaped curves.</li>
+</ol>
+<p>Axes: temperature (vertical), time on a log scale (horizontal).</p>
+<h4>Products</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Product</th>
+<th>Formed</th>
+<th>Structure</th>
+<th>Hardness</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Product">Coarse pearlite</td><td data-l="Formed">about 650 to 727 deg C</td><td data-l="Structure">thick lamellae</td><td data-l="Hardness">low</td></tr>
+<tr><td data-l="Product">Fine pearlite</td><td data-l="Formed">about 540 to 650 deg C (near nose)</td><td data-l="Structure">thin lamellae</td><td data-l="Hardness">higher</td></tr>
+<tr><td data-l="Product">Upper bainite</td><td data-l="Formed">about 300 to 540 deg C</td><td data-l="Structure">feathery, not lamellar</td><td data-l="Hardness">higher still</td></tr>
+<tr><td data-l="Product">Lower bainite</td><td data-l="Formed">about 200 to 300 deg C</td><td data-l="Structure">needle-like</td><td data-l="Hardness">high</td></tr>
+<tr><td data-l="Product">Spheroidite</td><td data-l="Formed">long hold just below 727 deg C</td><td data-l="Structure">cementite spheres in ferrite</td><td data-l="Hardness">lowest</td></tr>
+<tr><td data-l="Product">Martensite</td><td data-l="Formed">quench past the critical rate</td><td data-l="Structure">BCT needles</td><td data-l="Hardness">highest, brittle</td></tr>
+</tbody>
+</table></div>
+<p><strong>Pearlite.</strong>
+Just below 727 deg C, diffusion is fast. Carbon can travel far, so the layers of ferrite and cementite are thick: coarse pearlite, about 650 to 727 deg C.</p>
+<p>Lower down, diffusion is slow. Layers are thin: fine pearlite, about 540 to 650 deg C, near the nose.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Coarse pearlite</th>
+<th>Fine pearlite</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Temperature</td><td data-l="Coarse pearlite">about 650 to 727 deg C</td><td data-l="Fine pearlite">about 540 to 650 deg C</td></tr>
+<tr><td data-l="">Layers</td><td data-l="Coarse pearlite">thick, widely spaced</td><td data-l="Fine pearlite">thin, close</td></tr>
+<tr><td data-l="">Properties</td><td data-l="Coarse pearlite">softer, very ductile</td><td data-l="Fine pearlite">harder, stronger</td></tr>
+</tbody>
+</table></div>
+<p><strong>Bainite.</strong>
+At a low enough temperature (the slide says 540 deg C) bainite forms instead of fine pearlite.</p>
+<p>It is also ferrite plus cementite, but not in layers.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Upper bainite</th>
+<th>Lower bainite</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Temperature</td><td data-l="Upper bainite">about 300 to 540 deg C</td><td data-l="Lower bainite">about 200 to 300 deg C</td></tr>
+<tr><td data-l="">Look</td><td data-l="Upper bainite">feathery; elongated cementite particles in ferrite</td><td data-l="Lower bainite">needle-like (acicular); very fine carbide in ferrite needles, like tempered martensite</td></tr>
+</tbody>
+</table></div>
+<p>Read more: <a href="Unit-3_Notes.html#k">Unit 3 notes, topic K</a>.</p></div></details>
+</section>
+
+<section class="q" id="PYQ-P10-4b">
+<div class="qhead"><span class="id">PYQ-P10-4b</span><span class="mk">10 marks</span><span class="src">Asked 3 times: Jul 2025 UE19ME201 Q4.b (10m); Dec 2023 UE21ME231A Q4.b (10m); Jul 2023 UE19ME201 Q4.a (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P10-4b.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.b as printed in the Jul 2025 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definition</h4>
+<p>The TTT (time-temperature-transformation) diagram shows the non-equilibrium products formed when austenite is held at a constant temperature below 727 deg C. It is for one composition only and is also called the isothermal transformation diagram, Bain's curve or C-curve.</p>
+<p>Why needed: the Fe-Fe3C diagram holds only for very slow cooling.</p>
+<h4>Construction</h4>
+<ol>
+<li>Cut many small identical samples.</li>
+<li>Heat them to fully austenite.</li>
+<li>Move a set into a salt bath at one constant temperature below 727 deg C.</li>
+<li>Hold each for a different time, then quench.</li>
+<li>Check hardness and microstructure.</li>
+<li>Repeat at other temperatures; join the start points and the finish points to get two C-shaped curves.</li>
+</ol>
+<p>Axes: temperature (vertical), time on a log scale (horizontal).</p>
+<h4>Products</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Product</th>
+<th>Formed</th>
+<th>Structure</th>
+<th>Hardness</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Product">Coarse pearlite</td><td data-l="Formed">about 650 to 727 deg C</td><td data-l="Structure">thick lamellae</td><td data-l="Hardness">low</td></tr>
+<tr><td data-l="Product">Fine pearlite</td><td data-l="Formed">about 540 to 650 deg C (near nose)</td><td data-l="Structure">thin lamellae</td><td data-l="Hardness">higher</td></tr>
+<tr><td data-l="Product">Upper bainite</td><td data-l="Formed">about 300 to 540 deg C</td><td data-l="Structure">feathery, not lamellar</td><td data-l="Hardness">higher still</td></tr>
+<tr><td data-l="Product">Lower bainite</td><td data-l="Formed">about 200 to 300 deg C</td><td data-l="Structure">needle-like</td><td data-l="Hardness">high</td></tr>
+<tr><td data-l="Product">Spheroidite</td><td data-l="Formed">long hold just below 727 deg C</td><td data-l="Structure">cementite spheres in ferrite</td><td data-l="Hardness">lowest</td></tr>
+<tr><td data-l="Product">Martensite</td><td data-l="Formed">quench past the critical rate</td><td data-l="Structure">BCT needles</td><td data-l="Hardness">highest, brittle</td></tr>
+</tbody>
+</table></div>
+<h4>Martensite</h4>
+<ul>
+<li>Forms by shear, without diffusion, almost instantly (athermal).</li>
+<li>Ms and Mf are about 240 and 25 deg C on the slide.</li>
+<li>Structure body-centred tetragonal; metastable; hardness rises with carbon.</li>
+</ul>
+<p><strong>Exam-ready conclusion:</strong> the TTT diagram predicts pearlite, bainite, spheroidite or martensite from the hold temperature and time; martensite needs a quench that misses the nose.</p>
+<p>Read more: <a href="Unit-3_Notes.html#k">Unit 3 notes, topic K</a>.</p></div></details>
+</section>
+
+</div></section><section class="sec"><h2 id="t-heat-treatment">Heat treatment</h2>
+<div class="jump marks"><a href="#t-heat-treatment-m6">6 marks (1)</a><a href="#t-heat-treatment-m8">8 marks (1)</a><a href="#t-heat-treatment-m10">10 marks (3)</a></div>
+
+<div class="sub"><h3 id="t-heat-treatment-m6">6 marks</h3>
+<section class="q" id="PYQ-P01-4b">
+<div class="qhead"><span class="id">PYQ-P01-4b</span><span class="mk">6 marks</span><span class="src">Asked once: Jul 2023 UE19ME201 Q4.b (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P01-4b.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.b as printed in the Jul 2023 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Full annealing</th>
+<th>Normalizing</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Heating temperature</td><td data-l="Full annealing">hypo-eutectoid: above A3 (notes: 30 to 50 deg C above); hyper-eutectoid: above A1</td><td data-l="Normalizing">30 to 80 deg C above A3 (hyper-eutectoid: above A1 or Acm)</td></tr>
+<tr><td data-l="">Cooling</td><td data-l="Full annealing">very slow, inside the furnace</td><td data-l="Normalizing">still air (air quenching), faster than annealing</td></tr>
+<tr><td data-l="">Microstructure</td><td data-l="Full annealing">coarse pearlite with excess ferrite</td><td data-l="Normalizing">fine-grained, uniform, fine pearlite</td></tr>
+<tr><td data-l="">Properties</td><td data-l="Full annealing">maximum softness and ductility</td><td data-l="Normalizing">finer, more uniform grains with higher strength and toughness than annealed steel</td></tr>
+<tr><td data-l="">Cost and time</td><td data-l="Full annealing">longer cycle, costly</td><td data-l="Normalizing">shorter cycle, cheaper; often replaces annealing in industry</td></tr>
+</tbody>
+</table></div>
+<p><strong>Applied to:</strong> normalizing is used mainly for unalloyed and low-alloy hypo-eutectoid steels.</p>
+<p><strong>Conclusion.</strong> Normalizing differs mainly in cooling: air instead of furnace. Faster cooling gives finer pearlite, so the steel is stronger and tougher but less soft. The slide's cooling rate numbers carry no time unit and are not quoted. Also part of assignment item 4.</p>
+<p>Read more: <a href="Unit-3_Notes.html#m">Unit 3 notes, topic M</a>.</p></div></details>
+</section>
+
+</div><div class="sub"><h3 id="t-heat-treatment-m8">8 marks</h3>
+<section class="q" id="PYQ-P09-3c">
+<div class="qhead"><span class="id">PYQ-P09-3c</span><span class="mk">8 marks</span><span class="src">Asked once: Dec 2024 UE23ME231A Q3.c (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P09-3c.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.c as printed in the Dec 2024 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><p><strong>1. Normalizing.</strong>
+Austenitize at 30 to 80 deg C above A3, then cool slowly, usually in still air.</p>
+<p>Aim: fine-grained, uniform, fine pearlite.</p>
+<p>Used mainly for unalloyed and low-alloy hypo-eutectoid steels. For hyper-eutectoid steels the temperature is 30 to 80 deg C above A1 or Acm.</p>
+<p>Air cooling is faster than annealing, so it is also called air quenching. Industry often uses normalizing instead of annealing, because annealing needs longer and costlier cycles.</p>
+<p>Result against annealing: finer, more uniform grains, higher strength and toughness, lower cost.</p>
+<p>( also gives a cooling rate "60-70 C" with no time unit shown, so no rate is stated here.)</p>
+<p><strong>2. Induction hardening.</strong>
+High-frequency current in a coil induces eddy currents that heat the surface very quickly. Water jets quench it at once.</p>
+<p>The depth of the hard layer is controlled by the frequency. The result is a hard outer layer on a soft core. Example on the slide: lathe slideways.</p>
+<p>Read more: <a href="Unit-3_Notes.html#p">Unit 3 notes, topic P</a>.</p></div></details>
+</section>
+
+</div><div class="sub"><h3 id="t-heat-treatment-m10">10 marks</h3>
+<section class="q" id="PYQ-P13-4b">
+<div class="qhead"><span class="id">PYQ-P13-4b</span><span class="mk">10 marks</span><span class="src">Asked once: May 2026 UE20ME201 Q4.b (10m) - the paper prints Heat Transfer processes; read as heat treatment</span></div>
+<div class="qtext"><p><img src="pyq-img/P13-4b.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.b as printed in the May 2026 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><p><strong>1. Full annealing.</strong>
+Annealing heats a metal and cools it slowly so that its structure settles into an ordered arrangement. It is used most for iron and steel.</p>
+<p>Stages: heat, soak, cool, usually to room temperature.</p>
+<p>Purposes: relieve stresses, make the metal soft, change ductility and toughness, refine grain, produce a definite microstructure.</p>
+<p>It is used on castings, forgings, rolled stock and press work.</p>
+<p>Types: full, process, stress-relief, recrystallization and spheroidise annealing.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Type</th>
+<th>How</th>
+<th>Result and use</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Type">Full annealing</td><td data-l="How">Heat hypo-eutectoid steel above A3 to single-phase austenite, soak, cool slowly in the furnace. Hyper-eutectoid steel is heated above A1</td><td data-l="Result and use">coarse pearlite with excess ferrite; soft, ductile; the softest condition</td></tr>
+<tr><td data-l="Type">Process annealing</td><td data-l="How">Heat cold-worked low-carbon steel below A1, cool in air. No phase change</td><td data-l="Result and use">removes strain hardening, restores ductility for more forming; used for wire and sheet</td></tr>
+<tr><td data-l="Type">Spheroidise annealing</td><td data-l="How">Heat to about A1 (727 deg C) or just below; cementite balls up</td><td data-l="Result and use">spheroidite; maximum softness, ductility and machinability</td></tr>
+</tbody>
+</table></div>
+<p>Objectives of spheroidising: soften steel, raise ductility and toughness, improve machinability and formability, reduce hardness, strength and wear resistance.</p>
+<p><strong>2. Normalizing.</strong>
+Austenitize at 30 to 80 deg C above A3, then cool slowly, usually in still air.</p>
+<p>Aim: fine-grained, uniform, fine pearlite.</p>
+<p>Used mainly for unalloyed and low-alloy hypo-eutectoid steels. For hyper-eutectoid steels the temperature is 30 to 80 deg C above A1 or Acm.</p>
+<p>Air cooling is faster than annealing, so it is also called air quenching. Industry often uses normalizing instead of annealing, because annealing needs longer and costlier cycles.</p>
+<p>Result against annealing: finer, more uniform grains, higher strength and toughness, lower cost.</p>
+<p>( also gives a cooling rate "60-70 C" with no time unit shown, so no rate is stated here.)</p>
+<p>Read more: <a href="Unit-3_Notes.html#m">Unit 3 notes, topic M</a>.</p></div></details>
+</section>
+
+<section class="q" id="PYQ-P07-4b">
+<div class="qhead"><span class="id">PYQ-P07-4b</span><span class="mk">10 marks</span><span class="src">Asked once: May 2024 UE20ME201 Q4.b (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P07-4b.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.b as printed in the May 2024 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><p><strong>1. Normalizing.</strong>
+Austenitize at 30 to 80 deg C above A3, then cool slowly, usually in still air.</p>
+<p>Aim: fine-grained, uniform, fine pearlite.</p>
+<p>Used mainly for unalloyed and low-alloy hypo-eutectoid steels. For hyper-eutectoid steels the temperature is 30 to 80 deg C above A1 or Acm.</p>
+<p>Air cooling is faster than annealing, so it is also called air quenching. Industry often uses normalizing instead of annealing, because annealing needs longer and costlier cycles.</p>
+<p>Result against annealing: finer, more uniform grains, higher strength and toughness, lower cost.</p>
+<p>( also gives a cooling rate "60-70 C" with no time unit shown, so no rate is stated here.)</p>
+<p><strong>2. Hardening.</strong>
+Heat into the austenite region, hold, then quench in water, oil or brine.</p>
+<p>If the cooling rate is faster than the critical cooling rate (topic L) the nose is bypassed and martensite forms. Martensite gives the hardness.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Steel</th>
+<th>Heating temperature</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Steel">Hypo-eutectoid</td><td data-l="Heating temperature">30 to 50 deg C above A3</td><td data-l="Why">completely austenite</td></tr>
+<tr><td data-l="Steel">Hyper-eutectoid</td><td data-l="Heating temperature">30 to 50 deg C above A1</td><td data-l="Why">pearlite turns to austenite, cementite is kept before quenching</td></tr>
+</tbody>
+</table></div>
+<p>Read more: <a href="Unit-3_Notes.html#m">Unit 3 notes, topic M</a>.</p></div></details>
+</section>
+
+<section class="q" id="PYQ-P04-4a">
+<div class="qhead"><span class="id">PYQ-P04-4a</span><span class="mk">10 marks</span><span class="src">Asked once: Dec 2023 UE20ME201 Q4.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P04-4a.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.a as printed in the Dec 2023 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definition</h4>
+<p>Heat treatment is a combination of heating and cooling operations on a solid metal or alloy to produce a particular microstructure and so the wanted properties.</p>
+<h4>Stages and objectives</h4>
+<p>Heat, soak, cool at the rate needed. Objectives: improve strength, impact resistance and ductility; relieve internal stress; refine grain; soften for machining and forming; improve wear and corrosion resistance; remove the effect of strain hardening.</p>
+<p>Critical temperatures: <strong>A1</strong> (below it no austenite), <strong>A3</strong> (above it all austenite), <strong>Acm</strong> (cementite line for hyper-eutectoid steel).</p>
+<h4>Annealing, normalizing, hardening, tempering</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Treatment</th>
+<th>How</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Treatment">Full annealing</td><td data-l="How">hypo-eutectoid steel above A3, soak, cool slowly in the furnace</td><td data-l="Result">coarse pearlite, soft, stress relieved</td></tr>
+<tr><td data-l="Treatment">Process annealing</td><td data-l="How">cold-worked low-carbon steel below A1, air cool; no phase change</td><td data-l="Result">removes strain hardening, restores ductility</td></tr>
+<tr><td data-l="Treatment">Spheroidise annealing</td><td data-l="How">about A1 or just below</td><td data-l="Result">cementite spheres; maximum softness and machinability</td></tr>
+<tr><td data-l="Treatment">Normalizing</td><td data-l="How">30 to 80 deg C above A3, cool in still air</td><td data-l="Result">fine, uniform pearlite; higher strength and toughness than annealing</td></tr>
+<tr><td data-l="Treatment">Hardening</td><td data-l="How">austenitize, quench in water, oil or brine faster than the critical rate</td><td data-l="Result">martensite, very hard</td></tr>
+<tr><td data-l="Treatment">Tempering</td><td data-l="How">reheat below A1 (150 to 700 deg C)</td><td data-l="Result">relieves stress, raises toughness, lowers hardness</td></tr>
+</tbody>
+</table></div>
+<p>Hardening temperature: 30 to 50 deg C above A3 (hypo-eutectoid) or above A1 (hyper-eutectoid).</p>
+<p>Read more: <a href="Unit-3_Notes.html#m">Unit 3 notes, topic M</a>.</p></div></details>
+</section>
+
+</div></section><section class="sec"><h2 id="t-surface-hardening">Surface hardening</h2>
+<div class="jump marks"><a href="#t-surface-hardening-m6">6 marks (2)</a><a href="#t-surface-hardening-m8">8 marks (1)</a><a href="#t-surface-hardening-m9">9 marks (1)</a></div>
+
+<div class="sub"><h3 id="t-surface-hardening-m6">6 marks</h3>
+<section class="q" id="PYQ-P03-4b">
+<div class="qhead"><span class="id">PYQ-P03-4b</span><span class="mk">6 marks</span><span class="src">Asked once: Jul 2023 UE21ME231A Q4.b (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P03-4b.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.b as printed in the Jul 2023 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definition and purpose</h4>
+<p>Surface heat treatment hardens only the outer layer, leaving a tough core, for gears, cams, crankshafts and dies that need wear resistance and fatigue life.</p>
+<ul>
+<li><strong>Case hardening:</strong> surface composition changed (carburizing, nitriding).</li>
+<li><strong>Surface hardening:</strong> no change of composition (induction, flame).</li>
+</ul>
+<p>High-frequency current in a coil induces eddy currents that heat the surface very quickly. Water jets quench it at once.</p>
+<p>The depth of the hard layer is controlled by the frequency. The result is a hard outer layer on a soft core. Example on the slide: lathe slideways.</p>
+<p>Read more: <a href="Unit-3_Notes.html#p">Unit 3 notes, topic P</a>.</p></div></details>
+</section>
+
+<section class="q" id="PYQ-P02-4a">
+<div class="qhead"><span class="id">PYQ-P02-4a</span><span class="mk">6 marks</span><span class="src">Asked once: Jul 2023 UE20ME201 Q4.a (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P02-4a.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.a as printed in the Jul 2023 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><p><strong>Method chosen: induction hardening.</strong></p>
+<h4>Definition and purpose</h4>
+<p>Surface heat treatment hardens only the outer layer, leaving a tough core, for gears, cams, crankshafts and dies that need wear resistance and fatigue life.</p>
+<ul>
+<li><strong>Case hardening:</strong> surface composition changed (carburizing, nitriding).</li>
+<li><strong>Surface hardening:</strong> no change of composition (induction, flame).</li>
+</ul>
+<p>High-frequency current in a coil induces eddy currents that heat the surface very quickly. Water jets quench it at once.</p>
+<p>The depth of the hard layer is controlled by the frequency. The result is a hard outer layer on a soft core. Example on the slide: lathe slideways.</p>
+<p>Read more: <a href="Unit-3_Notes.html#p">Unit 3 notes, topic P</a>.</p></div></details>
+</section>
+
+</div><div class="sub"><h3 id="t-surface-hardening-m8">8 marks</h3>
+<section class="q" id="PYQ-P06-3b">
+<div class="qhead"><span class="id">PYQ-P06-3b</span><span class="mk">8 marks</span><span class="src">Asked once: Dec 2023 UE22ME231A Q3.b (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P06-3b.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.b as printed in the Dec 2023 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><p><strong>(i) Flame hardening.</strong>
+Oxy-acetylene flames heat the surface above the upper critical temperature. The core heats by conduction. Water jets quench it.</p>
+<p>The steel needs enough carbon and alloying for hardenability.</p>
+<p>Case depth depends on the speed of travel, the distance from torch tip to surface, and the steel composition.</p>
+<p><strong>(ii) Induction hardening.</strong>
+High-frequency current in a coil induces eddy currents that heat the surface very quickly. Water jets quench it at once.</p>
+<p>The depth of the hard layer is controlled by the frequency. The result is a hard outer layer on a soft core. Example on the slide: lathe slideways.</p>
+<p>Read more: <a href="Unit-3_Notes.html#p">Unit 3 notes, topic P</a>.</p></div></details>
+</section>
+
+</div><div class="sub"><h3 id="t-surface-hardening-m9">9 marks</h3>
+<section class="q" id="PYQ-P12-3c">
+<div class="qhead"><span class="id">PYQ-P12-3c</span><span class="mk">9 marks</span><span class="src">Asked once: Dec 2025 UE24ME231A Q3.c (9m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P12-3c.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 3.c as printed in the Dec 2025 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><p><strong>1. Pack carburizing.</strong>
+Adding carbon to the outer skin is carburizing. The temperature is about 900 deg C. The longer the time, the deeper the hard layer. Quenching follows.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Method</th>
+<th>Medium</th>
+<th>Temperature</th>
+<th>Reactions as printed on the slides</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Method">Pack</td><td data-l="Medium">part packed in wood or charcoal with an energiser, barium carbonate 15 to 20 %</td><td data-l="Temperature">900 deg C</td><td data-l="Reactions as printed on the slides">2CO gives CO2 + C</td></tr>
+<tr><td data-l="Method">Liquid (salt bath)</td><td data-l="Medium">molten bath, 70 to 80 % sodium carbonate, 10 to 15 % sodium chloride, 6 to 10 % silicon carbide; part held for an hour</td><td data-l="Temperature">900 deg C</td><td data-l="Reactions as printed on the slides">SiC + 2Na2CO3 gives Na2SiO3 + Na2O + 2CO + C</td></tr>
+<tr><td data-l="Method">Liquid (cyanide)</td><td data-l="Medium">sodium cyanide with sodium chloride as activator</td><td data-l="Temperature">870 to 950 deg C</td><td data-l="Reactions as printed on the slides">2NaCN + 2O2 gives Na2CO3 + 2N + CO, then 2CO gives CO2 + C</td></tr>
+<tr><td data-l="Method">Gas</td><td data-l="Medium">gas-tight container with a hydrocarbon (methane, propane or butane) and a carrier gas</td><td data-l="Temperature">about 900 deg C</td><td data-l="Reactions as printed on the slides">CH4 gives 2H2 + C</td></tr>
+</tbody>
+</table></div>
+<p>In the salt bath, the sodium silicate and sodium oxide rise to the surface as a slag layer.</p>
+<p>Gas carburizing case depth is 0.25 to 1 mm. It is varied by time, temperature and gas composition.</p>
+<p>says grain refining is needed to prevent cracking.</p>
+<p>(The slides print the reactions without balancing them. They are copied as printed.)</p>
+<p><strong>2. Induction hardening.</strong>
+High-frequency current in a coil induces eddy currents that heat the surface very quickly. Water jets quench it at once.</p>
+<p>The depth of the hard layer is controlled by the frequency. The result is a hard outer layer on a soft core. Example on the slide: lathe slideways.</p>
+<p><strong>3. Normalizing.</strong>
+Austenitize at 30 to 80 deg C above A3, then cool slowly, usually in still air.</p>
+<p>Aim: fine-grained, uniform, fine pearlite.</p>
+<p>Used mainly for unalloyed and low-alloy hypo-eutectoid steels. For hyper-eutectoid steels the temperature is 30 to 80 deg C above A1 or Acm.</p>
+<p>Air cooling is faster than annealing, so it is also called air quenching. Industry often uses normalizing instead of annealing, because annealing needs longer and costlier cycles.</p>
+<p>Result against annealing: finer, more uniform grains, higher strength and toughness, lower cost.</p>
+<p>( also gives a cooling rate "60-70 C" with no time unit shown, so no rate is stated here.)</p>
+<p>Read more: <a href="Unit-3_Notes.html#p">Unit 3 notes, topic P</a>.</p></div></details>
+</section></div></section></main><a class="fab" href="#top">Top &uarr;</a></body></html>

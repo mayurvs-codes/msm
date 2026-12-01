@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unit 1: Review of Material Science - Formula Sheet and Methods</title><style>
+:root{--u:#3b6fd4;--bg:#f6f6f3;--fg:#1d2125;--mut:#5d646d;--card:#ffffff;--soft:#f3f4f6;--line:#e2e4e8;--box:#f5f8fc;--boxl:#dce5f2;--ok:#eef6f0;--okl:#b9d9c3}
+@media (prefers-color-scheme:dark){:root{--bg:#17191d;--fg:#e3e5e8;--mut:#a2a9b2;--card:#1f2227;--soft:#262a30;--line:#33383f;--box:#1d2330;--boxl:#2f3b50;--ok:#1b2a21;--okl:#2f4a39}}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+[id]{scroll-margin-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ut:color-mix(in srgb,var(--u) 80%,#000000)}
+@media (prefers-color-scheme:dark){body{--ut:color-mix(in srgb,var(--u) 45%,#ffffff)}}
+main{max-width:880px;margin:0 auto;padding:16px 20px 96px}
+.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--u);display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.top a,.top .off{white-space:nowrap;color:var(--fg);text-decoration:none;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--line);background:var(--card)}
+.top a:hover{background:var(--soft)}
+.top a.on{background:var(--u);border-color:var(--u);color:#fff;font-weight:600}
+.top .off{color:var(--mut);opacity:.6;cursor:not-allowed}
+.top .sep{width:1px;align-self:stretch;background:var(--line);margin:2px 4px}
+h1{font-size:1.55em;line-height:1.3;margin:.6em 0 .15em;font-weight:700}
+h1+p{color:var(--mut);margin:0 0 10px}
+h2{font-size:1.28em;line-height:1.35;border-bottom:2px solid var(--u);padding-bottom:5px;margin:2.4em 0 .8em;font-weight:700}
+h3{font-size:1.08em;margin:1.8em 0 .55em;font-weight:700;color:var(--fg);padding-left:10px;border-left:4px solid var(--u)}
+a{color:var(--ut)}
+p{margin:.6em 0}
+ul,ol{padding-left:1.5em;margin:.55em 0}
+li{margin:.35em 0}
+strong,b{font-weight:650}
+code{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:.9em}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.jump a{border:1px solid var(--line);color:var(--fg);background:var(--soft);border-radius:999px;padding:5px 12px;font-size:14px;line-height:1.3;text-decoration:none}
+.jump a:hover{border-color:var(--u)}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 11px;vertical-align:top;text-align:left;overflow-wrap:break-word}
+th{background:var(--soft);font-weight:650}
+.box{background:var(--box);border:1px solid var(--boxl);border-radius:10px;margin:14px 0 16px;overflow:hidden}
+.frow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 18px;padding:10px 16px;border-top:1px solid var(--boxl);align-items:baseline}
+.frow:first-child{border-top:0}
+.frow.wide{grid-template-columns:minmax(0,1fr)}
+.flab{font-weight:650;font-size:14.5px;color:var(--fg)}
+.fml{min-width:0}
+.fml>p{margin:.2em 0}
+.fml math{font-size:1.12em}
+.fml math[display=block]{width:fit-content;max-width:100%;margin:2px 0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:20px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.qhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mut);margin-bottom:8px;line-height:1.4}
+.qhead .id{background:var(--soft);border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:1px 8px;font-weight:700}
+.qhead .mk{border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:0 8px;font-weight:600}
+.qtext>p:first-child{margin-top:0}
+.opts{list-style:none;padding:0;margin:10px 0 6px;display:grid;gap:6px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts li{margin:0;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.opts .ok{color:var(--mut);margin-right:2px}
+details{margin-top:10px}
+details>summary{cursor:pointer;font-weight:650;color:var(--fg);list-style:none;padding:4px 0;display:inline-flex;align-items:center;gap:8px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--u);border-bottom:2px solid var(--u);transform:rotate(-45deg)}
+details[open]>summary::before{transform:rotate(45deg)}
+.ans{border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.ans li{margin:.45em 0}
+math{font-size:1.07em}
+math:not([display=block]),mstyle[displaystyle=false]{math-style:normal}
+math:not([display=block]) munder,math:not([display=block]) munderover{math-style:compact}
+math[display=block]{overflow-x:auto;overflow-y:hidden;padding:6px 0;margin:4px 0}
+.mw{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}
+.texerr{color:#cf222e}
+.mw,math[display=block]{scrollbar-width:thin}
+menclose[notation~=box]{border:1.5px solid var(--okl);padding:4px 10px;border-radius:6px;background:var(--ok)}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px}
+.card{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:16px 18px;background:var(--card)}
+.card h2{margin:0 0 2px;font-size:1.2em;border:0;padding:0}
+.card p{color:var(--mut);margin:0 0 12px}
+.card a{display:block;margin:8px 0;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--fg);text-decoration:none;font-weight:600}
+.card a:hover{border-color:var(--c)}
+.fab{position:fixed;right:14px;bottom:14px;z-index:6;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.dm-w{display:block}.dm-n{display:none}
+.tsc{overflow-x:auto;scrollbar-width:thin;margin:14px 0}.tsc table{margin:0}
+table.t-alt{display:none;width:auto;min-width:60%}
+@media (max-width:1000px){table.t-wide.t10{display:none}table.t-alt.t10{display:table}}
+@media (max-width:700px){table.t-wide{display:none}table.t-alt{display:table}}
+@media (max-width:700px){.dm-w{display:none}.dm-n{display:block}table.stk,table.stk tbody,table.stk tr,table.stk td{display:block;width:100%}table.stk thead{display:none}table.stk tr{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;overflow:hidden;background:var(--card)}table.stk td{border:0;border-top:1px solid var(--line);padding:6px 10px}table.stk td:first-child{border-top:0;background:var(--soft);font-weight:600}table.stk td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--mut)}}
+@media (max-width:640px){body{font-size:16px}main{padding:10px 12px 88px}.q{padding:12px 13px}h1{font-size:1.32em}h2{font-size:1.16em}.opts.two{grid-template-columns:1fr}table{font-size:14px}th,td{padding:6px 7px}.frow{grid-template-columns:minmax(0,1fr);padding:9px 12px}.flab{font-size:13.5px;color:var(--mut)}.top{gap:5px;padding:6px 8px}.top a,.top .off{padding:5px 9px;font-size:13.5px}.fab{right:10px;bottom:10px;padding:7px 13px;font-size:13px}}
+:root{--navh:52px;--h2h:46px}
+.lg{display:inline}.sh{display:none}
+.sec>h2{position:sticky;top:var(--navh);z-index:3;background:var(--bg);height:var(--h2h);margin:2.2em 0 .6em;padding:12px 0 6px;font-size:1.15em;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+.sub>h3{position:sticky;top:calc(var(--navh) + var(--h2h));z-index:2;background:var(--bg);margin:1.4em 0 .5em;padding:7px 10px;line-height:1.35;font-size:1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 6px -6px rgba(0,0,0,.12)}
+[id]{scroll-margin-top:calc(var(--navh) + var(--h2h) + 44px)}
+.sec>h2[id],.sub>h3[id]{scroll-margin-top:var(--navh)}
+.idx{display:none}
+.idx b,.idxp b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:4px 8px 8px}
+.idx a,.idxp a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:var(--fg);border-radius:6px;padding:5px 8px;font-size:13.5px;line-height:1.35}
+.idx a:hover,.idxp a:hover{background:var(--soft)}
+.idx a.i2,.idxp a.i2{font-weight:700;margin-top:10px;border-top:1px solid var(--line);border-radius:0 0 6px 6px;padding-top:9px}
+.idx a.i3,.idxp a.i3{padding-left:18px;color:var(--fg)}
+.idx .n,.idxp .n{flex:0 0 auto;color:var(--mut);font-size:12px;font-weight:600;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 7px;height:fit-content}
+.idxm{position:static;margin-left:auto}
+.idxm>summary{list-style:none;cursor:pointer;white-space:nowrap;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--u);background:var(--u);color:#fff;font-weight:600}
+.idxm>summary::-webkit-details-marker{display:none}
+.idxm>summary::before{content:"\2630  Index"}
+.idxm[open]>summary::before{content:"\2715  Close"}
+.top .idxp a{border:0;background:none;white-space:normal;color:var(--fg);font-size:14px;padding:7px 8px}
+.top .idxp a:hover{background:var(--soft)}
+.top .idxp a.i2{border-top:1px solid var(--line);border-radius:0}
+.idxm[open]>summary{background:var(--card);color:var(--fg)}
+details.idxm>summary::before,details.idxm[open]>summary::before{width:auto;height:auto;border:0;transform:none;display:inline}
+.idxp{position:absolute;left:8px;right:8px;top:100%;margin-top:6px;max-height:62vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:9}
+@media (min-width:1180px){
+ body.has-idx{padding-left:290px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:var(--navh);bottom:0;width:280px;overflow-y:auto;padding:12px 10px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (min-width:701px) and (max-width:1179px){:root{--navh:60px}}
+@media (max-width:700px){:root{--navh:86px;--h2h:42px}.lg{display:none}.sh{display:inline}.top{height:var(--navh);align-content:flex-start}.sec>h2{font-size:1.02em;padding:11px 0 6px}.sub>h3{font-size:.95em}}
+@media print{.idx,.idxm{display:none}body.has-idx{padding-left:0}.sec>h2,.sub>h3{position:static}}
+.top{display:block;padding:0}
+.top .row1,.top .row2{display:flex;align-items:center;gap:6px;padding:7px 12px;overflow-x:auto;scrollbar-width:none}
+.top .row2{border-top:1px solid var(--line);background:var(--soft)}
+.top .row1{overflow:visible}
+.top .row2 a,.top .row2 .off{flex:0 0 auto}
+.idxm .idxp{left:8px;right:8px}
+.idx details.iu>summary,.idxp details.iu>summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:7px 8px;border-top:1px solid var(--line)}
+.idx a.on,.idxp a.on,.top .idxp a.on{background:var(--u);color:#fff}
+.idx b{margin-top:14px}
+.mrow .mlink{display:flex;justify-content:space-between;gap:10px}
+:root{--navh:98px}
+@media (min-width:701px){:root{--navh:98px}}
+@media (min-width:780px){
+ body.has-idx{padding-left:226px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:0;bottom:0;width:216px;overflow-y:auto;padding:4px 8px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (max-width:700px){:root{--navh:92px}.top{height:var(--navh)}.top .row1,.top .row2{padding:6px 8px;gap:4px}.top .row1 a,.top .row1 .off{padding:6px 8px}.top .idxm>summary{padding:6px 9px;font-size:13px}}
+@media print{body.has-idx{padding-left:0}.idx{display:none!important}}
+@media print{.top,.jump,.fab{display:none}body{font-size:12pt;background:#fff;color:#000}.q,.box{break-inside:avoid;box-shadow:none}details>summary{display:none}}
+.sbars{margin:10px 0 16px}
+.sbar{display:grid;grid-template-columns:minmax(0,17em) minmax(60px,1fr) 3.6em;gap:10px;align-items:center;margin:6px 0}
+.sbar .sl{line-height:1.3}.sbar .st{height:12px}
+.sbar .st i{display:block;height:100%;background:#3b6fd4;border-radius:0 4px 4px 0}
+.sbar .sv{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.sbar{grid-template-columns:1fr 3.6em;gap:3px 8px}.sbar .sl{grid-column:1/-1}}
+@media print{.sbar .st i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* reading layout shared with the other subjects: compact lines, one idea per line */
+body{font-size:16px;line-height:1.5}
+main{max-width:760px}
+p{margin:5px 0}
+ul,ol{margin:4px 0 8px;padding-left:1.6em}
+li{margin:2px 0;line-height:1.5}
+li>p{margin:2px 0}
+li>ul,li>ol{margin:2px 0}
+.ans{padding-top:8px}
+.ans>p,.qtext>p{margin:5px 0}
+.ans>p>strong:first-child{display:block;margin-bottom:2px}
+math{line-height:1.4;font-size:1.1em}
+math[display=block]{margin:8px 0;padding:2px 0;white-space:nowrap}
+.q{padding:14px 18px;margin:20px 0}
+.qhead{margin-bottom:8px}
+.box{margin:14px 0}
+table{margin:10px 0;line-height:1.45}
+th,td{padding:6px 10px}
+h2{margin:1.8em 0 .6em}
+h3{margin:1.2em 0 .4em}
+/* detailed index: question links under each heading */
+.qn{display:flex;flex-wrap:wrap;gap:4px;padding:3px 8px 8px 12px}
+.idx .qn a,.top .idxp .qn a,.toc .qn a{display:inline-block;font-size:11.5px;line-height:1.2;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--soft);color:var(--fg);text-decoration:none;white-space:nowrap}
+.idx .qn a:hover,.top .idxp .qn a:hover,.toc .qn a:hover{border-color:var(--u)}
+/* detailed home page */
+.units{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.units a{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:6px 10px;text-decoration:none;color:var(--fg);font-size:14px;background:var(--card)}
+.home.detail{display:block}
+.home.detail .card{margin:16px 0;scroll-margin-top:calc(var(--navh) + 8px)}
+.home.detail .card a.open{display:block;margin:10px 0 0;font-weight:650}
+.toc{margin:6px 0 4px}
+.toc>a{display:flex;justify-content:space-between;gap:8px;margin:0;padding:4px 8px;border:0;background:none;border-radius:6px;font-size:14px;line-height:1.35;text-decoration:none;color:var(--fg)}
+.toc>a.t2{font-weight:650;border-top:1px solid var(--line);border-radius:0;margin-top:4px;padding-top:7px}
+.toc>a.t3{padding-left:20px}
+.toc .n,.idx .n,.idxp .n{color:var(--mut);font-size:12px}
+@media (max-width:640px){body{font-size:16px}.q{padding:12px 12px}}
+.home.detail h3.bm{border:0;padding:0;margin:14px 0 4px;font-size:1em}
+.mrow{border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:2px 8px 4px}
+.home.detail .card .mrow a.mlink{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;padding:8px 2px 4px;border:0;background:none;text-decoration:none;color:var(--fg)}
+.mrow .toc{margin:0}
+.mrow .toc>summary{font-weight:500;font-size:13.5px;color:var(--mut)}
+.jump.marks a.on{background:var(--u);border-color:var(--u);color:#fff}
+/* headings wrap in full and scroll with the page; only the header stays pinned */
+.sec>h2,.sub>h3{position:static;height:auto;white-space:normal;overflow:visible;text-overflow:clip;box-shadow:none}
+.sub>h3{padding:0 0 0 10px}
+[id],.sec>h2[id],.sub>h3[id]{scroll-margin-top:calc(var(--navh) + 12px)}
+.top .row2 .sh,.top .row1 .sh{display:none}
+.idx b{margin-top:10px}
+.mw .katex,.ans .katex,.qtext .katex{max-width:100%}
+@media (max-width:900px){.top .row2 a,.top .row2 .off{padding:6px 8px;font-size:13px}}
+@media (max-width:700px){.top .row1 .lg,.top .row2 .lg{display:none}.top .row1 .sh,.top .row2 .sh{display:inline}
+ .top .row2 a,.top .row2 .off{flex:1 1 auto;text-align:center;padding:6px 3px;font-size:12.5px}.top .row2{gap:3px}
+ math[display=block]{font-size:.94em}.dm-n math[display=block]{font-size:.86em}.q{padding:12px 10px}
+ main .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;scrollbar-width:thin}
+ .dm-w .katex,.dm-n .katex,main .katex:has(math[display=block]){display:block}}
+@media (min-width:780px){body.has-idx .jump:not(.marks),body.has-idx .units{display:none}}
+@media (max-width:700px){.top:not(:has(.row2)){height:auto}:root:not(:has(.row2)){--navh:52px}}
+.fig{margin:14px 0;padding:10px 10px 6px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;font-family:system-ui,"Segoe UI",sans-serif}
+.fig figcaption{font-size:13.5px;color:var(--mut);text-align:center;margin-top:4px}
+@media (min-width:780px) and (max-width:900px){.dm-w{display:none}.dm-n{display:block}table.t-wide{display:none}table.t-alt{display:table}}
+table.t-wide.t10 th,table.t-wide.t10 td{padding:5px 4px;font-size:13px}
+table.t-wide.t10 math{font-size:1em}
+/* figures */
+.mrow .mlink{gap:10px}.mrow .mlink .n{white-space:nowrap}
+@media (max-width:420px){li>.katex,p>.katex,li>.mw>.katex,p>.mw>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
+.fig{margin:14px auto;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:14px;color:var(--mut)}
+.fig svg text{fill:var(--fg)}
+.fig{margin:24px auto}
+.exam{border:1px solid var(--u);border-left:5px solid var(--u);border-radius:10px;padding:10px 16px;margin:12px 0 18px;background:color-mix(in srgb,var(--u) 7%,transparent)}.exam>p:first-child{margin-top:0;color:var(--u);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.04em}.exam h4{margin:12px 0 4px}.fig{margin:14px auto;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:14px;color:var(--mut)}
+.fig svg text{fill:var(--fg)}
+.fig{margin:14px auto}
+.exam h4{margin:8px 0 2px}
+:root{--u:#3b6fd4}:root{--u:#3b6fd4}</style></head><body id="top" class="has-idx"><nav class="top"><div class="row1"><a href="index.html">Home</a><a href="Unit-1_Notes.html" class="on"><span class="lg">Unit </span><span class="sh">U</span>1</a><a href="Unit-2_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>2</a><a href="Unit-3_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>3</a><a href="Unit-4_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>4</a><a href="PYQ_Home.html">PYQ</a><details class="idxm"><summary></summary><div class="idxp"><b>On this page</b><a class="i2" href="#sheet">1. Formula and rule sheet</a><a class="i3" href="#cell">1.1 Crystal and unit cell</a><a class="i3" href="#packing">1.2 Atoms per cell, coordination number and packing</a><a class="i3" href="#miller">1.3 Miller indices</a><a class="i3" href="#defects">1.4 Defect rules</a><a class="i3" href="#fick1">1.5 Diffusion: first law</a><a class="i3" href="#fick2">1.6 Diffusion: second law and carburizing</a><a class="i3" href="#factors">1.7 Effect of temperature and other factors</a><a class="i3" href="#nano">1.8 Nanomaterials</a><a class="i2" href="#methods">2. Methods with one solved example each</a><a class="i3" href="#m1">Method 1. Atoms per unit cell</a><a class="i3" href="#m2">Method 2. Atomic packing factor</a><a class="i3" href="#m3">Method 3. Atomic radius from the cube edge</a><a class="i3" href="#m4">Method 4. Miller indices of a direction</a><a class="i3" href="#m5">Method 5. Miller indices of a plane</a><a class="i3" href="#m6">Method 6. Drawing a plane from its indices</a><a class="i3" href="#m7">Method 7. Steady state flux (Fick&#x27;s first law)</a><a class="i3" href="#m8">Method 8. Carburizing time (Fick&#x27;s second law)</a><a class="i3" href="#m9">Method 9. Diffusion coefficient at a temperature</a><a class="i2" href="#www">3. What, when and why</a><a class="i2" href="#pick">4. Which method to pick</a></div></details></div><div class="row2"><a href="Unit-1_Notes.html">Notes</a><a href="Unit-1_Formulas-and-Methods.html" class="on"><span class="lg">Formula Sheet</span><span class="sh">Formulas</span></a><a href="Unit-1_Question-Bank-Solved.html"><span class="lg">Question Bank</span><span class="sh">QB</span></a><a href="PYQ_Unit-1.html">PYQs</a><span class="off">Derivations</span><span class="off"><span class="lg">Marks-wise</span><span class="sh">Marks</span></span></div></nav><aside class="idx"><b>On this page</b><a class="i2" href="#sheet">1. Formula and rule sheet</a><a class="i3" href="#cell">1.1 Crystal and unit cell</a><a class="i3" href="#packing">1.2 Atoms per cell, coordination number and packing</a><a class="i3" href="#miller">1.3 Miller indices</a><a class="i3" href="#defects">1.4 Defect rules</a><a class="i3" href="#fick1">1.5 Diffusion: first law</a><a class="i3" href="#fick2">1.6 Diffusion: second law and carburizing</a><a class="i3" href="#factors">1.7 Effect of temperature and other factors</a><a class="i3" href="#nano">1.8 Nanomaterials</a><a class="i2" href="#methods">2. Methods with one solved example each</a><a class="i3" href="#m1">Method 1. Atoms per unit cell</a><a class="i3" href="#m2">Method 2. Atomic packing factor</a><a class="i3" href="#m3">Method 3. Atomic radius from the cube edge</a><a class="i3" href="#m4">Method 4. Miller indices of a direction</a><a class="i3" href="#m5">Method 5. Miller indices of a plane</a><a class="i3" href="#m6">Method 6. Drawing a plane from its indices</a><a class="i3" href="#m7">Method 7. Steady state flux (Fick&#x27;s first law)</a><a class="i3" href="#m8">Method 8. Carburizing time (Fick&#x27;s second law)</a><a class="i3" href="#m9">Method 9. Diffusion coefficient at a temperature</a><a class="i2" href="#www">3. What, when and why</a><a class="i2" href="#pick">4. Which method to pick</a></aside><main><h1>Unit 1: Review of Material Science - Formula Sheet and Methods</h1><p>Material Science and Metallurgy (UE25ME231A)</p><div class="jump"><a href="#sheet">1. Formula and rule sheet</a><a href="#methods">2. Methods with one solved example each</a><a href="#www">3. What, when and why</a><a href="#pick">4. Which method to pick</a></div><section class="sec"><h2 id="sheet">1. Formula and rule sheet</h2>
+<p>Topic by topic. Methods with solved examples follow in the next section.</p>
+<div class="sub"><h3 id="cell">1.1 Crystal and unit cell</h3>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Crystal</mtext><mo>=</mo><mtext>Lattice</mtext><mo>+</mo><mtext>Basis</mtext></mrow><annotation encoding="application/x-tex">\text{Crystal}=\text{Lattice}+\text{Basis}</annotation></semantics></math></span></p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Item</th>
+<th>Rule</th>
+<th>When to use</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Item">Unit cell</td><td data-l="Rule">smallest repeating portion of the lattice</td><td data-l="When to use">defining or drawing a structure</td></tr>
+<tr><td data-l="Item">Lattice parameters</td><td data-l="Rule">edges <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo separator="true">,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a,b,c</annotation></semantics></math></span> and angles <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo separator="true">,</mo><mi>β</mi><mo separator="true">,</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">\alpha,\beta,\gamma</annotation></semantics></math></span></td><td data-l="When to use">describing any cell</td></tr>
+<tr><td data-l="Item">Bravais lattices</td><td data-l="Rule">14 lattices, 7 crystal systems, 4 centring types</td><td data-l="When to use">classification questions</td></tr>
+</tbody>
+</table></div>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Crystal system</th>
+<th>Edges</th>
+<th>Angles</th>
+<th>Lattices</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Crystal system">Cubic</td><td data-l="Edges"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a=b=c</annotation></semantics></math></span></td><td data-l="Angles"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>β</mi><mo>=</mo><mi>γ</mi><mo>=</mo><mn>9</mn><msup><mn>0</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\alpha=\beta=\gamma=90^\circ</annotation></semantics></math></span></td><td data-l="Lattices">3</td></tr>
+<tr><td data-l="Crystal system">Tetragonal</td><td data-l="Edges"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi><mo mathvariant="normal">≠</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a=b\ne c</annotation></semantics></math></span></td><td data-l="Angles"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>β</mi><mo>=</mo><mi>γ</mi><mo>=</mo><mn>9</mn><msup><mn>0</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\alpha=\beta=\gamma=90^\circ</annotation></semantics></math></span></td><td data-l="Lattices">2</td></tr>
+<tr><td data-l="Crystal system">Orthorhombic</td><td data-l="Edges"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo mathvariant="normal">≠</mo><mi>b</mi><mo mathvariant="normal">≠</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a\ne b\ne c</annotation></semantics></math></span></td><td data-l="Angles"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>β</mi><mo>=</mo><mi>γ</mi><mo>=</mo><mn>9</mn><msup><mn>0</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\alpha=\beta=\gamma=90^\circ</annotation></semantics></math></span></td><td data-l="Lattices">4</td></tr>
+<tr><td data-l="Crystal system">Monoclinic</td><td data-l="Edges"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo mathvariant="normal">≠</mo><mi>b</mi><mo mathvariant="normal">≠</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a\ne b\ne c</annotation></semantics></math></span></td><td data-l="Angles"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>γ</mi><mo>=</mo><mn>9</mn><msup><mn>0</mn><mo>∘</mo></msup><mo mathvariant="normal">≠</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha=\gamma=90^\circ\ne\beta</annotation></semantics></math></span></td><td data-l="Lattices">2</td></tr>
+<tr><td data-l="Crystal system">Rhombohedral</td><td data-l="Edges"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a=b=c</annotation></semantics></math></span></td><td data-l="Angles"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>β</mi><mo>=</mo><mi>γ</mi><mo mathvariant="normal">≠</mo><mn>9</mn><msup><mn>0</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\alpha=\beta=\gamma\ne90^\circ</annotation></semantics></math></span></td><td data-l="Lattices">1</td></tr>
+<tr><td data-l="Crystal system">Hexagonal</td><td data-l="Edges"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi><mo mathvariant="normal">≠</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a=b\ne c</annotation></semantics></math></span></td><td data-l="Angles"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">=\beta</annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>9</mn><msup><mn>0</mn><mo>∘</mo></msup><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">=90^\circ,</annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi></mrow><annotation encoding="application/x-tex">\gamma</annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>12</mn><msup><mn>0</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">=120^\circ</annotation></semantics></math></span></td><td data-l="Lattices">1</td></tr>
+<tr><td data-l="Crystal system">Triclinic</td><td data-l="Edges"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo mathvariant="normal">≠</mo><mi>b</mi><mo mathvariant="normal">≠</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a\ne b\ne c</annotation></semantics></math></span></td><td data-l="Angles"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo mathvariant="normal">≠</mo><mi>β</mi><mo mathvariant="normal">≠</mo><mi>γ</mi><mo mathvariant="normal">≠</mo><mn>9</mn><msup><mn>0</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\alpha\ne\beta\ne\gamma\ne90^\circ</annotation></semantics></math></span></td><td data-l="Lattices">1</td></tr>
+</tbody>
+</table></div>
+</div><div class="sub"><h3 id="packing">1.2 Atoms per cell, coordination number and packing</h3>
+<p>Share of an atom in a cubic cell: corner <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>8</mn></mfrac></mrow><annotation encoding="application/x-tex">\tfrac18</annotation></semantics></math></span>, face centre <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\tfrac12</annotation></semantics></math></span>, body centre <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span>.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Structure</th>
+<th>Atoms per cell</th>
+<th>Touching direction</th>
+<th>Relation</th>
+<th>CN</th>
+<th>APF</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Structure">Simple cubic</td><td data-l="Atoms per cell">1</td><td data-l="Touching direction">edge</td><td data-l="Relation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>2</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">a=2r</annotation></semantics></math></span></td><td data-l="CN">6</td><td data-l="APF">0.52</td></tr>
+<tr><td data-l="Structure">BCC</td><td data-l="Atoms per cell">2</td><td data-l="Touching direction">body diagonal</td><td data-l="Relation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>r</mi><mo>=</mo><mi>a</mi><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">4r=a\sqrt3</annotation></semantics></math></span></td><td data-l="CN">8</td><td data-l="APF">0.68</td></tr>
+<tr><td data-l="Structure">FCC</td><td data-l="Atoms per cell">4</td><td data-l="Touching direction">face diagonal</td><td data-l="Relation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>r</mi><mo>=</mo><mi>a</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">4r=a\sqrt2</annotation></semantics></math></span></td><td data-l="CN">12</td><td data-l="APF">0.74</td></tr>
+<tr><td data-l="Structure">HCP</td><td data-l="Atoms per cell">6</td><td data-l="Touching direction">(not derived in the course)</td><td data-l="Relation"></td><td data-l="CN">12</td><td data-l="APF">not given</td></tr>
+</tbody>
+</table></div>
+<p>The HCP atom count is worked from the sharing rule.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>APF</mtext><mo>=</mo><mfrac><mrow><mi>n</mi><mtext> </mtext><msub><mi>V</mi><mi>a</mi></msub></mrow><msub><mi>V</mi><mi>u</mi></msub></mfrac><mo>=</mo><mfrac><mrow><mi>n</mi><mo>×</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>4</mn><mn>3</mn></mfrac></mstyle><mi>π</mi><msup><mi>r</mi><mn>3</mn></msup></mrow><msup><mi>a</mi><mn>3</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\text{APF}=\frac{n\,V_a}{V_u}=\frac{n\times\tfrac43\pi r^3}{a^3}</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> atoms per cell, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">V_a</annotation></semantics></math></span> volume of one atom, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>u</mi></msub></mrow><annotation encoding="application/x-tex">V_u</annotation></semantics></math></span> volume of the cell, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span> atomic radius, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span> cube edge. The <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">a^3</annotation></semantics></math></span> form is for cubic cells only.</p>
+</div><div class="sub"><h3 id="miller">1.3 Miller indices</h3>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Item</th>
+<th>Direction</th>
+<th>Plane</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Item">Symbol</td><td data-l="Direction"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mi>u</mi><mtext> </mtext><mi>v</mi><mtext> </mtext><mi>w</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[u\,v\,w]</annotation></semantics></math></span></td><td data-l="Plane"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>h</mi><mtext> </mtext><mi>k</mi><mtext> </mtext><mi>l</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(h\,k\,l)</annotation></semantics></math></span></td></tr>
+<tr><td data-l="Item">Formula</td><td data-l="Direction">head minus tail</td><td data-l="Plane">reciprocals of intercepts</td></tr>
+<tr><td data-l="Item">Fractions</td><td data-l="Direction">clear and reduce to lowest integers</td><td data-l="Plane">clear, do not reduce further</td></tr>
+<tr><td data-l="Item">Negative value</td><td data-l="Direction">bar over the number</td><td data-l="Plane">bar over the number</td></tr>
+<tr><td data-l="Item">Parallel to an axis</td><td data-l="Direction">component <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span></td><td data-l="Plane">intercept <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math></span>, index <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span></td></tr>
+<tr><td data-l="Item">Through the origin</td><td data-l="Direction">not a problem: use head minus tail</td><td data-l="Plane">move the origin to a neighbouring corner</td></tr>
+</tbody>
+</table></div>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">[</mo><mi>u</mi><mtext> </mtext><mi>v</mi><mtext> </mtext><mi>w</mi><mo stretchy="false">]</mo><mo>∝</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub><mo separator="true">,</mo><mtext>  </mtext><msub><mi>y</mi><mn>2</mn></msub><mo>−</mo><msub><mi>y</mi><mn>1</mn></msub><mo separator="true">,</mo><mtext>  </mtext><msub><mi>z</mi><mn>2</mn></msub><mo>−</mo><msub><mi>z</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">[u\,v\,w]\propto(x_2-x_1,\;y_2-y_1,\;z_2-z_1)</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mo stretchy="false">[</mo><mi>u</mi><mtext> </mtext><mi>v</mi><mtext> </mtext><mi>w</mi><mo stretchy="false">]</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>∝</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub><mo separator="true">,</mo><mtext>  </mtext><msub><mi>y</mi><mn>2</mn></msub><mo>−</mo><msub><mi>y</mi><mn>1</mn></msub><mo separator="true">,</mo><mtext>  </mtext><msub><mi>z</mi><mn>2</mn></msub></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mspace width="1em"/><mo>−</mo><msub><mi>z</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}[u\,v\,w]&amp;\propto(x_2-x_1,\;y_2-y_1,\;z_2  \\  &amp;\quad -z_1)\end{aligned}</annotation></semantics></math></span></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>h</mi><mtext> </mtext><mi>k</mi><mtext> </mtext><mi>l</mi><mo stretchy="false">)</mo><mo>∝</mo><mrow><mo fence="true">(</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mo separator="true">,</mo><mtext>  </mtext><mfrac><mn>1</mn><mi>y</mi></mfrac><mo separator="true">,</mo><mtext>  </mtext><mfrac><mn>1</mn><mi>z</mi></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">(h\,k\,l)\propto\left(\frac1x,\;\frac1y,\;\frac1z\right)</annotation></semantics></math></span></p>
+<p>To draw a plane, the intercepts are the reciprocals of the indices.</p>
+</div><div class="sub"><h3 id="defects">1.4 Defect rules</h3>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Defect</th>
+<th>Dimension</th>
+<th>Key rule</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Defect">Vacancy</td><td data-l="Dimension">0</td><td data-l="Key rule">atom missing from its site; controls diffusion</td></tr>
+<tr><td data-l="Defect">Substitutional impurity</td><td data-l="Dimension">0</td><td data-l="Key rule">foreign atom on a lattice site</td></tr>
+<tr><td data-l="Defect">Interstitial impurity</td><td data-l="Dimension">0</td><td data-l="Key rule">foreign atom in a void</td></tr>
+<tr><td data-l="Defect">Frenkel</td><td data-l="Dimension">0</td><td data-l="Key rule">vacancy and interstitial pair; density unchanged</td></tr>
+<tr><td data-l="Defect">Schottky</td><td data-l="Dimension">0</td><td data-l="Key rule">cation and anion vacancies in equal numbers; density decreases</td></tr>
+<tr><td data-l="Defect">Edge dislocation</td><td data-l="Dimension">1</td><td data-l="Key rule">extra half plane; Burgers vector at right angles to the line</td></tr>
+<tr><td data-l="Defect">Screw dislocation</td><td data-l="Dimension">1</td><td data-l="Key rule">spiral ramp; Burgers vector parallel to the line</td></tr>
+<tr><td data-l="Defect">Low angle boundary</td><td data-l="Dimension">2</td><td data-l="Key rule">below 10 degrees; tilt (edge), twist (screw)</td></tr>
+<tr><td data-l="Defect">High angle boundary</td><td data-l="Dimension">2</td><td data-l="Key rule">above 15 degrees</td></tr>
+<tr><td data-l="Defect">Twin boundary</td><td data-l="Dimension">2</td><td data-l="Key rule">mirror image lattice; occurs in pairs</td></tr>
+<tr><td data-l="Defect">Volume defects</td><td data-l="Dimension">3</td><td data-l="Key rule">voids, cracks, inclusions, precipitates</td></tr>
+</tbody>
+</table></div>
+<p><strong>Burgers vector:</strong> the vector that closes the Burgers circuit drawn round a dislocation.</p>
+</div><div class="sub"><h3 id="fick1">1.5 Diffusion: first law</h3>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>J</mi><mi>x</mi></msub><mo>=</mo><mo>−</mo><mi>D</mi><mtext> </mtext><mfrac><mrow><mi>d</mi><mi>C</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">J_x=-D\,\frac{dC}{dx}</annotation></semantics></math></span></p>
+<p>For steady state (straight concentration profile):</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>J</mi><mo>=</mo><mo>−</mo><mi>D</mi><mtext> </mtext><mfrac><mrow><msub><mi>C</mi><mn>2</mn></msub><mo>−</mo><msub><mi>C</mi><mn>1</mn></msub></mrow><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">J=-D\,\frac{C_2-C_1}{x_2-x_1}</annotation></semantics></math></span></p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Symbol"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi></mrow><annotation encoding="application/x-tex">J</annotation></semantics></math></span></td><td data-l="Meaning">flux, amount per unit area per unit time</td><td data-l="Unit"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">/</mi><msup><mi mathvariant="normal">m</mi><mn>2</mn></msup><mtext> </mtext><mi mathvariant="normal">s</mi></mrow><annotation encoding="application/x-tex">\mathrm{kg/m^2\,s}</annotation></semantics></math></span></td></tr>
+<tr><td data-l="Symbol"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span></td><td data-l="Meaning">diffusion coefficient</td><td data-l="Unit"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi mathvariant="normal">m</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow><annotation encoding="application/x-tex">\mathrm{m^2/s}</annotation></semantics></math></span></td></tr>
+<tr><td data-l="Symbol"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span></td><td data-l="Meaning">concentration</td><td data-l="Unit"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">/</mi><msup><mi mathvariant="normal">m</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">\mathrm{kg/m^3}</annotation></semantics></math></span></td></tr>
+<tr><td data-l="Symbol"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span></td><td data-l="Meaning">position</td><td data-l="Unit">m</td></tr>
+</tbody>
+</table></div>
+<p><strong>Use when</strong> the concentrations do not change with time. <strong>Signs:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi></mrow><annotation encoding="application/x-tex">J</annotation></semantics></math></span> is positive in the direction in which <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span> falls.</p>
+</div><div class="sub"><h3 id="fick2">1.6 Diffusion: second law and carburizing</h3>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>C</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>D</mi><mtext> </mtext><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>C</mi></mrow><mrow><mi>d</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dC}{dt}=D\,\frac{d^2C}{dx^2}</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><msub><mi>C</mi><mi>s</mi></msub><mo>−</mo><msub><mi>C</mi><mi>x</mi></msub></mrow><mrow><msub><mi>C</mi><mi>s</mi></msub><mo>−</mo><msub><mi>C</mi><mn>0</mn></msub></mrow></mfrac><mo>=</mo><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">f</mi></mrow><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mfrac><mi>x</mi><mrow><mn>2</mn><msqrt><mrow><mi>D</mi><mi>t</mi></mrow></msqrt></mrow></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\frac{C_s-C_x}{C_s-C_0}=\mathrm{erf}\!\left(\frac{x}{2\sqrt{Dt}}\right)</annotation></semantics></math></span></p>
+<p>Rearranged for the unknown, with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span> read from the table:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>t</mi><mo>=</mo><mfrac><mn>1</mn><mi>D</mi></mfrac><msup><mrow><mo fence="true">(</mo><mfrac><mi>x</mi><mrow><mn>2</mn><mi>z</mi></mrow></mfrac><mo fence="true">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">t=\frac1D\left(\frac{x}{2z}\right)^2</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn><mi>z</mi><msqrt><mrow><mi>D</mi><mi>t</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">x=2z\sqrt{Dt}</annotation></semantics></math></span></p>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">C_s</annotation></semantics></math></span></td>
+<td>surface concentration, held constant</td>
+</tr>
+<tr>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">C_x</annotation></semantics></math></span></td>
+<td>concentration at depth <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> at time <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">C_0</annotation></semantics></math></span></td>
+<td>initial uniform concentration</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Use when</strong> concentration changes with time, such as gas carburizing. Concentrations may stay in wt % because only a ratio is used; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> in m, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span> in s.</p>
+<p>Interpolation in the table:</p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>z</mi><mo>=</mo><msub><mi>z</mi><mn>1</mn></msub><mo>+</mo><mo stretchy="false">(</mo><msub><mi>z</mi><mn>2</mn></msub><mo>−</mo><msub><mi>z</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mtext> </mtext><mfrac><mrow><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">f</mi></mrow><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>−</mo><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">f</mi></mrow><mo stretchy="false">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><mrow><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">f</mi></mrow><mo stretchy="false">(</mo><msub><mi>z</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>−</mo><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">f</mi></mrow><mo stretchy="false">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">z=z_1+(z_2-z_1)\,\frac{\mathrm{erf}(z)-\mathrm{erf}(z_1)}{\mathrm{erf}(z_2)-\mathrm{erf}(z_1)}</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>z</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>z</mi><mn>1</mn></msub><mo>+</mo><mo stretchy="false">(</mo><msub><mi>z</mi><mn>2</mn></msub></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mspace width="1em"/><mo>−</mo><msub><mi>z</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mtext> </mtext><mfrac><mrow><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">f</mi></mrow><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>−</mo><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">f</mi></mrow><mo stretchy="false">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><mrow><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">f</mi></mrow><mo stretchy="false">(</mo><msub><mi>z</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>−</mo><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">f</mi></mrow><mo stretchy="false">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow></mfrac></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}z&amp;=z_1+(z_2  \\  &amp;\quad -z_1)\,\frac{\mathrm{erf}(z)-\mathrm{erf}(z_1)}{\mathrm{erf}(z_2)-\mathrm{erf}(z_1)}\end{aligned}</annotation></semantics></math></span></span></p>
+<p>The error function table is in topic N of the Notes page.</p>
+</div><div class="sub"><h3 id="factors">1.7 Effect of temperature and other factors</h3>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo>=</mo><msub><mi>D</mi><mn>0</mn></msub><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><mi>Q</mi><mi mathvariant="normal">/</mi><mi>R</mi><mi>T</mi></mrow></msup></mrow><annotation encoding="application/x-tex">D=D_0\,e^{-Q/RT}</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">D_0</annotation></semantics></math></span> maximum diffusion coefficient (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi mathvariant="normal">m</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow><annotation encoding="application/x-tex">\mathrm{m^2/s}</annotation></semantics></math></span>), <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span> activation energy (J/mol), <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span> gas constant (J/mol K), <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span> absolute temperature (K).</p>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Effect on diffusion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Higher temperature</td>
+<td>faster</td>
+</tr>
+<tr>
+<td>More crystal imperfections</td>
+<td>faster</td>
+</tr>
+<tr>
+<td>Higher packing factor</td>
+<td>slower (FCC slower than BCC)</td>
+</tr>
+<tr>
+<td>Smaller diffusing atom</td>
+<td>faster</td>
+</tr>
+<tr>
+<td>Finer grains</td>
+<td>faster</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="sub"><h3 id="nano">1.8 Nanomaterials</h3>
+<p>Size range 100 nm to 0.1 nm; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mtext> </mtext><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">m</mi></mrow><mo>=</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>9</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1\ \mathrm{nm}=10^{-9}</annotation></semantics></math></span> m and spans 3 to 5 atoms.</p>
+</div></section><section class="sec"><h2 id="methods">2. Methods with one solved example each</h2>
+<p>Examples come from the Unit 1 slides. Where the course gives no numbers, the example is labelled an illustration. Every value was checked by computing it.</p>
+<div class="sub"><h3 id="m1">Method 1. Atoms per unit cell</h3>
+<ol>
+<li>List where the atoms sit: corners, face centres, body centre.</li>
+<li>Multiply each by its share: corner one eighth, face one half, body one.</li>
+<li>Add.</li>
+</ol>
+<p><strong>Example (FCC).</strong> 8 corner atoms and 6 face atoms.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>n</mi><mo>=</mo><mn>8</mn><mo>×</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>8</mn></mfrac></mstyle><mo>+</mo><mn>6</mn><mo>×</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">n=8\times\tfrac18+6\times\tfrac12</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>n</mi><mo>=</mo><mn>4</mn><mtext> atoms</mtext></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{n=4\ \text{atoms}}</annotation></semantics></math></span></p>
+</div><div class="sub"><h3 id="m2">Method 2. Atomic packing factor</h3>
+<ol>
+<li>Count the atoms <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> (Method 1).</li>
+<li>Find the touching direction and link <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span>.</li>
+<li>Put both into <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>APF</mtext><mo>=</mo><mi>n</mi><mfrac><mn>4</mn><mn>3</mn></mfrac><mi>π</mi><msup><mi>r</mi><mn>3</mn></msup><mi mathvariant="normal">/</mi><msup><mi>a</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">\text{APF}=n\tfrac43\pi r^3/a^3</annotation></semantics></math></span>.</li>
+<li>Cancel <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">a^3</annotation></semantics></math></span> and evaluate.</li>
+</ol>
+<p><strong>Example (BCC).</strong></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn><mo separator="true">,</mo><mspace width="2em"/><mn>4</mn><mi>r</mi><mo>=</mo><mi>a</mi><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">n=2,\qquad 4r=a\sqrt3</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>APF</mtext><mo>=</mo><mfrac><mrow><mn>2</mn><mo>×</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>4</mn><mn>3</mn></mfrac></mstyle><mi>π</mi><msup><mrow><mo fence="true">(</mo><mfrac><mrow><mi>a</mi><msqrt><mn>3</mn></msqrt></mrow><mn>4</mn></mfrac><mo fence="true">)</mo></mrow><mn>3</mn></msup></mrow><msup><mi>a</mi><mn>3</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\text{APF}=\frac{2\times\tfrac43\pi\left(\dfrac{a\sqrt3}{4}\right)^{3}}{a^3}</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>APF</mtext><mo>=</mo><mfrac><mrow><mi>π</mi><msqrt><mn>3</mn></msqrt></mrow><mn>8</mn></mfrac></mrow><annotation encoding="application/x-tex">\text{APF}=\frac{\pi\sqrt3}{8}</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mtext>APF</mtext><mo>=</mo><mn>0.68</mn></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\text{APF}=0.68}</annotation></semantics></math></span></p>
+</div><div class="sub"><h3 id="m3">Method 3. Atomic radius from the cube edge</h3>
+<ol>
+<li>Choose the relation for the structure.</li>
+<li>Solve for the unknown <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span> or <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span>.</li>
+</ol>
+<p><strong>Illustration:</strong> an FCC metal with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0.360</mn></mrow><annotation encoding="application/x-tex">a=0.360</annotation></semantics></math></span> nm.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><mrow><mi>a</mi><msqrt><mn>2</mn></msqrt></mrow><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">r=\frac{a\sqrt2}{4}</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><mrow><mn>0.360</mn><mo>×</mo><mn>1.4142</mn></mrow><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">r=\frac{0.360\times1.4142}{4}</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>r</mi><mo>=</mo><mn>0.127</mn><mtext> nm</mtext></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{r=0.127\ \text{nm}}</annotation></semantics></math></span></p>
+</div><div class="sub"><h3 id="m4">Method 4. Miller indices of a direction</h3>
+<ol>
+<li>Read the tail and head coordinates.</li>
+<li>Head minus tail.</li>
+<li>Clear fractions and reduce to lowest integers.</li>
+<li>Square brackets; bar over negatives.</li>
+</ol>
+<p><strong>Example, direction C</strong> from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\tfrac12,1,0</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0,0,1</annotation></semantics></math></span>.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">(</mo><mn>0</mn><mo>−</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo separator="true">,</mo><mtext>  </mtext><mn>0</mn><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mtext>  </mtext><mn>1</mn><mo>−</mo><mn>0</mn><mo fence="true">)</mo></mrow><mo>=</mo><mrow><mo fence="true">(</mo><mo>−</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo separator="true">,</mo><mtext> </mtext><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mtext> </mtext><mn>1</mn><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\left(0-\tfrac12,\;0-1,\;1-0\right)=\left(-\tfrac12,\,-1,\,1\right)</annotation></semantics></math></span></p>
+<p>Multiply by 2:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mo stretchy="false">[</mo><mover accent="true"><mn>1</mn><mo>ˉ</mo></mover><mtext> </mtext><mover accent="true"><mn>2</mn><mo>ˉ</mo></mover><mtext> </mtext><mn>2</mn><mo stretchy="false">]</mo></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{[\bar1\,\bar2\,2]}</annotation></semantics></math></span></p>
+</div><div class="sub"><h3 id="m5">Method 5. Miller indices of a plane</h3>
+<ol>
+<li>Move the origin if the plane passes through it.</li>
+<li>Read the three intercepts (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math></span> if parallel).</li>
+<li>Take reciprocals.</li>
+<li>Clear fractions without reducing further.</li>
+<li>Parentheses; bar over negatives.</li>
+</ol>
+<p><strong>Example.</strong> Intercepts <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>3</mn></mfrac><mo separator="true">,</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mo separator="true">,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\tfrac13,\tfrac23,1</annotation></semantics></math></span>.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>reciprocals</mtext><mo>=</mo><mn>3</mn><mo separator="true">,</mo><mtext> </mtext><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>3</mn><mn>2</mn></mfrac></mstyle><mo separator="true">,</mo><mtext> </mtext><mn>1</mn></mrow><annotation encoding="application/x-tex">\text{reciprocals}=3,\ \tfrac32,\ 1</annotation></semantics></math></span></p>
+<p>Multiply by 2:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mo stretchy="false">(</mo><mn>6</mn><mtext> </mtext><mn>3</mn><mtext> </mtext><mn>2</mn><mo stretchy="false">)</mo></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{(6\,3\,2)}</annotation></semantics></math></span></p>
+</div><div class="sub"><h3 id="m6">Method 6. Drawing a plane from its indices</h3>
+<ol>
+<li>Take the reciprocal of each index to get the intercept.</li>
+<li>For a negative intercept, shift the origin so that the point lies in the cube.</li>
+<li>Mark the points on the axes and join them.</li>
+</ol>
+<p><strong>Example, plane (2 2 1).</strong></p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo separator="true">,</mo><mspace width="2em"/><mi>y</mi><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo separator="true">,</mo><mspace width="2em"/><mi>z</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x=\tfrac12,\qquad y=\tfrac12,\qquad z=1</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>z</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>1</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}x&amp;=\tfrac12,  \\  y&amp;=\tfrac12,  \\  z&amp;=1\end{aligned}</annotation></semantics></math></span></span></p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 205" width="400" role="img" aria-label="Plotting planes 101 and 221" font-family="sans-serif" style="max-width:100%;height:auto"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7a8aa0"/></marker></defs><polygon points="40.0,144.0 120.0,144.0 160.0,36.0 80.0,36.0" fill="#f59e0b" fill-opacity="0.4" stroke="#f59e0b" stroke-width="2"/><line x1="80.0" y1="116.0" x2="40.0" y2="144.0" stroke="currentColor" stroke-width="1.3"/><line x1="80.0" y1="116.0" x2="160.0" y2="116.0" stroke="currentColor" stroke-width="1.3"/><line x1="80.0" y1="116.0" x2="80.0" y2="36.0" stroke="currentColor" stroke-width="1.3"/><line x1="80.0" y1="36.0" x2="40.0" y2="64.0" stroke="currentColor" stroke-width="1.3"/><line x1="80.0" y1="36.0" x2="160.0" y2="36.0" stroke="currentColor" stroke-width="1.3"/><line x1="160.0" y1="116.0" x2="120.0" y2="144.0" stroke="currentColor" stroke-width="1.3"/><line x1="160.0" y1="116.0" x2="160.0" y2="36.0" stroke="currentColor" stroke-width="1.3"/><line x1="160.0" y1="36.0" x2="120.0" y2="64.0" stroke="currentColor" stroke-width="1.3"/><line x1="40.0" y1="144.0" x2="120.0" y2="144.0" stroke="currentColor" stroke-width="1.3"/><line x1="40.0" y1="144.0" x2="40.0" y2="64.0" stroke="currentColor" stroke-width="1.3"/><line x1="40.0" y1="64.0" x2="120.0" y2="64.0" stroke="currentColor" stroke-width="1.3"/><line x1="120.0" y1="144.0" x2="120.0" y2="64.0" stroke="currentColor" stroke-width="1.3"/><circle cx="80.0" cy="116.0" r="4.2" fill="#3b82f6" stroke="currentColor" stroke-width="0.8"/><circle cx="80.0" cy="36.0" r="4.2" fill="#3b82f6" stroke="currentColor" stroke-width="0.8"/><circle cx="160.0" cy="116.0" r="4.2" fill="#3b82f6" stroke="currentColor" stroke-width="0.8"/><circle cx="160.0" cy="36.0" r="4.2" fill="#3b82f6" stroke="currentColor" stroke-width="0.8"/><circle cx="40.0" cy="144.0" r="4.2" fill="#3b82f6" stroke="currentColor" stroke-width="0.8"/><circle cx="40.0" cy="64.0" r="4.2" fill="#3b82f6" stroke="currentColor" stroke-width="0.8"/><circle cx="120.0" cy="144.0" r="4.2" fill="#3b82f6" stroke="currentColor" stroke-width="0.8"/><circle cx="120.0" cy="64.0" r="4.2" fill="#3b82f6" stroke="currentColor" stroke-width="0.8"/><circle cx="40.0" cy="144.0" r="3.5" fill="#f59e0b" stroke="currentColor" stroke-width="0.8"/><circle cx="120.0" cy="144.0" r="3.5" fill="#f59e0b" stroke="currentColor" stroke-width="0.8"/><circle cx="160.0" cy="36.0" r="3.5" fill="#f59e0b" stroke="currentColor" stroke-width="0.8"/><circle cx="80.0" cy="36.0" r="3.5" fill="#f59e0b" stroke="currentColor" stroke-width="0.8"/><circle cx="80.0" cy="116.0" r="5" fill="#ef4444" stroke="currentColor" stroke-width="0.8"/><text x="89.0" y="108.0" text-anchor="middle" font-size="14">O</text><text x="24.0" y="156.0" text-anchor="middle" font-size="14" font-style="italic">x</text><text x="178.0" y="120.0" text-anchor="middle" font-size="14" font-style="italic">y</text><text x="70.0" y="28.0" text-anchor="middle" font-size="14" font-style="italic">z</text><text x="100.0" y="190.0" text-anchor="middle" font-size="14">(1 0 1)</text><polygon points="260.0,130.0 320.0,116.0 280.0,36.0" fill="#f59e0b" fill-opacity="0.4" stroke="#f59e0b" stroke-width="2"/><line x1="280.0" y1="116.0" x2="240.0" y2="144.0" stroke="currentColor" stroke-width="1.3"/><line x1="280.0" y1="116.0" x2="360.0" y2="116.0" stroke="currentColor" stroke-width="1.3"/><line x1="280.0" y1="116.0" x2="280.0" y2="36.0" stroke="currentColor" stroke-width="1.3"/><line x1="280.0" y1="36.0" x2="240.0" y2="64.0" stroke="currentColor" stroke-width="1.3"/><line x1="280.0" y1="36.0" x2="360.0" y2="36.0" stroke="currentColor" stroke-width="1.3"/><line x1="360.0" y1="116.0" x2="320.0" y2="144.0" stroke="currentColor" stroke-width="1.3"/><line x1="360.0" y1="116.0" x2="360.0" y2="36.0" stroke="currentColor" stroke-width="1.3"/><line x1="360.0" y1="36.0" x2="320.0" y2="64.0" stroke="currentColor" stroke-width="1.3"/><line x1="240.0" y1="144.0" x2="320.0" y2="144.0" stroke="currentColor" stroke-width="1.3"/><line x1="240.0" y1="144.0" x2="240.0" y2="64.0" stroke="currentColor" stroke-width="1.3"/><line x1="240.0" y1="64.0" x2="320.0" y2="64.0" stroke="currentColor" stroke-width="1.3"/><line x1="320.0" y1="144.0" x2="320.0" y2="64.0" stroke="currentColor" stroke-width="1.3"/><circle cx="280.0" cy="116.0" r="4.2" fill="#3b82f6" stroke="currentColor" stroke-width="0.8"/><circle cx="280.0" cy="36.0" r="4.2" fill="#3b82f6" stroke="currentColor" stroke-width="0.8"/><circle cx="360.0" cy="116.0" r="4.2" fill="#3b82f6" stroke="currentColor" stroke-width="0.8"/><circle cx="360.0" cy="36.0" r="4.2" fill="#3b82f6" stroke="currentColor" stroke-width="0.8"/><circle cx="240.0" cy="144.0" r="4.2" fill="#3b82f6" stroke="currentColor" stroke-width="0.8"/><circle cx="240.0" cy="64.0" r="4.2" fill="#3b82f6" stroke="currentColor" stroke-width="0.8"/><circle cx="320.0" cy="144.0" r="4.2" fill="#3b82f6" stroke="currentColor" stroke-width="0.8"/><circle cx="320.0" cy="64.0" r="4.2" fill="#3b82f6" stroke="currentColor" stroke-width="0.8"/><circle cx="260.0" cy="130.0" r="3.5" fill="#f59e0b" stroke="currentColor" stroke-width="0.8"/><circle cx="320.0" cy="116.0" r="3.5" fill="#f59e0b" stroke="currentColor" stroke-width="0.8"/><circle cx="280.0" cy="36.0" r="3.5" fill="#f59e0b" stroke="currentColor" stroke-width="0.8"/><circle cx="280.0" cy="116.0" r="5" fill="#ef4444" stroke="currentColor" stroke-width="0.8"/><text x="289.0" y="108.0" text-anchor="middle" font-size="14">O</text><text x="224.0" y="156.0" text-anchor="middle" font-size="14" font-style="italic">x</text><text x="378.0" y="120.0" text-anchor="middle" font-size="14" font-style="italic">y</text><text x="270.0" y="28.0" text-anchor="middle" font-size="14" font-style="italic">z</text><text x="300.0" y="190.0" text-anchor="middle" font-size="14">(2 2 1)</text></svg><figcaption>The plane (221) is the right-hand cube</figcaption></figure>
+</div><div class="sub"><h3 id="m7">Method 7. Steady state flux (Fick's first law)</h3>
+<ol>
+<li>Check that the concentrations do not change with time.</li>
+<li>Convert distances to metres.</li>
+<li>Compute the gradient, then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mo>−</mo><mi>D</mi><mo>×</mo></mrow><annotation encoding="application/x-tex">J=-D\times</annotation></semantics></math></span> gradient.</li>
+</ol>
+<p><strong>Example.</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>=</mo><mn>1.2</mn></mrow><annotation encoding="application/x-tex">C_1=1.2</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>2</mn></msub><mo>=</mo><mn>0.8</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">/</mi><msup><mi mathvariant="normal">m</mi><mn>3</mn></msup></mrow></mrow><annotation encoding="application/x-tex">C_2=0.8\ \mathrm{kg/m^3}</annotation></semantics></math></span> at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">x_1=5</annotation></semantics></math></span> mm and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">x_2=10</annotation></semantics></math></span> mm, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>3</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>11</mn></mrow></msup><mtext> </mtext><mrow><msup><mi mathvariant="normal">m</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">D=3\times10^{-11}\ \mathrm{m^2/s}</annotation></semantics></math></span>.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>C</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>0.8</mn><mo>−</mo><mn>1.2</mn></mrow><mn>0.005</mn></mfrac><mo>=</mo><mo>−</mo><mn>80</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">/</mi><msup><mi mathvariant="normal">m</mi><mn>4</mn></msup></mrow></mrow><annotation encoding="application/x-tex">\frac{dC}{dx}=\frac{0.8-1.2}{0.005}=-80\ \mathrm{kg/m^4}</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>J</mi><mo>=</mo><mo>−</mo><mn>3</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>11</mn></mrow></msup><mo>×</mo><mo stretchy="false">(</mo><mo>−</mo><mn>80</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">J=-3\times10^{-11}\times(-80)</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>J</mi><mo>=</mo><mn>2.4</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>9</mn></mrow></msup><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">/</mi><msup><mi mathvariant="normal">m</mi><mn>2</mn></msup><mtext> </mtext><mi mathvariant="normal">s</mi></mrow></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{J=2.4\times10^{-9}\ \mathrm{kg/m^2\,s}}</annotation></semantics></math></span></p>
+</div><div class="sub"><h3 id="m8">Method 8. Carburizing time (Fick's second law)</h3>
+<ol>
+<li>Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">C_s</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">C_x</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">C_0</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> in metres and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span>.</li>
+<li>Compute <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">f</mi></mrow><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{erf}(z)</annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo stretchy="false">(</mo><msub><mi>C</mi><mi>s</mi></msub><mo>−</mo><msub><mi>C</mi><mi>x</mi></msub><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><msub><mi>C</mi><mi>s</mi></msub><mo>−</mo><msub><mi>C</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">=(C_s-C_x)/(C_s-C_0)</annotation></semantics></math></span>.</li>
+<li>Interpolate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span> from the table.</li>
+<li>Compute <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mi mathvariant="normal">/</mi><mn>2</mn><mi>z</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mi mathvariant="normal">/</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">t=(x/2z)^2/D</annotation></semantics></math></span>.</li>
+</ol>
+<p><strong>Example.</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>s</mi></msub><mo>=</mo><mn>1.15</mn></mrow><annotation encoding="application/x-tex">C_s=1.15</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>x</mi></msub><mo>=</mo><mn>0.35</mn></mrow><annotation encoding="application/x-tex">C_x=0.35</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>=</mo><mn>0.18</mn></mrow><annotation encoding="application/x-tex">C_0=0.18</annotation></semantics></math></span> wt %, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0.40</mn></mrow><annotation encoding="application/x-tex">x=0.40</annotation></semantics></math></span> mm, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>1.28</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>11</mn></mrow></msup><mtext> </mtext><mrow><msup><mi mathvariant="normal">m</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">=1.28\times10^{-11}\ \mathrm{m^2/s}</annotation></semantics></math></span>.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">f</mi></mrow><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>0.80</mn><mn>0.97</mn></mfrac><mo>=</mo><mn>0.8247</mn></mrow><annotation encoding="application/x-tex">\mathrm{erf}(z)=\frac{0.80}{0.97}=0.8247</annotation></semantics></math></span></p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0.95</mn><mo>+</mo><mn>0.05</mn><mo>×</mo><mfrac><mrow><mn>0.8247</mn><mo>−</mo><mn>0.8209</mn></mrow><mrow><mn>0.8427</mn><mo>−</mo><mn>0.8209</mn></mrow></mfrac><mo>=</mo><mn>0.9588</mn></mrow><annotation encoding="application/x-tex">z=0.95+0.05\times\frac{0.8247-0.8209}{0.8427-0.8209}=0.9588</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>z</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>0.95</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mspace width="1em"/><mo>+</mo><mn>0.05</mn><mo>×</mo><mfrac><mrow><mn>0.8247</mn><mo>−</mo><mn>0.8209</mn></mrow><mrow><mn>0.8427</mn><mo>−</mo><mn>0.8209</mn></mrow></mfrac></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>0.9588</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}z&amp;=0.95  \\  &amp;\quad +0.05\times\frac{0.8247-0.8209}{0.8427-0.8209}  \\  &amp;=0.9588\end{aligned}</annotation></semantics></math></span></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>t</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1.28</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>11</mn></mrow></msup></mrow></mfrac><msup><mrow><mo fence="true">(</mo><mfrac><mrow><mn>0.40</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow><mrow><mn>2</mn><mo>×</mo><mn>0.9588</mn></mrow></mfrac><mo fence="true">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">t=\frac{1}{1.28\times10^{-11}}\left(\frac{0.40\times10^{-3}}{2\times0.9588}\right)^{2}</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>t</mi><mo>≈</mo><mn>3399</mn><mtext> </mtext><mi mathvariant="normal">s</mi></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{t\approx3399\ \mathrm{s}}</annotation></semantics></math></span></p>
+<p>The slide prints 3125 s, which corresponds to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">z=1</annotation></semantics></math></span> and is wrong. The other carburizing problems are worked in topic N of the Notes page.</p>
+</div><div class="sub"><h3 id="m9">Method 9. Diffusion coefficient at a temperature</h3>
+<ol>
+<li>Convert the temperature to kelvin.</li>
+<li>Compute the exponent <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>Q</mi><mi mathvariant="normal">/</mi><mi>R</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">-Q/RT</annotation></semantics></math></span>.</li>
+<li>Multiply <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">D_0</annotation></semantics></math></span> by the exponential.</li>
+</ol>
+<p><strong>Illustration:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">D_0</annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>2.3</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup><mtext> </mtext><mrow><msup><mi mathvariant="normal">m</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">=2.3\times10^{-5}\ \mathrm{m^2/s}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mn>148000</mn></mrow><annotation encoding="application/x-tex">Q=148000</annotation></semantics></math></span> J/mol, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>1200</mn></mrow><annotation encoding="application/x-tex">T=1200</annotation></semantics></math></span> K, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>8.314</mn></mrow><annotation encoding="application/x-tex">R=8.314</annotation></semantics></math></span> J/mol K. The course gives the formula but no numerical.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mi>Q</mi><mrow><mi>R</mi><mi>T</mi></mrow></mfrac><mo>=</mo><mfrac><mn>148000</mn><mrow><mn>8.314</mn><mo>×</mo><mn>1200</mn></mrow></mfrac><mo>=</mo><mn>14.834</mn></mrow><annotation encoding="application/x-tex">\frac{Q}{RT}=\frac{148000}{8.314\times1200}=14.834</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo>=</mo><mn>2.3</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup><mo>×</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>14.834</mn></mrow></msup></mrow><annotation encoding="application/x-tex">D=2.3\times10^{-5}\times e^{-14.834}</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>D</mi><mo>≈</mo><mn>8.3</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>12</mn></mrow></msup><mtext> </mtext><mrow><msup><mi mathvariant="normal">m</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{D\approx8.3\times10^{-12}\ \mathrm{m^2/s}}</annotation></semantics></math></span></p>
+</div></section><section class="sec"><h2 id="www">3. What, when and why</h2>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>What</th>
+<th>When you see it</th>
+<th>Why it works</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="What">Atom counting</td><td data-l="When you see it">"how many atoms per unit cell"</td><td data-l="Why it works">boundary atoms are shared with neighbouring cells</td></tr>
+<tr><td data-l="What">APF</td><td data-l="When you see it">"packing factor", "efficiency of packing"</td><td data-l="Why it works">filled volume divided by cell volume</td></tr>
+<tr><td data-l="What">a and r relation</td><td data-l="When you see it">radius or edge asked</td><td data-l="Why it works">atoms touch along one particular line</td></tr>
+<tr><td data-l="What">Direction indices</td><td data-l="When you see it">arrow or two points given</td><td data-l="Why it works">a direction is a difference of positions</td></tr>
+<tr><td data-l="What">Plane indices</td><td data-l="When you see it">shaded plane or intercepts given</td><td data-l="Why it works">reciprocals turn "parallel" (infinite) into zero</td></tr>
+<tr><td data-l="What">First law</td><td data-l="When you see it">concentrations fixed in time</td><td data-l="Why it works">flux is proportional to the gradient</td></tr>
+<tr><td data-l="What">Second law with erf</td><td data-l="When you see it">"time to reach a concentration at a depth"</td><td data-l="Why it works">concentration changes with time</td></tr>
+<tr><td data-l="What">Arrhenius equation</td><td data-l="When you see it">temperature and activation energy given</td><td data-l="Why it works">more atoms can cross the barrier when hot</td></tr>
+</tbody>
+</table></div>
+</section><section class="sec"><h2 id="pick">4. Which method to pick</h2>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Question</th>
+<th>Use</th>
+<th>Do not use</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Question">Two points or an arrow</td><td data-l="Use">Method 4 (direction)</td><td data-l="Do not use">reciprocals</td></tr>
+<tr><td data-l="Question">Shaded surface or intercepts</td><td data-l="Use">Method 5 (plane)</td><td data-l="Do not use">head minus tail</td></tr>
+<tr><td data-l="Question">Indices given, picture wanted</td><td data-l="Use">Method 6</td><td data-l="Do not use">indices used directly as intercepts</td></tr>
+<tr><td data-l="Question">Flux through a plate, steady</td><td data-l="Use">Method 7</td><td data-l="Do not use">erf table</td></tr>
+<tr><td data-l="Question">Time or depth while concentration builds up</td><td data-l="Use">Method 8</td><td data-l="Do not use">first law</td></tr>
+<tr><td data-l="Question">D at another temperature</td><td data-l="Use">Method 9</td><td data-l="Do not use">a room-temperature D</td></tr>
+<tr><td data-l="Question">Fraction of space filled</td><td data-l="Use">Method 2</td><td data-l="Do not use">atom count alone</td></tr>
+</tbody>
+</table></div></section></main><a class="fab" href="#top">Top &uarr;</a></body></html>

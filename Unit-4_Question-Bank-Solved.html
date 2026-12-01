@@ -94,7 +94,7 @@ table.t-alt{display:none;width:auto;min-width:60%}
 .idxm>summary{list-style:none;cursor:pointer;white-space:nowrap;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--u);background:var(--u);color:#fff;font-weight:600}
 .idxm>summary::-webkit-details-marker{display:none}
 .idxm>summary::before{content:"\2630  Index"}
-.idxm[open]>summary::before{content:"¹5  Close"}
+.idxm[open]>summary::before{content:"\2715  Close"}
 .top .idxp a{border:0;background:none;white-space:normal;color:var(--fg);font-size:14px;padding:7px 8px}
 .top .idxp a:hover{background:var(--soft)}
 .top .idxp a.i2{border-top:1px solid var(--line);border-radius:0}
@@ -109,9 +109,34 @@ details.idxm>summary::before,details.idxm[open]>summary::before{width:auto;heigh
 @media (min-width:701px) and (max-width:1179px){:root{--navh:60px}}
 @media (max-width:700px){:root{--navh:86px;--h2h:42px}.lg{display:none}.sh{display:inline}.top{height:var(--navh);align-content:flex-start}.sec>h2{font-size:1.02em;padding:11px 0 6px}.sub>h3{font-size:.95em}}
 @media print{.idx,.idxm{display:none}body.has-idx{padding-left:0}.sec>h2,.sub>h3{position:static}}
-.exam{border:1px solid var(--u);border-left:5px solid var(--u);border-radius:10px;padding:10px 16px;margin:12px 0 18px;background:color-mix(in srgb,var(--u) 7%,transparent)}.exam>p:first-child{margin-top:0;color:var(--u);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.04em}.exam h4{margin:12px 0 4px}.fig{margin:14px auto;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:14px;color:var(--mut)}
-.fig svg text{fill:var(--fg)}
-/* reading layout modelled on a clean chat-style page: 16px/26px text, one idea per line, centred equations */
+.top{display:block;padding:0}
+.top .row1,.top .row2{display:flex;align-items:center;gap:6px;padding:7px 12px;overflow-x:auto;scrollbar-width:none}
+.top .row2{border-top:1px solid var(--line);background:var(--soft)}
+.top .row1{overflow:visible}
+.top .row2 a,.top .row2 .off{flex:0 0 auto}
+.idxm .idxp{left:8px;right:8px}
+.idx details.iu>summary,.idxp details.iu>summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:7px 8px;border-top:1px solid var(--line)}
+.idx a.on,.idxp a.on,.top .idxp a.on{background:var(--u);color:#fff}
+.idx b{margin-top:14px}
+.mrow .mlink{display:flex;justify-content:space-between;gap:10px}
+:root{--navh:98px}
+@media (min-width:701px){:root{--navh:98px}}
+@media (min-width:780px){
+ body.has-idx{padding-left:226px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:0;bottom:0;width:216px;overflow-y:auto;padding:4px 8px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (max-width:700px){:root{--navh:92px}.top{height:var(--navh)}.top .row1,.top .row2{padding:6px 8px;gap:4px}.top .row1 a,.top .row1 .off{padding:6px 8px}.top .idxm>summary{padding:6px 9px;font-size:13px}}
+@media print{body.has-idx{padding-left:0}.idx{display:none!important}}
+@media print{.top,.jump,.fab{display:none}body{font-size:12pt;background:#fff;color:#000}.q,.box{break-inside:avoid;box-shadow:none}details>summary{display:none}}
+.sbars{margin:10px 0 16px}
+.sbar{display:grid;grid-template-columns:minmax(0,17em) minmax(60px,1fr) 3.6em;gap:10px;align-items:center;margin:6px 0}
+.sbar .sl{line-height:1.3}.sbar .st{height:12px}
+.sbar .st i{display:block;height:100%;background:#3b6fd4;border-radius:0 4px 4px 0}
+.sbar .sv{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.sbar{grid-template-columns:1fr 3.6em;gap:3px 8px}.sbar .sl{grid-column:1/-1}}
+@media print{.sbar .st i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* reading layout shared with the other subjects: compact lines, one idea per line */
 body{font-size:16px;line-height:1.5}
 main{max-width:760px}
 p{margin:5px 0}
@@ -129,20 +154,69 @@ math[display=block]{margin:8px 0;padding:2px 0;white-space:nowrap}
 .box{margin:14px 0}
 table{margin:10px 0;line-height:1.45}
 th,td{padding:6px 10px}
-.fig{margin:14px auto}
 h2{margin:1.8em 0 .6em}
 h3{margin:1.2em 0 .4em}
+/* detailed index: question links under each heading */
+.qn{display:flex;flex-wrap:wrap;gap:4px;padding:3px 8px 8px 12px}
+.idx .qn a,.top .idxp .qn a,.toc .qn a{display:inline-block;font-size:11.5px;line-height:1.2;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--soft);color:var(--fg);text-decoration:none;white-space:nowrap}
+.idx .qn a:hover,.top .idxp .qn a:hover,.toc .qn a:hover{border-color:var(--u)}
+/* detailed home page */
+.units{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.units a{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:6px 10px;text-decoration:none;color:var(--fg);font-size:14px;background:var(--card)}
+.home.detail{display:block}
+.home.detail .card{margin:16px 0;scroll-margin-top:calc(var(--navh) + 8px)}
+.home.detail .card a.open{display:block;margin:10px 0 0;font-weight:650}
+.toc{margin:6px 0 4px}
+.toc>a{display:flex;justify-content:space-between;gap:8px;margin:0;padding:4px 8px;border:0;background:none;border-radius:6px;font-size:14px;line-height:1.35;text-decoration:none;color:var(--fg)}
+.toc>a.t2{font-weight:650;border-top:1px solid var(--line);border-radius:0;margin-top:4px;padding-top:7px}
+.toc>a.t3{padding-left:20px}
+.toc .n,.idx .n,.idxp .n{color:var(--mut);font-size:12px}
+@media (max-width:640px){body{font-size:16px}.q{padding:12px 12px}}
+.home.detail h3.bm{border:0;padding:0;margin:14px 0 4px;font-size:1em}
+.mrow{border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:2px 8px 4px}
+.home.detail .card .mrow a.mlink{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;padding:8px 2px 4px;border:0;background:none;text-decoration:none;color:var(--fg)}
+.mrow .toc{margin:0}
+.mrow .toc>summary{font-weight:500;font-size:13.5px;color:var(--mut)}
+.jump.marks a.on{background:var(--u);border-color:var(--u);color:#fff}
+/* headings wrap in full and scroll with the page; only the header stays pinned */
+.sec>h2,.sub>h3{position:static;height:auto;white-space:normal;overflow:visible;text-overflow:clip;box-shadow:none}
+.sub>h3{padding:0 0 0 10px}
+[id],.sec>h2[id],.sub>h3[id]{scroll-margin-top:calc(var(--navh) + 12px)}
+.top .row2 .sh,.top .row1 .sh{display:none}
+.idx b{margin-top:10px}
+.mw .katex,.ans .katex,.qtext .katex{max-width:100%}
+@media (max-width:900px){.top .row2 a,.top .row2 .off{padding:6px 8px;font-size:13px}}
+@media (max-width:700px){.top .row1 .lg,.top .row2 .lg{display:none}.top .row1 .sh,.top .row2 .sh{display:inline}
+ .top .row2 a,.top .row2 .off{flex:1 1 auto;text-align:center;padding:6px 3px;font-size:12.5px}.top .row2{gap:3px}
+ math[display=block]{font-size:.94em}.dm-n math[display=block]{font-size:.86em}.q{padding:12px 10px}
+ main .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;scrollbar-width:thin}
+ .dm-w .katex,.dm-n .katex,main .katex:has(math[display=block]){display:block}}
+@media (min-width:780px){body.has-idx .jump:not(.marks),body.has-idx .units{display:none}}
+@media (max-width:700px){.top:not(:has(.row2)){height:auto}:root:not(:has(.row2)){--navh:52px}}
+.fig{margin:14px 0;padding:10px 10px 6px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;font-family:system-ui,"Segoe UI",sans-serif}
+.fig figcaption{font-size:13.5px;color:var(--mut);text-align:center;margin-top:4px}
+@media (min-width:780px) and (max-width:900px){.dm-w{display:none}.dm-n{display:block}table.t-wide{display:none}table.t-alt{display:table}}
+table.t-wide.t10 th,table.t-wide.t10 td{padding:5px 4px;font-size:13px}
+table.t-wide.t10 math{font-size:1em}
+/* figures */
+.mrow .mlink{gap:10px}.mrow .mlink .n{white-space:nowrap}
+@media (max-width:420px){li>.katex,p>.katex,li>.mw>.katex,p>.mw>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
+.fig{margin:14px auto;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:14px;color:var(--mut)}
+.fig svg text{fill:var(--fg)}
+.fig{margin:24px auto}
+.exam{border:1px solid var(--u);border-left:5px solid var(--u);border-radius:10px;padding:10px 16px;margin:12px 0 18px;background:color-mix(in srgb,var(--u) 7%,transparent)}.exam>p:first-child{margin-top:0;color:var(--u);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.04em}.exam h4{margin:12px 0 4px}.fig{margin:14px auto;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:14px;color:var(--mut)}
+.fig svg text{fill:var(--fg)}
+.fig{margin:14px auto}
 .exam h4{margin:8px 0 2px}
-@media (max-width:640px){body{font-size:16px}.q{padding:14px 12px}}
-@media print{.top,.jump,.fab{display:none}body{font-size:12pt;background:#fff;color:#000}.q,.box{break-inside:avoid;box-shadow:none}details>summary{display:none}}
-:root{--u:#b5652a}</style></head><body id="top" class="has-idx"><nav class="top"><a href="index.html">Home</a><span class="off" title="Not built yet"><span class="lg">Unit </span><span class="sh">U</span>1</span><span class="off" title="Not built yet"><span class="lg">Unit </span><span class="sh">U</span>2</span><a href="Unit-3_Concepts.html"><span class="lg">Unit </span><span class="sh">U</span>3</a><a href="Unit-4_Concepts.html" class="on"><span class="lg">Unit </span><span class="sh">U</span>4</a><span class="sep"></span><a href="Unit-4_Concepts.html"><span class="lg">Concepts</span><span class="sh">Concepts</span></a><a href="Unit-4_Formulas-and-Methods.html"><span class="lg">Formulas</span><span class="sh">Formulas</span></a><a href="Unit-4_Question-Bank-Solved.html" class="on"><span class="lg">Question Bank</span><span class="sh">QB</span></a><details class="idxm"><summary></summary><div class="idxp"><b>On this page</b><a class="i2" href="#easy1">Group Part 1 Easy: Q1 to Q10<span class="n">10</span></a><a class="i2" href="#easy2">Group Part 1 Easy: Q11 to Q20<span class="n">10</span></a><a class="i2" href="#easy3">Group Part 1 Easy: Q21 to Q30<span class="n">10</span></a><a class="i2" href="#easy4">Group Part 1 Easy: Q31 to Q40<span class="n">10</span></a><a class="i2" href="#easy5">Group Part 1 Easy: Q41 to Q50<span class="n">10</span></a><a class="i2" href="#easy6">Group Part 1 Easy: Q51 to Q60<span class="n">10</span></a><a class="i2" href="#med1">Group Part 2 Medium: Q61 to Q66<span class="n">6</span></a><a class="i2" href="#med2">Group Part 2 Medium: Q67 to Q72<span class="n">6</span></a><a class="i2" href="#med3">Group Part 2 Medium: Q73 to Q78<span class="n">6</span></a><a class="i2" href="#med4">Group Part 2 Medium: Q79 to Q84<span class="n">6</span></a><a class="i2" href="#med5">Group Part 2 Medium: Q85 to Q90<span class="n">6</span></a><a class="i2" href="#med6">Group Part 2 Medium: Q91 to Q96<span class="n">6</span></a><a class="i2" href="#hard1">Group Part 3 Tough: Q97 to Q100<span class="n">4</span></a><a class="i2" href="#hard2">Group Part 3 Tough: Q101 to Q104<span class="n">4</span></a><a class="i2" href="#hard3">Group Part 3 Tough: Q105 to Q108<span class="n">4</span></a><a class="i2" href="#hard4">Group Part 3 Tough: Q109 to Q112<span class="n">4</span></a><a class="i2" href="#hard5">Group Part 3 Tough: Q113 to Q116<span class="n">4</span></a><a class="i2" href="#hard6">Group Part 3 Tough: Q117 to Q120<span class="n">4</span></a><a class="i2" href="#qa">Q and A model answers (linked, solved once)<span class="n">6</span></a><a class="i2" href="#assign">Assignment questions (solved)<span class="n">6</span></a></div></details></nav><aside class="idx"><b>On this page</b><a class="i2" href="#easy1">Group Part 1 Easy: Q1 to Q10<span class="n">10</span></a><a class="i2" href="#easy2">Group Part 1 Easy: Q11 to Q20<span class="n">10</span></a><a class="i2" href="#easy3">Group Part 1 Easy: Q21 to Q30<span class="n">10</span></a><a class="i2" href="#easy4">Group Part 1 Easy: Q31 to Q40<span class="n">10</span></a><a class="i2" href="#easy5">Group Part 1 Easy: Q41 to Q50<span class="n">10</span></a><a class="i2" href="#easy6">Group Part 1 Easy: Q51 to Q60<span class="n">10</span></a><a class="i2" href="#med1">Group Part 2 Medium: Q61 to Q66<span class="n">6</span></a><a class="i2" href="#med2">Group Part 2 Medium: Q67 to Q72<span class="n">6</span></a><a class="i2" href="#med3">Group Part 2 Medium: Q73 to Q78<span class="n">6</span></a><a class="i2" href="#med4">Group Part 2 Medium: Q79 to Q84<span class="n">6</span></a><a class="i2" href="#med5">Group Part 2 Medium: Q85 to Q90<span class="n">6</span></a><a class="i2" href="#med6">Group Part 2 Medium: Q91 to Q96<span class="n">6</span></a><a class="i2" href="#hard1">Group Part 3 Tough: Q97 to Q100<span class="n">4</span></a><a class="i2" href="#hard2">Group Part 3 Tough: Q101 to Q104<span class="n">4</span></a><a class="i2" href="#hard3">Group Part 3 Tough: Q105 to Q108<span class="n">4</span></a><a class="i2" href="#hard4">Group Part 3 Tough: Q109 to Q112<span class="n">4</span></a><a class="i2" href="#hard5">Group Part 3 Tough: Q113 to Q116<span class="n">4</span></a><a class="i2" href="#hard6">Group Part 3 Tough: Q117 to Q120<span class="n">4</span></a><a class="i2" href="#qa">Q and A model answers (linked, solved once)<span class="n">6</span></a><a class="i2" href="#assign">Assignment questions (solved)<span class="n">6</span></a></aside><main><h1>Unit 4: Material Characterization, Testing and Surface Coating Technologies - Question Bank Solved</h1><p>Material Science and Metallurgy (UE25ME231A)</p><div class="jump"><a href="#easy1">Group Part 1 Easy: Q1 to Q10</a><a href="#easy2">Group Part 1 Easy: Q11 to Q20</a><a href="#easy3">Group Part 1 Easy: Q21 to Q30</a><a href="#easy4">Group Part 1 Easy: Q31 to Q40</a><a href="#easy5">Group Part 1 Easy: Q41 to Q50</a><a href="#easy6">Group Part 1 Easy: Q51 to Q60</a><a href="#med1">Group Part 2 Medium: Q61 to Q66</a><a href="#med2">Group Part 2 Medium: Q67 to Q72</a><a href="#med3">Group Part 2 Medium: Q73 to Q78</a><a href="#med4">Group Part 2 Medium: Q79 to Q84</a><a href="#med5">Group Part 2 Medium: Q85 to Q90</a><a href="#med6">Group Part 2 Medium: Q91 to Q96</a><a href="#hard1">Group Part 3 Tough: Q97 to Q100</a><a href="#hard2">Group Part 3 Tough: Q101 to Q104</a><a href="#hard3">Group Part 3 Tough: Q105 to Q108</a><a href="#hard4">Group Part 3 Tough: Q109 to Q112</a><a href="#hard5">Group Part 3 Tough: Q113 to Q116</a><a href="#hard6">Group Part 3 Tough: Q117 to Q120</a><a href="#qa">Q and A model answers (linked, solved once)</a><a href="#assign">Assignment questions (solved)</a></div><p>This page solves the Unit 4 question bank (Material characterization, testing and surface coating technologies), 120 questions: Part 1 Easy 1 to 60, Part 2 Medium 61 to 96, Part 3 Hard 97 to 120. Each question is solved once. The six Q and A model answers and the six assignment items are also question-bank questions; they are linked at the end of the page.</p>
-<p>Facts come from the course notes (N) and class slides (C1 to C9, merged-page numbers). Page references are on the Concepts page.</p>
+:root{--u:#b5652a}:root{--u:#b5652a}</style></head><body id="top" class="has-idx"><nav class="top"><div class="row1"><a href="index.html">Home</a><a href="Unit-1_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>1</a><a href="Unit-2_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>2</a><a href="Unit-3_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>3</a><a href="Unit-4_Notes.html" class="on"><span class="lg">Unit </span><span class="sh">U</span>4</a><a href="PYQ_Home.html">PYQ</a><details class="idxm"><summary></summary><div class="idxp"><b>On this page</b><a class="i2" href="#easy1">Group Part 1 Easy: Q1 to Q10<span class="n">10</span></a><a class="i2" href="#easy2">Group Part 1 Easy: Q11 to Q20<span class="n">10</span></a><a class="i2" href="#easy3">Group Part 1 Easy: Q21 to Q30<span class="n">10</span></a><a class="i2" href="#easy4">Group Part 1 Easy: Q31 to Q40<span class="n">10</span></a><a class="i2" href="#easy5">Group Part 1 Easy: Q41 to Q50<span class="n">10</span></a><a class="i2" href="#easy6">Group Part 1 Easy: Q51 to Q60<span class="n">10</span></a><a class="i2" href="#med1">Group Part 2 Medium: Q61 to Q66<span class="n">6</span></a><a class="i2" href="#med2">Group Part 2 Medium: Q67 to Q72<span class="n">6</span></a><a class="i2" href="#med3">Group Part 2 Medium: Q73 to Q78<span class="n">6</span></a><a class="i2" href="#med4">Group Part 2 Medium: Q79 to Q84<span class="n">6</span></a><a class="i2" href="#med5">Group Part 2 Medium: Q85 to Q90<span class="n">6</span></a><a class="i2" href="#med6">Group Part 2 Medium: Q91 to Q96<span class="n">6</span></a><a class="i2" href="#hard1">Group Part 3 Tough: Q97 to Q100<span class="n">4</span></a><a class="i2" href="#hard2">Group Part 3 Tough: Q101 to Q104<span class="n">4</span></a><a class="i2" href="#hard3">Group Part 3 Tough: Q105 to Q108<span class="n">4</span></a><a class="i2" href="#hard4">Group Part 3 Tough: Q109 to Q112<span class="n">4</span></a><a class="i2" href="#hard5">Group Part 3 Tough: Q113 to Q116<span class="n">4</span></a><a class="i2" href="#hard6">Group Part 3 Tough: Q117 to Q120<span class="n">4</span></a><a class="i2" href="#qa">Q and A model answers (linked, solved once)<span class="n">6</span></a><a class="i2" href="#assign">Assignment questions (solved)<span class="n">6</span></a></div></details></div><div class="row2"><a href="Unit-4_Notes.html">Notes</a><a href="Unit-4_Formulas-and-Methods.html"><span class="lg">Formula Sheet</span><span class="sh">Formulas</span></a><a href="Unit-4_Question-Bank-Solved.html" class="on"><span class="lg">Question Bank</span><span class="sh">QB</span></a><a href="PYQ_Unit-4.html">PYQs</a><span class="off">Derivations</span><span class="off"><span class="lg">Marks-wise</span><span class="sh">Marks</span></span></div></nav><aside class="idx"><b>On this page</b><a class="i2" href="#easy1">Group Part 1 Easy: Q1 to Q10<span class="n">10</span></a><a class="i2" href="#easy2">Group Part 1 Easy: Q11 to Q20<span class="n">10</span></a><a class="i2" href="#easy3">Group Part 1 Easy: Q21 to Q30<span class="n">10</span></a><a class="i2" href="#easy4">Group Part 1 Easy: Q31 to Q40<span class="n">10</span></a><a class="i2" href="#easy5">Group Part 1 Easy: Q41 to Q50<span class="n">10</span></a><a class="i2" href="#easy6">Group Part 1 Easy: Q51 to Q60<span class="n">10</span></a><a class="i2" href="#med1">Group Part 2 Medium: Q61 to Q66<span class="n">6</span></a><a class="i2" href="#med2">Group Part 2 Medium: Q67 to Q72<span class="n">6</span></a><a class="i2" href="#med3">Group Part 2 Medium: Q73 to Q78<span class="n">6</span></a><a class="i2" href="#med4">Group Part 2 Medium: Q79 to Q84<span class="n">6</span></a><a class="i2" href="#med5">Group Part 2 Medium: Q85 to Q90<span class="n">6</span></a><a class="i2" href="#med6">Group Part 2 Medium: Q91 to Q96<span class="n">6</span></a><a class="i2" href="#hard1">Group Part 3 Tough: Q97 to Q100<span class="n">4</span></a><a class="i2" href="#hard2">Group Part 3 Tough: Q101 to Q104<span class="n">4</span></a><a class="i2" href="#hard3">Group Part 3 Tough: Q105 to Q108<span class="n">4</span></a><a class="i2" href="#hard4">Group Part 3 Tough: Q109 to Q112<span class="n">4</span></a><a class="i2" href="#hard5">Group Part 3 Tough: Q113 to Q116<span class="n">4</span></a><a class="i2" href="#hard6">Group Part 3 Tough: Q117 to Q120<span class="n">4</span></a><a class="i2" href="#qa">Q and A model answers (linked, solved once)<span class="n">6</span></a><a class="i2" href="#assign">Assignment questions (solved)<span class="n">6</span></a></aside><main><h1>Unit 4: Material Characterization, Testing and Surface Coating Technologies - Question Bank Solved</h1><p>Material Science and Metallurgy (UE25ME231A)</p><div class="jump"><a href="#easy1">Group Part 1 Easy: Q1 to Q10</a><a href="#easy2">Group Part 1 Easy: Q11 to Q20</a><a href="#easy3">Group Part 1 Easy: Q21 to Q30</a><a href="#easy4">Group Part 1 Easy: Q31 to Q40</a><a href="#easy5">Group Part 1 Easy: Q41 to Q50</a><a href="#easy6">Group Part 1 Easy: Q51 to Q60</a><a href="#med1">Group Part 2 Medium: Q61 to Q66</a><a href="#med2">Group Part 2 Medium: Q67 to Q72</a><a href="#med3">Group Part 2 Medium: Q73 to Q78</a><a href="#med4">Group Part 2 Medium: Q79 to Q84</a><a href="#med5">Group Part 2 Medium: Q85 to Q90</a><a href="#med6">Group Part 2 Medium: Q91 to Q96</a><a href="#hard1">Group Part 3 Tough: Q97 to Q100</a><a href="#hard2">Group Part 3 Tough: Q101 to Q104</a><a href="#hard3">Group Part 3 Tough: Q105 to Q108</a><a href="#hard4">Group Part 3 Tough: Q109 to Q112</a><a href="#hard5">Group Part 3 Tough: Q113 to Q116</a><a href="#hard6">Group Part 3 Tough: Q117 to Q120</a><a href="#qa">Q and A model answers (linked, solved once)</a><a href="#assign">Assignment questions (solved)</a></div><p>This page solves the Unit 4 question bank (Material characterization, testing and surface coating technologies), 120 questions: Part 1 Easy 1 to 60, Part 2 Medium 61 to 96, Part 3 Hard 97 to 120. Each question is solved once. The six Q and A model answers and the six assignment items are also question-bank questions; they are linked at the end of the page.</p>
+<p>Facts come from the course notes (N) and class slides (C1 to C9, merged-page numbers). Page references are on the Notes page.</p>
 <section class="sec"><h2 id="easy1">Group Part 1 Easy: Q1 to Q10</h2>
 <section class="q" id="U4-Q1">
 <div class="qhead"><span class="id">U4-Q1</span><span class="src">Q1 | Easy | Strength</span></div>
 <div class="qtext"><p>Define what strength means as a material property prior to failure.</p></div>
 <details open><summary>Solution</summary><div class="ans"><p>Strength is the greatest stress that a material can withstand before failure. It can be given as yield strength, tensile strength or fracture strength.</p>
-<p>Also Q&amp;A answer 1 (the Q&amp;A item is the same question). See <a href="Unit-4_Concepts.html#a4">Concepts A4</a>.</p></div></details>
+<p>Also Q&amp;A answer 1 (the Q&amp;A item is the same question). See <a href="Unit-4_Notes.html#a4">Notes A4</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q2">
@@ -228,7 +302,7 @@ h3{margin:1.2em 0 .4em}
 <details open><summary>Solution</summary><div class="ans"><p>Up to the proportional limit, stress is directly proportional to strain, and the material is elastic:</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>σ</mi><mo>=</mo><mi>E</mi><mtext> </mtext><mi>ε</mi></mrow><annotation encoding="application/x-tex">\sigma=E\,\varepsilon</annotation></semantics></math></span></p>
 <p>The constant of proportionality is Young's modulus E, the slope of the straight line.</p>
-<p>This is also assignment item 1. See <a href="Unit-4_Concepts.html#c2">Concepts C2</a>.</p></div></details>
+<p>This is also assignment item 1. See <a href="Unit-4_Notes.html#c2">Notes C2</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q14">
@@ -352,7 +426,7 @@ h3{margin:1.2em 0 .4em}
 <li>Draw a line from that point parallel to the initial straight part of the curve.</li>
 <li>The stress where the line meets the curve is the 0.2 % offset yield strength, also called the proof stress.</li>
 </ol>
-<p>See the figure in <a href="Unit-4_Concepts.html#d3">Concepts D3</a>.</p></div></details>
+<p>See the figure in <a href="Unit-4_Notes.html#d3">Notes D3</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q30">
@@ -367,7 +441,7 @@ h3{margin:1.2em 0 .4em}
 <div class="qtext"><p>State the formulas used to calculate percentage elongation and percentage reduction in cross-sectional area.</p></div>
 <details open><summary>Solution</summary><div class="ans"><p>Percentage elongation and percentage reduction in cross-sectional area measure ductility:</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mtext> elongation</mtext><mo>=</mo><mfrac><mrow><msub><mi>L</mi><mi>f</mi></msub><mo>−</mo><msub><mi>L</mi><mn>0</mn></msub></mrow><msub><mi>L</mi><mn>0</mn></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\ \text{elongation}=\dfrac{L_f-L_0}{L_0}\times100</annotation></semantics></math></span></p>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mtext> reduction in area</mtext><mo>=</mo><mfrac><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>−</mo><msub><mi>A</mi><mi>f</mi></msub></mrow><msub><mi>A</mi><mn>0</mn></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\ \text{reduction in area}=\dfrac{A_0-A_f}{A_0}\times100</annotation></semantics></math></span></p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mtext> reduction in area</mtext><mo>=</mo><mfrac><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>−</mo><msub><mi>A</mi><mi>f</mi></msub></mrow><msub><mi>A</mi><mn>0</mn></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\ \text{reduction in area}=\dfrac{A_0-A_f}{A_0}\times100</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mi mathvariant="normal">%</mi><mtext> </mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mtext>reduction in area</mtext></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>−</mo><msub><mi>A</mi><mi>f</mi></msub></mrow><msub><mi>A</mi><mn>0</mn></msub></mfrac><mo>×</mo><mn>100</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}&amp;\%\  \\  \text{reduction in area}&amp;=\dfrac{A_0-A_f}{A_0}\times100\end{aligned}</annotation></semantics></math></span></span></p>
 <p>L0 and A0 are the original gauge length and area. L_f and A_f are the final gauge length and the final minimum area. See <a href="Unit-4_Formulas-and-Methods.html#m2">Method 2</a>.</p></div></details>
 </section>
 
@@ -401,7 +475,7 @@ h3{margin:1.2em 0 .4em}
 <div class="qhead"><span class="id">U4-Q36</span><span class="src">Q36 | Easy | Strain hardening</span></div>
 <div class="qtext"><p>Describe strain hardening or work hardening as a phenomenon where ductile materials become harder when deformed.</p></div>
 <details open><summary>Solution</summary><div class="ans"><p>Strain hardening, also called work hardening, is the phenomenon in which a ductile material becomes harder and stronger as it is deformed plastically, at a temperature well below its melting point.</p>
-<p>Example: sheet metal passed through rollers to reduce thickness becomes harder and stronger. The cause is the interaction of dislocations, which blocks further dislocation motion. See <a href="Unit-4_Concepts.html#e">Concepts E</a>.</p></div></details>
+<p>Example: sheet metal passed through rollers to reduce thickness becomes harder and stronger. The cause is the interaction of dislocations, which blocks further dislocation motion. See <a href="Unit-4_Notes.html#e">Notes E</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q37">
@@ -481,7 +555,7 @@ h3{margin:1.2em 0 .4em}
 <tr><td data-l="">Reason</td><td data-l="Nominal breaking stress">the extensometer cannot account for the neck, so the stress is not corrected</td><td data-l="True breaking stress">the neck area is used, so the actual stress is found</td></tr>
 </tbody>
 </table></div>
-<p>In a brittle material the ultimate stress is the same as the breaking stress. See <a href="Unit-4_Concepts.html#d7">Concepts D7</a>.</p></div></details>
+<p>In a brittle material the ultimate stress is the same as the breaking stress. See <a href="Unit-4_Notes.html#d7">Notes D7</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q45">
@@ -579,14 +653,14 @@ h3{margin:1.2em 0 .4em}
 </tr>
 </tbody>
 </table></div>
-<p>See <a href="Unit-4_Concepts.html#h3">Concepts H</a>.</p></div></details>
+<p>See <a href="Unit-4_Notes.html#h3">Notes H</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q53">
 <div class="qhead"><span class="id">U4-Q53</span><span class="src">Q53 | Easy | Logarithmic creep</span></div>
 <div class="qtext"><p>Define logarithmic creep occurring at lower temperatures and state its governing equation.</p></div>
 <details open><summary>Solution</summary><div class="ans"><p>Creep that occurs at lower temperature is called logarithmic creep. Its equation is</p>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ε</mi><mo>=</mo><mi>α</mi><mi>ln</mi><mo>⁡</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">\varepsilon=\alpha\ln t</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ε</mi><mo>=</mo><mi>α</mi><mi>ln</mi><mo rspace="0.17em">⁡</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">\varepsilon=\alpha\ln t</annotation></semantics></math></span></p>
 <p>epsilon is the strain, alpha is a constant and t is time. At low temperature the strain rate at a given time depends only on the instantaneous stress and strain, not on the previous strain history. See <a href="Unit-4_Formulas-and-Methods.html#m10">Method 10</a>.</p></div></details>
 </section>
 
@@ -687,8 +761,7 @@ h3{margin:1.2em 0 .4em}
 <text x="260" y="316" fill="currentColor" stroke="none">strain</text>
 <text x="62" y="334" fill="currentColor" stroke="none" font-size="10">Schematic of the curve (load-extension graph); no values read.</text>
 </svg><figcaption>Schematic stress-strain curve: elastic part (temporary) and the part after yield (permanent). No values read.</figcaption></figure>
-
-<p><strong>Conclusion.</strong> Load removal separates the two: elastic strain disappears, plastic strain remains. Time separates them only in the special case of creep, which is a time-dependent deformation. See <a href="Unit-4_Concepts.html#a3">Concepts A3</a>.</p>
+<p><strong>Conclusion.</strong> Load removal separates the two: elastic strain disappears, plastic strain remains. Time separates them only in the special case of creep, which is a time-dependent deformation. See <a href="Unit-4_Notes.html#a3">Notes A3</a>.</p>
 <p>Same as Q&amp;A 3.</p></div></details>
 </section>
 
@@ -764,8 +837,7 @@ h3{margin:1.2em 0 .4em}
 <text x="260" y="316" fill="currentColor" stroke="none">strain</text>
 <text x="62" y="334" fill="currentColor" stroke="none" font-size="10">Schematic of the curve (load-extension graph); no values read.</text>
 </svg><figcaption>The straight initial part up to the limit of proportionality obeys Hooke&#x27;s law. Schematic, no values read.</figcaption></figure>
-
-<p><strong>Flagged / limit of the course material.</strong> The slides and notes state that the line is straight and obeys Hooke's law up to the proportional limit, but they give no further physical reason for why. So no reason beyond these statements is given here. See <a href="Unit-4_Concepts.html#c2">Concepts C2</a>.</p></div></details>
+<p><strong>Flagged / limit of the course material.</strong> The slides and notes state that the line is straight and obeys Hooke's law up to the proportional limit, but they give no further physical reason for why. So no reason beyond these statements is given here. See <a href="Unit-4_Notes.html#c2">Notes C2</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q64">
@@ -802,8 +874,7 @@ h3{margin:1.2em 0 .4em}
 <text x="260" y="316" fill="currentColor" stroke="none">strain</text>
 <text x="62" y="334" fill="currentColor" stroke="none" font-size="10">Schematic of the curve (load-extension graph); no values read.</text>
 </svg><figcaption>Linear elastic (the straight start of this curve) compared with the curved elastic behaviour of non-linear materials. Schematic, no values read.</figcaption></figure>
-
-<p><strong>Conclusion.</strong> The test for the type is the shape of the elastic part of the curve: straight means one E and the modulus of resilience; curved means secant and tangent moduli. See <a href="Unit-4_Concepts.html#c6">Concepts C6</a>.</p></div></details>
+<p><strong>Conclusion.</strong> The test for the type is the shape of the elastic part of the curve: straight means one E and the modulus of resilience; curved means secant and tangent moduli. See <a href="Unit-4_Notes.html#c6">Notes C6</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q65">
@@ -830,7 +901,7 @@ h3{margin:1.2em 0 .4em}
 </table></div>
 <p><strong>Numerical illustration (made-up round numbers, not course data).</strong> If the chosen point has stress 10 MPa at strain 0.05:</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>E</mi><mtext>secant</mtext></msub><mo>=</mo><mfrac><mn>10</mn><mn>0.05</mn></mfrac><mo>=</mo><mn>200</mn><mtext> MPa</mtext></mrow><annotation encoding="application/x-tex">E_{\text{secant}}=\dfrac{10}{0.05}=200\ \text{MPa}</annotation></semantics></math></span></p>
-<p>The course gives no numerical secant modulus problem, so the question is answered by the explanation above. See <a href="Unit-4_Concepts.html#c7">Concepts C7</a>.</p></div></details>
+<p>The course gives no numerical secant modulus problem, so the question is answered by the explanation above. See <a href="Unit-4_Notes.html#c7">Notes C7</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q66">
@@ -909,7 +980,7 @@ h3{margin:1.2em 0 .4em}
 <li>The more the curves separate, the larger the loss and the lower the ratio, so the resilience is low.</li>
 </ol>
 <p><strong>Use.</strong> A low resilience is wanted for good damping. A high resilience gives low internal heat generation.</p>
-<p>The slides give the loss only as "internal friction"; no further mechanism is stated, so none is added. See <a href="Unit-4_Concepts.html#c8">Concepts C8</a> and <a href="#U4-Q66">Q66</a>.</p></div></details>
+<p>The slides give the loss only as "internal friction"; no further mechanism is stated, so none is added. See <a href="Unit-4_Notes.html#c8">Notes C8</a> and <a href="#U4-Q66">Q66</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q68">
@@ -934,7 +1005,6 @@ h3{margin:1.2em 0 .4em}
 <text x="470" y="290" fill="currentColor" stroke="none">(b) strain</text><text x="322" y="150" fill="currentColor" stroke="none" font-size="11">stress</text>
 <text x="40" y="12" fill="currentColor" stroke="none" font-size="10">Schematics after (gray cast iron offset; low-carbon steel yield points). No values read except 0.2 %.</text>
 </svg><figcaption>(b) of this figure: upper and lower yield points of a low-carbon steel. Schematic after.</figcaption></figure>
-
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -950,7 +1020,7 @@ h3{margin:1.2em 0 .4em}
 </tbody>
 </table></div>
 <p><strong>Which is the yield stress.</strong> The lower yield stress. Reason: the upper yield stress is affected by the speed of testing, the form of the specimen and the shape of the cross-section. For a material with a sharp yield point the lower yield point is the yield strength used for design. The notes say the same.</p>
-<p>The course does not call either one the "true" yield stress; it says the lower one is the one normally taken as the yield stress. See <a href="Unit-4_Concepts.html#d2">Concepts D2</a>.</p></div></details>
+<p>The course does not call either one the "true" yield stress; it says the lower one is the one normally taken as the yield stress. See <a href="Unit-4_Notes.html#d2">Notes D2</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q69">
@@ -975,7 +1045,6 @@ h3{margin:1.2em 0 .4em}
 <text x="470" y="290" fill="currentColor" stroke="none">(b) strain</text><text x="322" y="150" fill="currentColor" stroke="none" font-size="11">stress</text>
 <text x="40" y="12" fill="currentColor" stroke="none" font-size="10">Schematics after (gray cast iron offset; low-carbon steel yield points). No values read except 0.2 %.</text>
 </svg><figcaption>(a) 0.2 % offset method: line parallel to the initial straight part, from 0.002 strain, cuts the curve at the proof stress. Schematic after.</figcaption></figure>
-
 <p><strong>Steps.</strong></p>
 <ol>
 <li>Plot the stress-strain curve of the specimen.</li>
@@ -1013,7 +1082,7 @@ h3{margin:1.2em 0 .4em}
 </tbody>
 </table></div>
 <p><strong>Example.</strong> Sheet metal passed through rollers to reduce its thickness is harder and stronger afterwards.</p>
-<p><strong>Conclusion.</strong> The strengthening comes from dislocation interactions that hinder slip, not from the dislocations themselves. See <a href="Unit-4_Concepts.html#e">Concepts E</a>.</p></div></details>
+<p><strong>Conclusion.</strong> The strengthening comes from dislocation interactions that hinder slip, not from the dislocations themselves. See <a href="Unit-4_Notes.html#e">Notes E</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q71">
@@ -1047,7 +1116,6 @@ h3{margin:1.2em 0 .4em}
 <text x="470" y="290" fill="currentColor" stroke="none">(b) strain</text><text x="322" y="150" fill="currentColor" stroke="none" font-size="11">stress</text>
 <text x="40" y="12" fill="currentColor" stroke="none" font-size="10">Schematics after (gray cast iron offset; low-carbon steel yield points). No values read except 0.2 %.</text>
 </svg><figcaption>(b) shows the upper and lower yield points; the plateau at the lower yield stress is where the band travels. Schematic.</figcaption></figure>
-
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -1062,7 +1130,7 @@ h3{margin:1.2em 0 .4em}
 <tr><td data-l="Stage">Plateau</td><td data-l="Curve">stress about constant</td><td data-l="Specimen">band travels, yield point elongation</td></tr>
 </tbody>
 </table></div>
-<p>The slides give no deeper cause of the drop than the above, so none is added. See <a href="Unit-4_Concepts.html#e3">Concepts E3</a>.</p></div></details>
+<p>The slides give no deeper cause of the drop than the above, so none is added. See <a href="Unit-4_Notes.html#e3">Notes E3</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q72">
@@ -1087,7 +1155,7 @@ h3{margin:1.2em 0 .4em}
 </tbody>
 </table></div>
 <p>(. The add that twinning can be important where slip systems are limited.)</p>
-<p><strong>Conclusion.</strong> Slip is the easier, more common mode; twinning takes over where slip is difficult. See <a href="Unit-4_Concepts.html#f6">Concepts F6</a>.</p></div></details>
+<p><strong>Conclusion.</strong> Slip is the easier, more common mode; twinning takes over where slip is difficult. See <a href="Unit-4_Notes.html#f6">Notes F6</a>.</p></div></details>
 </section>
 
 </section><section class="sec"><h2 id="med3">Group Part 2 Medium: Q73 to Q78</h2>
@@ -1116,7 +1184,7 @@ h3{margin:1.2em 0 .4em}
 </tbody>
 </table></div>
 <p><strong>Brittle material.</strong> There is no necking, so the UTS is the same as the breaking stress.</p>
-<p><strong>Conclusion.</strong> The drop is an effect of using the original area, not a real weakening of the metal. See <a href="Unit-4_Concepts.html#d7">Concepts D7</a> and <a href="#U4-Q44">Q44</a>.</p></div></details>
+<p><strong>Conclusion.</strong> The drop is an effect of using the original area, not a real weakening of the metal. See <a href="Unit-4_Notes.html#d7">Notes D7</a> and <a href="#U4-Q44">Q44</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q74">
@@ -1159,7 +1227,7 @@ h3{margin:1.2em 0 .4em}
 <li>The interior has an irregular, fibrous look.</li>
 <li>The outer rim of the neck, where the fracture is by shear at about 45 degrees to the load, is the shear lip, with a shiny look.</li>
 </ul>
-<p><strong>Conclusion.</strong> The fracture runs from the centre outwards by void linking, and ends at the rim as a shear lip. See <a href="Unit-4_Concepts.html#g4">Concepts G4</a> and <a href="#U4-Q48">Q48</a>.</p></div></details>
+<p><strong>Conclusion.</strong> The fracture runs from the centre outwards by void linking, and ends at the rim as a shear lip. See <a href="Unit-4_Notes.html#g4">Notes G4</a> and <a href="#U4-Q48">Q48</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q75">
@@ -1209,7 +1277,7 @@ h3{margin:1.2em 0 .4em}
 </tr>
 </tbody>
 </table></div>
-<p>See <a href="Unit-4_Concepts.html#g5">Concepts G5</a> and <a href="#U4-Q49">Q49</a>.</p></div></details>
+<p>See <a href="Unit-4_Notes.html#g5">Notes G5</a> and <a href="#U4-Q49">Q49</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q76">
@@ -1243,7 +1311,7 @@ h3{margin:1.2em 0 .4em}
 </tbody>
 </table></div>
 <p>The criterion gives the tensile stress that just makes a crack of critical size spread as a brittle fracture.</p>
-<p><strong>Note.</strong> The course material states the criterion in words; no formula is given in the slides or notes for it, so none is added here. See <a href="Unit-4_Concepts.html#g8">Concepts G8</a>.</p></div></details>
+<p><strong>Note.</strong> The course material states the criterion in words; no formula is given in the slides or notes for it, so none is added here. See <a href="Unit-4_Notes.html#g8">Notes G8</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q77">
@@ -1265,7 +1333,6 @@ h3{margin:1.2em 0 .4em}
 <text x="270" y="312" fill="currentColor" stroke="none">time</text>
 <text x="62" y="326" fill="currentColor" stroke="none" font-size="10">Schematic of the curve (no values read).</text>
 </svg><figcaption>Schematic creep curve: instantaneous strain, primary, secondary and tertiary creep, then rupture (after).</figcaption></figure>
-
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -1281,7 +1348,7 @@ h3{margin:1.2em 0 .4em}
 <tr><td data-l="Stage">Tertiary</td><td data-l="Creep rate">increasing</td><td data-l="Physical meaning">cross-section reduced by necking or internal voids, so stress rises on the smaller section</td><td data-l="Significance">ends in fracture</td></tr>
 </tbody>
 </table></div>
-<p><strong>Conclusion.</strong> Design uses the secondary stage and its minimum creep rate; the tertiary stage is the warning of rupture. See <a href="Unit-4_Concepts.html#h">Concepts H</a> and <a href="#U4-Q52">Q52</a>.</p></div></details>
+<p><strong>Conclusion.</strong> Design uses the secondary stage and its minimum creep rate; the tertiary stage is the warning of rupture. See <a href="Unit-4_Notes.html#h">Notes H</a> and <a href="#U4-Q52">Q52</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q78">
@@ -1303,7 +1370,6 @@ h3{margin:1.2em 0 .4em}
 <text x="270" y="312" fill="currentColor" stroke="none">time</text>
 <text x="62" y="326" fill="currentColor" stroke="none" font-size="10">Schematic of the curve (no values read).</text>
 </svg><figcaption>The straight middle part of the curve is secondary creep with a constant (minimum) rate. Schematic, no values read.</figcaption></figure>
-
 <p><strong>Explanation.</strong></p>
 <ol>
 <li>In primary creep the rate falls because work hardening raises the resistance of the metal to further deformation.</li>
@@ -1334,7 +1400,7 @@ h3{margin:1.2em 0 .4em}
 </tbody>
 </table></div>
 <p><strong>Later.</strong> When necking or voids reduce the section, the balance is lost and the rate rises (tertiary creep).</p>
-<p>Same as assignment item 3. See <a href="Unit-4_Concepts.html#h5">Concepts H5</a>.</p></div></details>
+<p>Same as assignment item 3. See <a href="Unit-4_Notes.html#h5">Notes H5</a>.</p></div></details>
 </section>
 
 </section><section class="sec"><h2 id="med4">Group Part 2 Medium: Q79 to Q84</h2>
@@ -1379,14 +1445,14 @@ h3{margin:1.2em 0 .4em}
 <li>Dislocations blocked by obstacles can climb over them, so deformation continues at constant stress.</li>
 <li>Grain boundary sliding adds more deformation and, finally, intergranular cracks.</li>
 </ol>
-<p><strong>Conclusion.</strong> These effects make deformation continue with time at a stress that would be safe at room temperature. adds that diffusion, dislocation mobility, grain-boundary sliding and structural changes can all contribute. See <a href="Unit-4_Concepts.html#h10">Concepts H10</a>.</p></div></details>
+<p><strong>Conclusion.</strong> These effects make deformation continue with time at a stress that would be safe at room temperature. adds that diffusion, dislocation mobility, grain-boundary sliding and structural changes can all contribute. See <a href="Unit-4_Notes.html#h10">Notes H10</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q80">
 <div class="qhead"><span class="id">U4-Q80</span><span class="src">Q80 | Medium | Fatigue stress parameters</span></div>
 <div class="qtext"><p>Calculate or interpret stress parameters like stress range, stress amplitude, and mean stress in completely reversed fatigue loading.</p></div>
 <details open><summary>Solution</summary><div class="ans"><p><strong>Formulas.</strong></p>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>σ</mi><mo>=</mo><msub><mi>σ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>−</mo><msub><mi>σ</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub><mspace width="2em"/><msub><mi>σ</mi><mi>a</mi></msub><mo>=</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>σ</mi></mrow><mn>2</mn></mfrac><mspace width="2em"/><msub><mi>σ</mi><mi>m</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>σ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>+</mo><msub><mi>σ</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub></mrow><mn>2</mn></mfrac><mspace width="2em"/><mi>R</mi><mo>=</mo><mfrac><msub><mi>σ</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub><msub><mi>σ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">\Delta\sigma=\sigma_{max}-\sigma_{min}\qquad\sigma_a=\dfrac{\Delta\sigma}{2}\qquad\sigma_m=\dfrac{\sigma_{max}+\sigma_{min}}{2}\qquad R=\dfrac{\sigma_{min}}{\sigma_{max}}</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi mathvariant="normal">Δ</mi><mi>σ</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>σ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>−</mo><msub><mi>σ</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>σ</mi><mi>a</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>σ</mi></mrow><mn>2</mn></mfrac></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>σ</mi><mi>m</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><msub><mi>σ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>+</mo><msub><mi>σ</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub></mrow><mn>2</mn></mfrac></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>R</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><msub><mi>σ</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub><msub><mi>σ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub></mfrac></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}\Delta\sigma&amp;=\sigma_{max}-\sigma_{min}  \\  \sigma_a&amp;=\dfrac{\Delta\sigma}{2}  \\  \sigma_m&amp;=\dfrac{\sigma_{max}+\sigma_{min}}{2}  \\  R&amp;=\dfrac{\sigma_{min}}{\sigma_{max}}\end{aligned}</annotation></semantics></math></span></p>
 <p><strong>Completely reversed loading.</strong> The load swings from some magnitude in one direction to the same magnitude in the opposite direction. It is periodic and symmetrical, for example a rotating car axle. So sigma_min = -sigma_max.</p>
 <p><strong>Interpretation.</strong></p>
 <div class="tsc"><table>
@@ -1422,7 +1488,7 @@ h3{margin:1.2em 0 .4em}
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>σ</mi><mi>m</mi></msub><mo>=</mo><mfrac><mrow><mn>200</mn><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mn>200</mn><mo stretchy="false">)</mo></mrow><mn>2</mn></mfrac><mo>=</mo><mn>0</mn><mtext> MPa</mtext></mrow><annotation encoding="application/x-tex">\sigma_m=\dfrac{200+(-200)}{2}=0\ \text{MPa}</annotation></semantics></math></span></p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mn>200</mn></mrow><mn>200</mn></mfrac><mo>=</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">R=\dfrac{-200}{200}=-1</annotation></semantics></math></span></p>
 <p>Answer: range 400 MPa, amplitude 200 MPa, mean 0, R = -1.</p>
-<p><strong>Note.</strong> The slide writes the range as sigma_max + sigma_min for this case, taking the compressive peak as a magnitude; the notes use the minus sign with the sign kept. Both give 400 MPa; see Flagged. See <a href="Unit-4_Formulas-and-Methods.html#m7">Method 7</a> and <a href="Unit-4_Concepts.html#i3">Concepts I3</a>.</p></div></details>
+<p><strong>Note.</strong> The slide writes the range as sigma_max + sigma_min for this case, taking the compressive peak as a magnitude; the notes use the minus sign with the sign kept. Both give 400 MPa; see Flagged. See <a href="Unit-4_Formulas-and-Methods.html#m7">Method 7</a> and <a href="Unit-4_Notes.html#i3">Notes I3</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q81">
@@ -1443,7 +1509,7 @@ h3{margin:1.2em 0 .4em}
 </tbody>
 </table></div>
 <p><strong>Explanation.</strong> High loads cause some plastic deformation in each cycle, so the part fails after few cycles. Low loads keep the deformation elastic, so many cycles are needed before a crack grows to the critical size.</p>
-<p><strong>On the S-N curve</strong> both are read from the plot of stress against the number of cycles on a log scale; the left (small N) end is low-cycle and the right (large N) end is high-cycle. See <a href="Unit-4_Concepts.html#i7">Concepts I7</a>.</p></div></details>
+<p><strong>On the S-N curve</strong> both are read from the plot of stress against the number of cycles on a log scale; the left (small N) end is low-cycle and the right (large N) end is high-cycle. See <a href="Unit-4_Notes.html#i7">Notes I7</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q82">
@@ -1486,7 +1552,7 @@ h3{margin:1.2em 0 .4em}
 </tbody>
 </table></div>
 <p>(The table restates the steps above; the slide shows the arrangement as a figure.)</p>
-<p><strong>Result.</strong> From the curve the fatigue limit (where the curve goes horizontal for some Fe and Ti alloys) and the fatigue life at a stress are read. See <a href="Unit-4_Concepts.html#i8">Concepts I8</a>.</p></div></details>
+<p><strong>Result.</strong> From the curve the fatigue limit (where the curve goes horizontal for some Fe and Ti alloys) and the fatigue life at a stress are read. See <a href="Unit-4_Notes.html#i8">Notes I8</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q83">
@@ -1517,14 +1583,14 @@ h3{margin:1.2em 0 .4em}
 </table></div>
 <p><strong>Other factors listed by the course.</strong> Corrosion weakens the metal and its surface damage forms stress raisers; high temperature causes oxidation and degradation of the surface, so life is shorter.</p>
 <p><strong>Limit of the course material.</strong> The slides and notes say residual stress is a permanent stress left by bending, and list it among the factors; they do not say in words which sign of residual stress is harmful or helpful, so none is stated here.</p>
-<p><strong>Conclusion.</strong> Smooth surfaces, no sharp changes of section and no keyways or holes at highly stressed places give a longer fatigue life. See <a href="Unit-4_Concepts.html#i9">Concepts I9</a>.</p></div></details>
+<p><strong>Conclusion.</strong> Smooth surfaces, no sharp changes of section and no keyways or holes at highly stressed places give a longer fatigue life. See <a href="Unit-4_Notes.html#i9">Notes I9</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q84">
 <div class="qhead"><span class="id">U4-Q84</span><span class="src">Q84 | Medium | Brinell, Rockwell and Vickers</span></div>
 <div class="qtext"><p>Compare the indentation techniques, indenter geometries, and load applications of Brinell, Rockwell, and Vickers hardness tests.</p></div>
 <details open><summary>Solution</summary><div class="ans"><p>Hardness is the ability of a material to withstand indentation or scratches. Brinell and Rockwell are macro hardness tests; the load is more than 1 kg. Vickers is also a standard indentation test.</p>
-<p>The full details of each test are in <a href="Unit-4_Concepts.html#j">Concepts J</a> and <a href="Unit-4_Formulas-and-Methods.html#m8">Method 8</a>. The comparison table below is built from those sections.</p>
+<p>The full details of each test are in <a href="Unit-4_Notes.html#j">Notes J</a> and <a href="Unit-4_Formulas-and-Methods.html#m8">Method 8</a>. The comparison table below is built from those sections.</p>
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -1576,7 +1642,7 @@ h3{margin:1.2em 0 .4em}
 </table></div>
 <p>The two tests find about the same properties but stress the specimen in different directions because of how it is oriented.</p>
 <p><strong>Sizes.</strong> Both bars are 10 mm by 10 mm in section. The Charpy bar is 55 mm long and the Izod bar 75 mm long; the Izod bar is marked with a 45 degree, 2 mm deep notch.</p>
-<p><strong>Caution.</strong> Results depend on temperature, notch geometry, specimen size and test procedure, so values are compared only under the same standard. See <a href="Unit-4_Concepts.html#k">Concepts K</a>.</p></div></details>
+<p><strong>Caution.</strong> Results depend on temperature, notch geometry, specimen size and test procedure, so values are compared only under the same standard. See <a href="Unit-4_Notes.html#k">Notes K</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q86">
@@ -1624,7 +1690,7 @@ h3{margin:1.2em 0 .4em}
 <li>The electrons interact with the atoms and make signals.</li>
 <li>The detectors turn the signals into an electrical signal, processed into images or element maps.</li>
 </ol>
-<p>See <a href="Unit-4_Concepts.html#l">Concepts L</a>.</p></div></details>
+<p>See <a href="Unit-4_Notes.html#l">Notes L</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q87">
@@ -1645,7 +1711,7 @@ h3{margin:1.2em 0 .4em}
 </tbody>
 </table></div>
 <p><strong>Detectors.</strong> The secondary electron detector (SED) collects the SE signal for topography. The backscattered electron detector (BSE) collects the BSE signal for compositional contrast.</p>
-<p><strong>Conclusion.</strong> Use SE for the shape of the surface, BSE to see where the composition changes, and characteristic X-rays to find which elements are present. See <a href="Unit-4_Concepts.html#l4">Concepts L4</a>.</p></div></details>
+<p><strong>Conclusion.</strong> Use SE for the shape of the surface, BSE to see where the composition changes, and characteristic X-rays to find which elements are present. See <a href="Unit-4_Notes.html#l4">Notes L4</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q88">
@@ -1653,7 +1719,7 @@ h3{margin:1.2em 0 .4em}
 <div class="qtext"><p>Explain the roles of the X-ray source, sample holder, goniometer, and detector in an X-Ray Diffraction (XRD) setup.</p></div>
 <details open><summary>Solution</summary><div class="ans"><p><strong>Use.</strong> XRD studies crystalline materials by measuring the angles and intensities of diffracted X-rays.</p>
 <p><strong>Principle: Bragg's law.</strong></p>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>n</mi><mi>λ</mi><mo>=</mo><mn>2</mn><mi>d</mi><mi>sin</mi><mo>⁡</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">n\lambda=2d\sin\theta</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>n</mi><mi>λ</mi><mo>=</mo><mn>2</mn><mi>d</mi><mi>sin</mi><mo rspace="0.17em">⁡</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">n\lambda=2d\sin\theta</annotation></semantics></math></span></p>
 <p>n is the order of diffraction, lambda the wavelength, d the spacing between crystal planes and theta the Bragg angle. X-rays are scattered by the electrons of the crystal. At particular angles the scattered waves reinforce each other and give intense diffracted beams. Measuring these angles gives the interplanar spacings.</p>
 <div class="tsc"><table>
 <thead>
@@ -1681,7 +1747,7 @@ h3{margin:1.2em 0 .4em}
 </tr>
 </tbody>
 </table></div>
-<p><strong>Result.</strong> The diffraction pattern identifies crystalline phases and gives the interplanar spacing and information on the crystal structure. See <a href="Unit-4_Concepts.html#l6">Concepts L6</a> and <a href="Unit-4_Formulas-and-Methods.html#m9">Method 9</a>.</p></div></details>
+<p><strong>Result.</strong> The diffraction pattern identifies crystalline phases and gives the interplanar spacing and information on the crystal structure. See <a href="Unit-4_Notes.html#l6">Notes L6</a> and <a href="Unit-4_Formulas-and-Methods.html#m9">Method 9</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q89">
@@ -1704,7 +1770,7 @@ h3{margin:1.2em 0 .4em}
 <tr><td data-l="Family">Composite or advanced</td><td data-l="Examples">diamond-like carbon (DLC); TiAlN</td><td data-l="Functional benefit and use">DLC combines hardness with low friction (automotive, medical); TiAlN gives hardness and oxidation resistance for high-speed machining and aerospace</td></tr>
 </tbody>
 </table></div>
-<p>See <a href="Unit-4_Concepts.html#m2">Concepts M2</a>.</p></div></details>
+<p>See <a href="Unit-4_Notes.html#m2">Notes M2</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q90">
@@ -1775,7 +1841,7 @@ h3{margin:1.2em 0 .4em}
 </tr>
 </tbody>
 </table></div>
-<p><strong>Applications.</strong> Hard and functional films, for example on cutting tools. See <a href="Unit-4_Concepts.html#m6">Concepts M6</a>.</p></div></details>
+<p><strong>Applications.</strong> Hard and functional films, for example on cutting tools. See <a href="Unit-4_Notes.html#m6">Notes M6</a>.</p></div></details>
 </section>
 
 </section><section class="sec"><h2 id="med6">Group Part 2 Medium: Q91 to Q96</h2>
@@ -1847,7 +1913,7 @@ h3{margin:1.2em 0 .4em}
 </tr>
 </tbody>
 </table></div>
-<p><strong>Applications.</strong> Hard, wear-resistant thin films such as TiN and CrN. adds that many PVD processes run at lower substrate temperatures than conventional CVD. See <a href="Unit-4_Concepts.html#m9">Concepts M9</a>.</p></div></details>
+<p><strong>Applications.</strong> Hard, wear-resistant thin films such as TiN and CrN. adds that many PVD processes run at lower substrate temperatures than conventional CVD. See <a href="Unit-4_Notes.html#m9">Notes M9</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q92">
@@ -1918,7 +1984,7 @@ h3{margin:1.2em 0 .4em}
 </tr>
 </tbody>
 </table></div>
-<p>Important parameters: powder feed, fuel to oxygen ratio, spray distance, substrate temperature and surface preparation. See <a href="Unit-4_Concepts.html#m12">Concepts M12</a>.</p></div></details>
+<p>Important parameters: powder feed, fuel to oxygen ratio, spray distance, substrate temperature and surface preparation. See <a href="Unit-4_Notes.html#m12">Notes M12</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q93">
@@ -1945,7 +2011,7 @@ h3{margin:1.2em 0 .4em}
 </tbody>
 </table></div>
 <p><strong>Consequence.</strong> With no flat part, the curve gives a fatigue strength at a chosen number of cycles and a fatigue life at a stress.</p>
-<p><strong>Limit of the course material.</strong> The slides and notes state that non-ferrous materials have no endurance limit, but give no physical reason for the difference, so none is added. See <a href="Unit-4_Concepts.html#i6">Concepts I6</a> and <a href="#U4-Q56">Q56</a>.</p></div></details>
+<p><strong>Limit of the course material.</strong> The slides and notes state that non-ferrous materials have no endurance limit, but give no physical reason for the difference, so none is added. See <a href="Unit-4_Notes.html#i6">Notes I6</a> and <a href="#U4-Q56">Q56</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q94">
@@ -1979,7 +2045,7 @@ h3{margin:1.2em 0 .4em}
 </tbody>
 </table></div>
 <p><strong>Significance.</strong> Grain-boundary sliding is one of the mechanisms by which creep deformation continues at constant stress ( lists diffusion, dislocation mobility, grain-boundary sliding and structural changes as contributors). The intergranular cracks it produces are damage that weakens the material.</p>
-<p>The link of the cracks to the tertiary stage (internal voids) is made only in the sense that the course names voids as a cause of tertiary creep; it does not say that the cracks are those voids, so no more is claimed. See <a href="Unit-4_Concepts.html#h10">Concepts H10</a> and <a href="#U4-Q79">Q79</a>.</p></div></details>
+<p>The link of the cracks to the tertiary stage (internal voids) is made only in the sense that the course names voids as a cause of tertiary creep; it does not say that the cracks are those voids, so no more is claimed. See <a href="Unit-4_Notes.html#h10">Notes H10</a> and <a href="#U4-Q79">Q79</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q95">
@@ -2013,7 +2079,7 @@ h3{margin:1.2em 0 .4em}
 </tbody>
 </table></div>
 <p><strong>Interpretation.</strong> Strain aging makes the steel stronger and harder to yield but less ductile.</p>
-<p><strong>Limit of the course material.</strong> The slide gives no explanation of the microstructural mechanism, and the notes do not either. So no mechanism is added; the answer gives the three effects as read from the figure. See <a href="Unit-4_Concepts.html#e4">Concepts E4</a>.</p></div></details>
+<p><strong>Limit of the course material.</strong> The slide gives no explanation of the microstructural mechanism, and the notes do not either. So no mechanism is added; the answer gives the three effects as read from the figure. See <a href="Unit-4_Notes.html#e4">Notes E4</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q96">
@@ -2036,7 +2102,7 @@ h3{margin:1.2em 0 .4em}
 <tr><td data-l="Aspect">Time</td><td data-l="Advantage"></td><td data-l="Limitation">preparation and imaging can take time</td></tr>
 </tbody>
 </table></div>
-<p><strong>Conclusion.</strong> SEM gives detailed, three-dimensional-looking surface images, but the sample must be conductive (or coated) and usually needs a high vacuum. See <a href="Unit-4_Concepts.html#l5">Concepts L5</a>.</p></div></details>
+<p><strong>Conclusion.</strong> SEM gives detailed, three-dimensional-looking surface images, but the sample must be conductive (or coated) and usually needs a high vacuum. See <a href="Unit-4_Notes.html#l5">Notes L5</a>.</p></div></details>
 </section>
 
 </section><section class="sec"><h2 id="hard1">Group Part 3 Tough: Q97 to Q100</h2>
@@ -2059,7 +2125,6 @@ h3{margin:1.2em 0 .4em}
 <text x="270" y="312" fill="currentColor" stroke="none">time</text>
 <text x="62" y="326" fill="currentColor" stroke="none" font-size="10">Schematic of the curve (no values read).</text>
 </svg><figcaption>Creep curve used in Step 2: the selected alloy should have a long secondary stage with a low minimum creep rate. Schematic after.</figcaption></figure>
-
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -2106,7 +2171,7 @@ h3{margin:1.2em 0 .4em}
 </tr>
 </tbody>
 </table></div>
-<p><strong>Limit of the course material.</strong> The course gives no numerical limits (no temperatures, stresses or creep rates), so none are used. The list of alloying elements and their carbide role is as stated in Q&amp;A 5. Same as Q&amp;A 5. See <a href="Unit-4_Concepts.html#h">Concepts H</a>.</p></div></details>
+<p><strong>Limit of the course material.</strong> The course gives no numerical limits (no temperatures, stresses or creep rates), so none are used. The list of alloying elements and their carbide role is as stated in Q&amp;A 5. Same as Q&amp;A 5. See <a href="Unit-4_Notes.html#h">Notes H</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q98">
@@ -2120,7 +2185,7 @@ h3{margin:1.2em 0 .4em}
 <li>The extensometer is fixed at the ends of the gauge length and cannot account for the thinner neck.</li>
 </ol>
 <p><strong>True stress and strain (Q&amp;A 6).</strong> With A and L the instantaneous area and length:</p>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>σ</mi><mi>T</mi></msub><mo>=</mo><mfrac><mi>P</mi><mi>A</mi></mfrac><mspace width="2em"/><msub><mi>ε</mi><mi>T</mi></msub><mo>=</mo><mi>ln</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mfrac><mi>L</mi><msub><mi>L</mi><mn>0</mn></msub></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sigma_T=\dfrac{P}{A}\qquad\varepsilon_T=\ln\!\left(\dfrac{L}{L_0}\right)</annotation></semantics></math></span></p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>σ</mi><mi>T</mi></msub><mo>=</mo><mfrac><mi>P</mi><mi>A</mi></mfrac><mspace width="2em"/><msub><mi>ε</mi><mi>T</mi></msub><mo>=</mo><mi>ln</mi><mo rspace="0.17em">⁡</mo><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mfrac><mi>L</mi><msub><mi>L</mi><mn>0</mn></msub></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sigma_T=\dfrac{P}{A}\qquad\varepsilon_T=\ln\!\left(\dfrac{L}{L_0}\right)</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>σ</mi><mi>T</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mi>P</mi><mi>A</mi></mfrac></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>ε</mi><mi>T</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi>ln</mi><mo rspace="0.17em">⁡</mo><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mfrac><mi>L</mi><msub><mi>L</mi><mn>0</mn></msub></mfrac><mo fence="true">)</mo></mrow></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}\sigma_T&amp;=\dfrac{P}{A}  \\  \varepsilon_T&amp;=\ln\!\left(\dfrac{L}{L_0}\right)\end{aligned}</annotation></semantics></math></span></span></p>
 <p><strong>Why the conversion is necessary.</strong></p>
 <div class="tsc"><table class="stk">
 <thead>
@@ -2138,7 +2203,7 @@ h3{margin:1.2em 0 .4em}
 </tbody>
 </table></div>
 <p><strong>Conceptual derivation.</strong> The material at the neck carries the load on a smaller area. The same load over a smaller area gives a larger stress. Using the instantaneous area removes the geometric distortion and shows the real behaviour: strain hardening continues to the point of fracture. This is the same reason the true breaking stress exceeds the UTS.</p>
-<p><strong>Limit.</strong> The course states the two true-stress formulas as above; it does not give a conversion between engineering and true quantities, so none is derived here. Same as Q&amp;A 6. See <a href="Unit-4_Concepts.html#d7">Concepts D7</a>, <a href="#U4-Q73">Q73</a> and <a href="#U4-Q44">Q44</a>.</p></div></details>
+<p><strong>Limit.</strong> The course states the two true-stress formulas as above; it does not give a conversion between engineering and true quantities, so none is derived here. Same as Q&amp;A 6. See <a href="Unit-4_Notes.html#d7">Notes D7</a>, <a href="#U4-Q73">Q73</a> and <a href="#U4-Q44">Q44</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q99">
@@ -2194,7 +2259,7 @@ h3{margin:1.2em 0 .4em}
 </tbody>
 </table></div>
 <p>Everyday picture: a nick in paper makes it tear easily.</p>
-<p><strong>Limit of the course material.</strong> The course states the criterion in words with no formula and does not name ceramics in the Griffith slides; the answer applies the brittle-material statement to brittle ceramics without adding numbers. See <a href="Unit-4_Concepts.html#g8">Concepts G8</a> and <a href="#U4-Q76">Q76</a>.</p></div></details>
+<p><strong>Limit of the course material.</strong> The course states the criterion in words with no formula and does not name ceramics in the Griffith slides; the answer applies the brittle-material statement to brittle ceramics without adding numbers. See <a href="Unit-4_Notes.html#g8">Notes G8</a> and <a href="#U4-Q76">Q76</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q100">
@@ -2226,7 +2291,7 @@ h3{margin:1.2em 0 .4em}
 <li>Twinning needs a higher stress, and is the mode favoured at low temperature and impact loading, which are cryogenic conditions.</li>
 <li>Brittle fracture is more likely when temperature falls or loading rate rises, and some materials show a ductile-to-brittle transition below a transition temperature. Such materials should be used above it.</li>
 </ol>
-<p><strong>Limit of the course material.</strong> The course gives no data for cryogenic temperatures and does not say which of FCC or HCP behaves better there, and it does not name the transition behaviour of FCC or HCP metals. So no recommendation is made beyond the comparison above: it shows the factors (number of slip systems, stress needed, mode favoured at low temperature) that a selection must weigh. Same as assignment item 5. See <a href="Unit-4_Concepts.html#f6">Concepts F6</a>.</p></div></details>
+<p><strong>Limit of the course material.</strong> The course gives no data for cryogenic temperatures and does not say which of FCC or HCP behaves better there, and it does not name the transition behaviour of FCC or HCP metals. So no recommendation is made beyond the comparison above: it shows the factors (number of slip systems, stress needed, mode favoured at low temperature) that a selection must weigh. Same as assignment item 5. See <a href="Unit-4_Notes.html#f6">Notes F6</a>.</p></div></details>
 </section>
 
 </section><section class="sec"><h2 id="hard2">Group Part 3 Tough: Q101 to Q104</h2>
@@ -2252,7 +2317,7 @@ h3{margin:1.2em 0 .4em}
 </tbody>
 </table></div>
 <p><strong>Coating cautions from the course.</strong> Electroplating gives thicker deposits where current density is high and needs control of temperature, current density and pH. PVD and HVOF are line-of-sight processes. CVD needs high temperature that can distort the part.</p>
-<p><strong>Limit of the course material.</strong> The course does not say how a coating changes fatigue life itself, nor the sign of residual stresses that help or harm; it lists the factors only. So the plan above uses only the listed factors and processes; no life figures are given. Q&amp;A 6 and assignment item 6 ask a related life-prediction question, answered in <a href="#U4-Q116">Q116</a>. See <a href="Unit-4_Concepts.html#i9">Concepts I9</a> and <a href="Unit-4_Concepts.html#m">Concepts M</a>.</p></div></details>
+<p><strong>Limit of the course material.</strong> The course does not say how a coating changes fatigue life itself, nor the sign of residual stresses that help or harm; it lists the factors only. So the plan above uses only the listed factors and processes; no life figures are given. Q&amp;A 6 and assignment item 6 ask a related life-prediction question, answered in <a href="#U4-Q116">Q116</a>. See <a href="Unit-4_Notes.html#i9">Notes I9</a> and <a href="Unit-4_Notes.html#m">Notes M</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q102">
@@ -2273,7 +2338,6 @@ h3{margin:1.2em 0 .4em}
 <text x="270" y="312" fill="currentColor" stroke="none">time</text>
 <text x="62" y="326" fill="currentColor" stroke="none" font-size="10">Schematic of the curve (no values read).</text>
 </svg><figcaption>Creep curve: steady secondary stage (constant minimum rate) followed by tertiary creep to rupture. Schematic after.</figcaption></figure>
-
 <p><strong>Secondary stage.</strong> The creep rate is constant because work hardening and recovery balance each other. Recovery relies on mobile atoms and dislocations: diffusion speeds up as vacancy concentration rises with temperature, and dislocations overcome obstacles by climb.</p>
 <p><strong>Grain-boundary sliding.</strong> Grains also slide relative to each other by shear along the boundary, which leads to intergranular cracks.</p>
 <p><strong>Transition to tertiary.</strong> The cross-section is reduced by necking or by internal voids. The stress on the smaller section rises, so the strain rate rises until fracture.</p>
@@ -2299,7 +2363,7 @@ h3{margin:1.2em 0 .4em}
 <li>When the damage reduces the section enough, the true stress rises and the balance is lost.</li>
 <li>The rate increases and the specimen ruptures.</li>
 </ol>
-<p><strong>Limit.</strong> The course lists these mechanisms and the cause of tertiary creep separately; it does not state in one sentence that the sliding cracks are the voids of the tertiary stage, so that link is offered here only as the order of events, not as a course statement. See <a href="Unit-4_Concepts.html#h">Concepts H</a>, <a href="#U4-Q78">Q78</a> and <a href="#U4-Q94">Q94</a>.</p></div></details>
+<p><strong>Limit.</strong> The course lists these mechanisms and the cause of tertiary creep separately; it does not state in one sentence that the sliding cracks are the voids of the tertiary stage, so that link is offered here only as the order of events, not as a course statement. See <a href="Unit-4_Notes.html#h">Notes H</a>, <a href="#U4-Q78">Q78</a> and <a href="#U4-Q94">Q94</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q103">
@@ -2326,7 +2390,7 @@ h3{margin:1.2em 0 .4em}
 </tbody>
 </table></div>
 <p><strong>Reading the evidence.</strong> Oxidised and degraded surface regions are the stress raisers from which cracks can start. If the crack starts at such a region, high-temperature oxidation shortened the fatigue life.</p>
-<p><strong>Limits.</strong> SEM needs a conductive sample and usually high vacuum. The course does not describe particular fracture-surface patterns of fatigue or of oxidation, so no such patterns are listed. See <a href="Unit-4_Concepts.html#l">Concepts L</a> and <a href="#U4-Q87">Q87</a>.</p></div></details>
+<p><strong>Limits.</strong> SEM needs a conductive sample and usually high vacuum. The course does not describe particular fracture-surface patterns of fatigue or of oxidation, so no such patterns are listed. See <a href="Unit-4_Notes.html#l">Notes L</a> and <a href="#U4-Q87">Q87</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q104">
@@ -2367,7 +2431,7 @@ h3{margin:1.2em 0 .4em}
 <p>with P in kgf and d the mean diagonal in mm.</p>
 <p><strong>Illustration (made-up round numbers, not course data).</strong> P = 0.5 kgf and d = 0.05 mm give</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi><mi>H</mi><mi>N</mi><mo>=</mo><mfrac><mrow><mn>1.854</mn><mo>×</mo><mn>0.5</mn></mrow><mrow><mn>0.0</mn><msup><mn>5</mn><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>370.8</mn></mrow><annotation encoding="application/x-tex">VHN=\dfrac{1.854\times0.5}{0.05^2}=370.8</annotation></semantics></math></span></p>
-<p><strong>Limits of the course material.</strong> The course gives no figures for the minimum plate thickness against impression depth, nor exact micro-loads or numbers of readings, so those are not stated. Same as assignment item 4 for the test comparison. See <a href="Unit-4_Concepts.html#j">Concepts J</a>, <a href="Unit-4_Formulas-and-Methods.html#m8">Method 8</a> and <a href="#U4-Q84">Q84</a>.</p></div></details>
+<p><strong>Limits of the course material.</strong> The course gives no figures for the minimum plate thickness against impression depth, nor exact micro-loads or numbers of readings, so those are not stated. Same as assignment item 4 for the test comparison. See <a href="Unit-4_Notes.html#j">Notes J</a>, <a href="Unit-4_Formulas-and-Methods.html#m8">Method 8</a> and <a href="#U4-Q84">Q84</a>.</p></div></details>
 </section>
 
 </section><section class="sec"><h2 id="hard3">Group Part 3 Tough: Q105 to Q108</h2>
@@ -2375,7 +2439,7 @@ h3{margin:1.2em 0 .4em}
 <div class="qhead"><span class="id">U4-Q105</span><span class="src">Q105 | Tough | XRD for residual stress and phases</span></div>
 <div class="qtext"><p>Synthesize the principles of crystal lattice plane orientation and X-ray diffraction (XRD) to evaluate residual stress profiles and phase compositions in heat-treated alloy steels.</p></div>
 <details open><summary>Solution</summary><div class="ans"><p><strong>Principle.</strong> A crystal has sets of atomic planes with spacing d. X-rays are scattered by the electrons. At particular angles the scattered waves reinforce each other and give intense diffracted beams, according to Bragg's law:</p>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>n</mi><mi>λ</mi><mo>=</mo><mn>2</mn><mi>d</mi><mi>sin</mi><mo>⁡</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">n\lambda=2d\sin\theta</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>n</mi><mi>λ</mi><mo>=</mo><mn>2</mn><mi>d</mi><mi>sin</mi><mo rspace="0.17em">⁡</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">n\lambda=2d\sin\theta</annotation></semantics></math></span></p>
 <p>n is the order, lambda the wavelength, d the spacing between planes and theta the Bragg angle. The goniometer sets the angles of beam, sample and detector, the sample stage can rotate so different planes diffract, and the detector records the intensity.</p>
 <div class="tsc"><table>
 <thead>
@@ -2427,7 +2491,7 @@ h3{margin:1.2em 0 .4em}
 </tr>
 </tbody>
 </table></div>
-<p><strong>Limit.</strong> The course gives no steel-specific XRD data and no residual-stress profile method; the surface sensitivity listed above is the course's own caution when judging a profile through the thickness. See <a href="Unit-4_Concepts.html#l6">Concepts L6</a> and <a href="Unit-4_Formulas-and-Methods.html#m9">Method 9</a>.</p></div></details>
+<p><strong>Limit.</strong> The course gives no steel-specific XRD data and no residual-stress profile method; the surface sensitivity listed above is the course's own caution when judging a profile through the thickness. See <a href="Unit-4_Notes.html#l6">Notes L6</a> and <a href="Unit-4_Formulas-and-Methods.html#m9">Method 9</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q106">
@@ -2484,7 +2548,7 @@ h3{margin:1.2em 0 .4em}
 <li>Use PVD for a thin hard top film at a lower substrate temperature, or where the tool cannot take CVD temperature or distortion.</li>
 <li>Check adhesion, thickness and quality of each layer.</li>
 </ol>
-<p><strong>Limit.</strong> The course describes the processes separately and does not describe a combined PVD plus CVD coating, nor give temperatures or thicknesses for tool coatings, so the combination above is a selection from the stated properties, not a course procedure. See <a href="Unit-4_Concepts.html#m">Concepts M</a> and <a href="#U4-Q89">Q89</a>.</p></div></details>
+<p><strong>Limit.</strong> The course describes the processes separately and does not describe a combined PVD plus CVD coating, nor give temperatures or thicknesses for tool coatings, so the combination above is a selection from the stated properties, not a course procedure. See <a href="Unit-4_Notes.html#m">Notes M</a> and <a href="#U4-Q89">Q89</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q107">
@@ -2561,7 +2625,7 @@ h3{margin:1.2em 0 .4em}
 </tr>
 </tbody>
 </table></div>
-<p><strong>Limit.</strong> The course shows no Charpy energy curve and gives no energy values or temperatures for steels. Steps 2 and 4 follow from the test principle and the rule; no numerical limit or margin is given, so none is set here. See <a href="Unit-4_Concepts.html#g7">Concepts G7</a>, <a href="Unit-4_Concepts.html#k">Concepts K</a> and <a href="#U4-Q50">Q50</a>.</p></div></details>
+<p><strong>Limit.</strong> The course shows no Charpy energy curve and gives no energy values or temperatures for steels. Steps 2 and 4 follow from the test principle and the rule; no numerical limit or margin is given, so none is set here. See <a href="Unit-4_Notes.html#g7">Notes G7</a>, <a href="Unit-4_Notes.html#k">Notes K</a> and <a href="#U4-Q50">Q50</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q108">
@@ -2584,7 +2648,6 @@ h3{margin:1.2em 0 .4em}
 <text x="260" y="316" fill="currentColor" stroke="none">strain</text>
 <text x="62" y="334" fill="currentColor" stroke="none" font-size="10">Schematic of the curve (load-extension graph); no values read.</text>
 </svg><figcaption>Energy areas are read from the loading and unloading curves of a non-linear elastic material; the plotted curve here is a schematic stress-strain curve, no values read.</figcaption></figure>
-
 <p><strong>Comparative matrix.</strong></p>
 <div class="tsc"><table class="stk">
 <thead>
@@ -2604,7 +2667,7 @@ h3{margin:1.2em 0 .4em}
 </tbody>
 </table></div>
 <p><strong>Evaluation for shock absorption.</strong> A shock absorber has to take the energy of the shock, so a low resilience (large loss, good damping) suits it. A high resilience returns the energy, which suits an application that stores and releases energy.</p>
-<p><strong>Limit.</strong> The course gives no figures for resilience of particular polymers, so no values are quoted; examples of non-linear elastic materials are rubber, polymers and grey cast iron. See <a href="Unit-4_Concepts.html#c8">Concepts C8</a>, <a href="#U4-Q66">Q66</a> and <a href="#U4-Q67">Q67</a>.</p></div></details>
+<p><strong>Limit.</strong> The course gives no figures for resilience of particular polymers, so no values are quoted; examples of non-linear elastic materials are rubber, polymers and grey cast iron. See <a href="Unit-4_Notes.html#c8">Notes C8</a>, <a href="#U4-Q66">Q66</a> and <a href="#U4-Q67">Q67</a>.</p></div></details>
 </section>
 
 </section><section class="sec"><h2 id="hard4">Group Part 3 Tough: Q109 to Q112</h2>
@@ -2638,7 +2701,7 @@ h3{margin:1.2em 0 .4em}
 <li>The extensometer must stay on the gauge length throughout, because strain is read only there.</li>
 <li>Repeat the test on more than one specimen of the alloy.</li>
 </ol>
-<p><strong>Limit.</strong> The course gives the method graphically and no numbers, so no value is derived. Checks 1 to 3 follow from the method; the course does not state numbers of specimens or tolerances. See <a href="Unit-4_Formulas-and-Methods.html#m6">Method 6</a>, <a href="Unit-4_Concepts.html#d3">Concepts D3</a>, <a href="#U4-Q29">Q29</a> and <a href="#U4-Q69">Q69</a>.</p></div></details>
+<p><strong>Limit.</strong> The course gives the method graphically and no numbers, so no value is derived. Checks 1 to 3 follow from the method; the course does not state numbers of specimens or tolerances. See <a href="Unit-4_Formulas-and-Methods.html#m6">Method 6</a>, <a href="Unit-4_Notes.html#d3">Notes D3</a>, <a href="#U4-Q29">Q29</a> and <a href="#U4-Q69">Q69</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q110">
@@ -2672,7 +2735,7 @@ h3{margin:1.2em 0 .4em}
 </tbody>
 </table></div>
 <p><strong>Critical analysis.</strong> The two theories are offered as explanations of the same step, crack initiation at the surface. The course does not describe the mechanism of either one, so they cannot be compared or assessed from the course material. What the course does let us say is common to them: the origin is the surface, at stress raisers, before the slow crack-growth step.</p>
-<p><strong>Limit of the course material.</strong> No details of the Orowan or Cottrell and Hull theories are in the slides, notes, Q and A or assignments (logged under Flagged). Callister is used by the course only to read figures; no extra theory is added here. See <a href="Unit-4_Concepts.html#i4">Concepts I4</a> and <a href="#U4-Q55">Q55</a>.</p></div></details>
+<p><strong>Limit of the course material.</strong> No details of the Orowan or Cottrell and Hull theories are in the slides, notes, Q and A or assignments (logged under Flagged). Callister is used by the course only to read figures; no extra theory is added here. See <a href="Unit-4_Notes.html#i4">Notes I4</a> and <a href="#U4-Q55">Q55</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q111">
@@ -2740,7 +2803,7 @@ h3{margin:1.2em 0 .4em}
 </tbody>
 </table></div>
 <p><strong>Cautions from the course.</strong> HVOF is line-of-sight only, has high operating cost, needs skilled operators and has limits on thick layers.</p>
-<p><strong>Limit.</strong> The course does not mention landing gear and gives no values for the parameters, so none are set here. See <a href="Unit-4_Concepts.html#m12">Concepts M12</a> and <a href="#U4-Q92">Q92</a>.</p></div></details>
+<p><strong>Limit.</strong> The course does not mention landing gear and gives no values for the parameters, so none are set here. See <a href="Unit-4_Notes.html#m12">Notes M12</a> and <a href="#U4-Q92">Q92</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q112">
@@ -2810,7 +2873,7 @@ h3{margin:1.2em 0 .4em}
 </tbody>
 </table></div>
 <p><strong>Correlation of the two features.</strong> Cleavage propagation is transgranular fracture through grains along cleavage planes; grain-boundary sliding gives cracks along grain boundaries at high temperature. The surface pattern (grainy through grains, or along boundaries) shows which was involved.</p>
-<p><strong>Limit.</strong> The course does not describe a single combined mechanism linking sliding and cleavage, nor a standard failure analysis procedure; the protocol above arranges the course tests in order. See <a href="Unit-4_Concepts.html#g5">Concepts G5</a>, <a href="#U4-Q75">Q75</a> and <a href="#U4-Q94">Q94</a>.</p></div></details>
+<p><strong>Limit.</strong> The course does not describe a single combined mechanism linking sliding and cleavage, nor a standard failure analysis procedure; the protocol above arranges the course tests in order. See <a href="Unit-4_Notes.html#g5">Notes G5</a>, <a href="#U4-Q75">Q75</a> and <a href="#U4-Q94">Q94</a>.</p></div></details>
 </section>
 
 </section><section class="sec"><h2 id="hard5">Group Part 3 Tough: Q113 to Q116</h2>
@@ -2867,7 +2930,7 @@ h3{margin:1.2em 0 .4em}
 <tr><td data-l="Control point">Record</td><td data-l="Test">batch, reduction applied, results</td><td data-l="Quantity checked"></td><td data-l="Why">trace deviations</td></tr>
 </tbody>
 </table></div>
-<p><strong>Limit of the course material.</strong> The course gives no acceptance limits and no method to prevent Luder's bands (such as skin-pass rolling), and no mechanism for strain aging; so the framework lists what to measure and why, but sets no numbers and no corrective step. See <a href="Unit-4_Concepts.html#e">Concepts E</a> and <a href="#U4-Q36">Q36</a>.</p></div></details>
+<p><strong>Limit of the course material.</strong> The course gives no acceptance limits and no method to prevent Luder's bands (such as skin-pass rolling), and no mechanism for strain aging; so the framework lists what to measure and why, but sets no numbers and no corrective step. See <a href="Unit-4_Notes.html#e">Notes E</a> and <a href="#U4-Q36">Q36</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q114">
@@ -2941,7 +3004,7 @@ h3{margin:1.2em 0 .4em}
 </tr>
 </tbody>
 </table></div>
-<p><strong>Limit.</strong> The course gives no numerical transition temperatures, no margin and no alloying element data, so no numerical operational limit is proposed. It also does not say which elements raise or lower the range: it says only that alloying usually raises it. See <a href="Unit-4_Concepts.html#g7">Concepts G7</a>, <a href="#U4-Q50">Q50</a> and <a href="#U4-Q107">Q107</a>.</p></div></details>
+<p><strong>Limit.</strong> The course gives no numerical transition temperatures, no margin and no alloying element data, so no numerical operational limit is proposed. It also does not say which elements raise or lower the range: it says only that alloying usually raises it. See <a href="Unit-4_Notes.html#g7">Notes G7</a>, <a href="#U4-Q50">Q50</a> and <a href="#U4-Q107">Q107</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q115">
@@ -2972,7 +3035,7 @@ h3{margin:1.2em 0 .4em}
 </table></div>
 <p><strong>Numerical illustration (made-up round numbers, not course data), verified in python.</strong></p>
 <p>BHN with P = 3000 kgf, D = 10 mm, d = 4 mm:</p>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mi>H</mi><mi>N</mi><mo>=</mo><mfrac><mn>3000</mn><mrow><mfrac><mrow><mi>π</mi><mo>×</mo><mn>10</mn></mrow><mn>2</mn></mfrac><mrow><mo fence="true">[</mo><mn>10</mn><mo>−</mo><msqrt><mrow><mn>1</mn><msup><mn>0</mn><mn>2</mn></msup><mo>−</mo><msup><mn>4</mn><mn>2</mn></msup></mrow></msqrt><mo fence="true">]</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mn>3000</mn><mrow><mn>15.708</mn><mo>×</mo><mn>0.8348</mn></mrow></mfrac><mo>≈</mo><mn>228.8</mn></mrow><annotation encoding="application/x-tex">BHN=\dfrac{3000}{\dfrac{\pi\times10}{2}\left[10-\sqrt{10^2-4^2}\right]}=\dfrac{3000}{15.708\times0.8348}\approx228.8</annotation></semantics></math></span></p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mi>H</mi><mi>N</mi><mo>=</mo><mfrac><mn>3000</mn><mrow><mfrac><mrow><mi>π</mi><mo>×</mo><mn>10</mn></mrow><mn>2</mn></mfrac><mrow><mo fence="true">[</mo><mn>10</mn><mo>−</mo><msqrt><mrow><mn>1</mn><msup><mn>0</mn><mn>2</mn></msup><mo>−</mo><msup><mn>4</mn><mn>2</mn></msup></mrow></msqrt><mo fence="true">]</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mn>3000</mn><mrow><mn>15.708</mn><mo>×</mo><mn>0.8348</mn></mrow></mfrac><mo>≈</mo><mn>228.8</mn></mrow><annotation encoding="application/x-tex">BHN=\dfrac{3000}{\dfrac{\pi\times10}{2}\left[10-\sqrt{10^2-4^2}\right]}=\dfrac{3000}{15.708\times0.8348}\approx228.8</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>B</mi><mi>H</mi><mi>N</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mn>3000</mn><mrow><mfrac><mrow><mi>π</mi><mo>×</mo><mn>10</mn></mrow><mn>2</mn></mfrac><mo stretchy="false">[</mo><mn>10</mn><mo>−</mo><msqrt><mrow><mn>1</mn><msup><mn>0</mn><mn>2</mn></msup><mo>−</mo><msup><mn>4</mn><mn>2</mn></msup></mrow></msqrt><mo stretchy="false">]</mo></mrow></mfrac></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mn>3000</mn><mrow><mn>15.708</mn><mo>×</mo><mn>0.8348</mn></mrow></mfrac></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>≈</mo><mn>228.8</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}BHN&amp;=\dfrac{3000}{\dfrac{\pi\times10}{2}[10-\sqrt{10^2-4^2}]}  \\  &amp;=\dfrac{3000}{15.708\times0.8348}  \\  &amp;\approx228.8\end{aligned}</annotation></semantics></math></span></span></p>
 <p>VHN with P = 30 kgf, d = 0.5 mm:</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi><mi>H</mi><mi>N</mi><mo>=</mo><mfrac><mrow><mn>1.854</mn><mo>×</mo><mn>30</mn></mrow><mrow><mn>0.</mn><msup><mn>5</mn><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>222.5</mn></mrow><annotation encoding="application/x-tex">VHN=\dfrac{1.854\times30}{0.5^2}=222.5</annotation></semantics></math></span></p>
 <p><strong>Limit.</strong> The course gives the two formulas but no conversion between BHN and VHN and no derivation of the constant 1.854, so none is given. The two example numbers are from different made-up cases, so they are not a conversion. The BHN value computed exactly is 228.77, and the VHN value is 222.48. See <a href="Unit-4_Formulas-and-Methods.html#m8">Method 8</a>, <a href="#U4-Q59">Q59</a> and <a href="#U4-Q84">Q84</a>.</p></div></details>
@@ -3028,7 +3091,7 @@ h3{margin:1.2em 0 .4em}
 <li>Account for the shortening factors: stress concentrations at keyways and holes, the surface finish, corrosion, residual stress and temperature.</li>
 <li>Check the design by the rotating bending test, which gives the S-N curve.</li>
 </ol>
-<p><strong>Limit of the course material.</strong> The course gives no stress concentration factor, no formula combining the factors, no corrosion data and no S-N data for aluminium. A numerical predictive model therefore cannot be built from the course material; only the procedure and the factors above are course content. This is logged under Flagged. Same as assignment item 6 and Q&amp;A-style questions on fatigue; see <a href="Unit-4_Concepts.html#i">Concepts I</a>, <a href="#U4-Q93">Q93</a>, <a href="#U4-Q83">Q83</a> and <a href="#U4-Q101">Q101</a>.</p></div></details>
+<p><strong>Limit of the course material.</strong> The course gives no stress concentration factor, no formula combining the factors, no corrosion data and no S-N data for aluminium. A numerical predictive model therefore cannot be built from the course material; only the procedure and the factors above are course content. This is logged under Flagged. Same as assignment item 6 and Q&amp;A-style questions on fatigue; see <a href="Unit-4_Notes.html#i">Notes I</a>, <a href="#U4-Q93">Q93</a>, <a href="#U4-Q83">Q83</a> and <a href="#U4-Q101">Q101</a>.</p></div></details>
 </section>
 
 </section><section class="sec"><h2 id="hard6">Group Part 3 Tough: Q117 to Q120</h2>
@@ -3080,7 +3143,7 @@ h3{margin:1.2em 0 .4em}
 <tr><td data-l="Stage">5. Certify</td><td data-l="Test">compare all results</td><td data-l="Quantities recorded"></td><td data-l="Decision from the course">accept only if all stages pass</td></tr>
 </tbody>
 </table></div>
-<p><strong>Limit of the course material.</strong> The course gives no acceptance limits, no nuclear-specific requirements (such as irradiation or high-temperature effects) and no standard for certification, so the pipeline above arranges the course tests in order and sets no numbers. Tests must be done under one standard because results depend on specimen size, notch geometry, temperature and procedure. See <a href="Unit-4_Concepts.html#k">Concepts K</a> and <a href="#U4-Q107">Q107</a> and <a href="#U4-Q103">Q103</a>.</p></div></details>
+<p><strong>Limit of the course material.</strong> The course gives no acceptance limits, no nuclear-specific requirements (such as irradiation or high-temperature effects) and no standard for certification, so the pipeline above arranges the course tests in order and sets no numbers. Tests must be done under one standard because results depend on specimen size, notch geometry, temperature and procedure. See <a href="Unit-4_Notes.html#k">Notes K</a> and <a href="#U4-Q107">Q107</a> and <a href="#U4-Q103">Q103</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q118">
@@ -3101,7 +3164,6 @@ h3{margin:1.2em 0 .4em}
 <text x="270" y="312" fill="currentColor" stroke="none">time</text>
 <text x="62" y="326" fill="currentColor" stroke="none" font-size="10">Schematic of the curve (no values read).</text>
 </svg><figcaption>Creep curve: the rate falls in primary creep and becomes constant in the secondary stage. Schematic after.</figcaption></figure>
-
 <p><strong>Course facts.</strong></p>
 <div class="tsc"><table class="stk">
 <thead>
@@ -3154,7 +3216,7 @@ h3{margin:1.2em 0 .4em}
 <tr><td data-l="Effect">Net rate</td><td data-l="Primary">falls</td><td data-l="Secondary">constant</td></tr>
 </tbody>
 </table></div>
-<p><strong>Limit of the course material.</strong> The course does not discuss thermodynamic stability, activation energies or barrier-crossing equations, so none are given. The statement that hardening and recovery balance is the course's explanation. See <a href="Unit-4_Concepts.html#h">Concepts H</a>, <a href="#U4-Q78">Q78</a> and <a href="#U4-Q79">Q79</a>.</p></div></details>
+<p><strong>Limit of the course material.</strong> The course does not discuss thermodynamic stability, activation energies or barrier-crossing equations, so none are given. The statement that hardening and recovery balance is the course's explanation. See <a href="Unit-4_Notes.html#h">Notes H</a>, <a href="#U4-Q78">Q78</a> and <a href="#U4-Q79">Q79</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q119">
@@ -3208,7 +3270,7 @@ h3{margin:1.2em 0 .4em}
 </tbody>
 </table></div>
 <p><strong>Cautions.</strong> PVD is line-of-sight, so hidden recesses coat poorly; it needs a vacuum, and process time and energy use are high.</p>
-<p><strong>Limit.</strong> The course says nothing about valvetrains or galling, and gives no data on coating thickness or friction values, so the solution is a selection from the stated properties of each coating. The course does not say which process deposits DLC or TiAlN; the choice of PVD here follows from the thin-film, low-temperature features only. See <a href="Unit-4_Concepts.html#m2">Concepts M2</a>, <a href="#U4-Q89">Q89</a> and <a href="#U4-Q91">Q91</a>.</p></div></details>
+<p><strong>Limit.</strong> The course says nothing about valvetrains or galling, and gives no data on coating thickness or friction values, so the solution is a selection from the stated properties of each coating. The course does not say which process deposits DLC or TiAlN; the choice of PVD here follows from the thin-film, low-temperature features only. See <a href="Unit-4_Notes.html#m2">Notes M2</a>, <a href="#U4-Q89">Q89</a> and <a href="#U4-Q91">Q91</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q120">
@@ -3228,7 +3290,6 @@ h3{margin:1.2em 0 .4em}
 <text x="260" y="316" fill="currentColor" stroke="none">strain</text>
 <text x="62" y="334" fill="currentColor" stroke="none" font-size="10">Schematic of the curve (load-extension graph); no values read.</text>
 </svg><figcaption>Schematic stress-strain curve: after the UTS the specimen necks and fractures in cup-and-cone fashion. The area under the curve to fracture relates to toughness. No values read.</figcaption></figure>
-
 <p><strong>Microstructural evolution.</strong></p>
 <div class="tsc"><table>
 <thead>
@@ -3284,7 +3345,7 @@ h3{margin:1.2em 0 .4em}
 </tbody>
 </table></div>
 <p><strong>Critical analysis.</strong> A cup and cone fracture comes after considerable plastic deformation and a slow, void-by-void crack, with a final shear at the rim. This means the metal has absorbed a large amount of energy before it separated, which is the meaning of toughness in the course. Brittle fracture is the opposite: little deformation, fast crack, little energy.</p>
-<p><strong>Limit of the course material.</strong> The course does not give a quantitative or mechanistic relation between microvoid coalescence or shear lip formation and the value of fracture toughness, and it treats toughness and fracture toughness as separate properties. So the link above is only the qualitative one through energy absorbed. See <a href="Unit-4_Concepts.html#g4">Concepts G4</a>, <a href="#U4-Q48">Q48</a> and <a href="#U4-Q74">Q74</a>.</p></div></details>
+<p><strong>Limit of the course material.</strong> The course does not give a quantitative or mechanistic relation between microvoid coalescence or shear lip formation and the value of fracture toughness, and it treats toughness and fracture toughness as separate properties. So the link above is only the qualitative one through energy absorbed. See <a href="Unit-4_Notes.html#g4">Notes G4</a>, <a href="#U4-Q48">Q48</a> and <a href="#U4-Q74">Q74</a>.</p></div></details>
 </section>
 
 </section><section class="sec"><h2 id="qa">Q and A model answers (linked, solved once)</h2>

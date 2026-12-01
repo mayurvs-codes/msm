@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PYQ - Unit 4: Material Characterization, Testing and Surface Coating Technologies</title><style>
+:root{--u:#3b6fd4;--bg:#f6f6f3;--fg:#1d2125;--mut:#5d646d;--card:#ffffff;--soft:#f3f4f6;--line:#e2e4e8;--box:#f5f8fc;--boxl:#dce5f2;--ok:#eef6f0;--okl:#b9d9c3}
+@media (prefers-color-scheme:dark){:root{--bg:#17191d;--fg:#e3e5e8;--mut:#a2a9b2;--card:#1f2227;--soft:#262a30;--line:#33383f;--box:#1d2330;--boxl:#2f3b50;--ok:#1b2a21;--okl:#2f4a39}}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+[id]{scroll-margin-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ut:color-mix(in srgb,var(--u) 80%,#000000)}
+@media (prefers-color-scheme:dark){body{--ut:color-mix(in srgb,var(--u) 45%,#ffffff)}}
+main{max-width:880px;margin:0 auto;padding:16px 20px 96px}
+.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--u);display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.top a,.top .off{white-space:nowrap;color:var(--fg);text-decoration:none;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--line);background:var(--card)}
+.top a:hover{background:var(--soft)}
+.top a.on{background:var(--u);border-color:var(--u);color:#fff;font-weight:600}
+.top .off{color:var(--mut);opacity:.6;cursor:not-allowed}
+.top .sep{width:1px;align-self:stretch;background:var(--line);margin:2px 4px}
+h1{font-size:1.55em;line-height:1.3;margin:.6em 0 .15em;font-weight:700}
+h1+p{color:var(--mut);margin:0 0 10px}
+h2{font-size:1.28em;line-height:1.35;border-bottom:2px solid var(--u);padding-bottom:5px;margin:2.4em 0 .8em;font-weight:700}
+h3{font-size:1.08em;margin:1.8em 0 .55em;font-weight:700;color:var(--fg);padding-left:10px;border-left:4px solid var(--u)}
+a{color:var(--ut)}
+p{margin:.6em 0}
+ul,ol{padding-left:1.5em;margin:.55em 0}
+li{margin:.35em 0}
+strong,b{font-weight:650}
+code{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:.9em}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.jump a{border:1px solid var(--line);color:var(--fg);background:var(--soft);border-radius:999px;padding:5px 12px;font-size:14px;line-height:1.3;text-decoration:none}
+.jump a:hover{border-color:var(--u)}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 11px;vertical-align:top;text-align:left;overflow-wrap:break-word}
+th{background:var(--soft);font-weight:650}
+.box{background:var(--box);border:1px solid var(--boxl);border-radius:10px;margin:14px 0 16px;overflow:hidden}
+.frow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 18px;padding:10px 16px;border-top:1px solid var(--boxl);align-items:baseline}
+.frow:first-child{border-top:0}
+.frow.wide{grid-template-columns:minmax(0,1fr)}
+.flab{font-weight:650;font-size:14.5px;color:var(--fg)}
+.fml{min-width:0}
+.fml>p{margin:.2em 0}
+.fml math{font-size:1.12em}
+.fml math[display=block]{width:fit-content;max-width:100%;margin:2px 0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:20px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.qhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mut);margin-bottom:8px;line-height:1.4}
+.qhead .id{background:var(--soft);border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:1px 8px;font-weight:700}
+.qhead .mk{border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:0 8px;font-weight:600}
+.qtext>p:first-child{margin-top:0}
+.opts{list-style:none;padding:0;margin:10px 0 6px;display:grid;gap:6px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts li{margin:0;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.opts .ok{color:var(--mut);margin-right:2px}
+details{margin-top:10px}
+details>summary{cursor:pointer;font-weight:650;color:var(--fg);list-style:none;padding:4px 0;display:inline-flex;align-items:center;gap:8px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--u);border-bottom:2px solid var(--u);transform:rotate(-45deg)}
+details[open]>summary::before{transform:rotate(45deg)}
+.ans{border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.ans li{margin:.45em 0}
+math{font-size:1.07em}
+math:not([display=block]),mstyle[displaystyle=false]{math-style:normal}
+math:not([display=block]) munder,math:not([display=block]) munderover{math-style:compact}
+math[display=block]{overflow-x:auto;overflow-y:hidden;padding:6px 0;margin:4px 0}
+.mw{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}
+.texerr{color:#cf222e}
+.mw,math[display=block]{scrollbar-width:thin}
+menclose[notation~=box]{border:1.5px solid var(--okl);padding:4px 10px;border-radius:6px;background:var(--ok)}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px}
+.card{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:16px 18px;background:var(--card)}
+.card h2{margin:0 0 2px;font-size:1.2em;border:0;padding:0}
+.card p{color:var(--mut);margin:0 0 12px}
+.card a{display:block;margin:8px 0;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--fg);text-decoration:none;font-weight:600}
+.card a:hover{border-color:var(--c)}
+.fab{position:fixed;right:14px;bottom:14px;z-index:6;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.dm-w{display:block}.dm-n{display:none}
+.tsc{overflow-x:auto;scrollbar-width:thin;margin:14px 0}.tsc table{margin:0}
+table.t-alt{display:none;width:auto;min-width:60%}
+@media (max-width:1000px){table.t-wide.t10{display:none}table.t-alt.t10{display:table}}
+@media (max-width:700px){table.t-wide{display:none}table.t-alt{display:table}}
+@media (max-width:700px){.dm-w{display:none}.dm-n{display:block}table.stk,table.stk tbody,table.stk tr,table.stk td{display:block;width:100%}table.stk thead{display:none}table.stk tr{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;overflow:hidden;background:var(--card)}table.stk td{border:0;border-top:1px solid var(--line);padding:6px 10px}table.stk td:first-child{border-top:0;background:var(--soft);font-weight:600}table.stk td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--mut)}}
+@media (max-width:640px){body{font-size:16px}main{padding:10px 12px 88px}.q{padding:12px 13px}h1{font-size:1.32em}h2{font-size:1.16em}.opts.two{grid-template-columns:1fr}table{font-size:14px}th,td{padding:6px 7px}.frow{grid-template-columns:minmax(0,1fr);padding:9px 12px}.flab{font-size:13.5px;color:var(--mut)}.top{gap:5px;padding:6px 8px}.top a,.top .off{padding:5px 9px;font-size:13.5px}.fab{right:10px;bottom:10px;padding:7px 13px;font-size:13px}}
+:root{--navh:52px;--h2h:46px}
+.lg{display:inline}.sh{display:none}
+.sec>h2{position:sticky;top:var(--navh);z-index:3;background:var(--bg);height:var(--h2h);margin:2.2em 0 .6em;padding:12px 0 6px;font-size:1.15em;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+.sub>h3{position:sticky;top:calc(var(--navh) + var(--h2h));z-index:2;background:var(--bg);margin:1.4em 0 .5em;padding:7px 10px;line-height:1.35;font-size:1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 6px -6px rgba(0,0,0,.12)}
+[id]{scroll-margin-top:calc(var(--navh) + var(--h2h) + 44px)}
+.sec>h2[id],.sub>h3[id]{scroll-margin-top:var(--navh)}
+.idx{display:none}
+.idx b,.idxp b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:4px 8px 8px}
+.idx a,.idxp a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:var(--fg);border-radius:6px;padding:5px 8px;font-size:13.5px;line-height:1.35}
+.idx a:hover,.idxp a:hover{background:var(--soft)}
+.idx a.i2,.idxp a.i2{font-weight:700;margin-top:10px;border-top:1px solid var(--line);border-radius:0 0 6px 6px;padding-top:9px}
+.idx a.i3,.idxp a.i3{padding-left:18px;color:var(--fg)}
+.idx .n,.idxp .n{flex:0 0 auto;color:var(--mut);font-size:12px;font-weight:600;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 7px;height:fit-content}
+.idxm{position:static;margin-left:auto}
+.idxm>summary{list-style:none;cursor:pointer;white-space:nowrap;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--u);background:var(--u);color:#fff;font-weight:600}
+.idxm>summary::-webkit-details-marker{display:none}
+.idxm>summary::before{content:"\2630  Index"}
+.idxm[open]>summary::before{content:"\2715  Close"}
+.top .idxp a{border:0;background:none;white-space:normal;color:var(--fg);font-size:14px;padding:7px 8px}
+.top .idxp a:hover{background:var(--soft)}
+.top .idxp a.i2{border-top:1px solid var(--line);border-radius:0}
+.idxm[open]>summary{background:var(--card);color:var(--fg)}
+details.idxm>summary::before,details.idxm[open]>summary::before{width:auto;height:auto;border:0;transform:none;display:inline}
+.idxp{position:absolute;left:8px;right:8px;top:100%;margin-top:6px;max-height:62vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:9}
+@media (min-width:1180px){
+ body.has-idx{padding-left:290px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:var(--navh);bottom:0;width:280px;overflow-y:auto;padding:12px 10px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (min-width:701px) and (max-width:1179px){:root{--navh:60px}}
+@media (max-width:700px){:root{--navh:86px;--h2h:42px}.lg{display:none}.sh{display:inline}.top{height:var(--navh);align-content:flex-start}.sec>h2{font-size:1.02em;padding:11px 0 6px}.sub>h3{font-size:.95em}}
+@media print{.idx,.idxm{display:none}body.has-idx{padding-left:0}.sec>h2,.sub>h3{position:static}}
+.top{display:block;padding:0}
+.top .row1,.top .row2{display:flex;align-items:center;gap:6px;padding:7px 12px;overflow-x:auto;scrollbar-width:none}
+.top .row2{border-top:1px solid var(--line);background:var(--soft)}
+.top .row1{overflow:visible}
+.top .row2 a,.top .row2 .off{flex:0 0 auto}
+.idxm .idxp{left:8px;right:8px}
+.idx details.iu>summary,.idxp details.iu>summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:7px 8px;border-top:1px solid var(--line)}
+.idx a.on,.idxp a.on,.top .idxp a.on{background:var(--u);color:#fff}
+.idx b{margin-top:14px}
+.mrow .mlink{display:flex;justify-content:space-between;gap:10px}
+:root{--navh:98px}
+@media (min-width:701px){:root{--navh:98px}}
+@media (min-width:780px){
+ body.has-idx{padding-left:226px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:0;bottom:0;width:216px;overflow-y:auto;padding:4px 8px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (max-width:700px){:root{--navh:92px}.top{height:var(--navh)}.top .row1,.top .row2{padding:6px 8px;gap:4px}.top .row1 a,.top .row1 .off{padding:6px 8px}.top .idxm>summary{padding:6px 9px;font-size:13px}}
+@media print{body.has-idx{padding-left:0}.idx{display:none!important}}
+@media print{.top,.jump,.fab{display:none}body{font-size:12pt;background:#fff;color:#000}.q,.box{break-inside:avoid;box-shadow:none}details>summary{display:none}}
+.sbars{margin:10px 0 16px}
+.sbar{display:grid;grid-template-columns:minmax(0,17em) minmax(60px,1fr) 3.6em;gap:10px;align-items:center;margin:6px 0}
+.sbar .sl{line-height:1.3}.sbar .st{height:12px}
+.sbar .st i{display:block;height:100%;background:#3b6fd4;border-radius:0 4px 4px 0}
+.sbar .sv{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.sbar{grid-template-columns:1fr 3.6em;gap:3px 8px}.sbar .sl{grid-column:1/-1}}
+@media print{.sbar .st i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* reading layout shared with the other subjects: compact lines, one idea per line */
+body{font-size:16px;line-height:1.5}
+main{max-width:760px}
+p{margin:5px 0}
+ul,ol{margin:4px 0 8px;padding-left:1.6em}
+li{margin:2px 0;line-height:1.5}
+li>p{margin:2px 0}
+li>ul,li>ol{margin:2px 0}
+.ans{padding-top:8px}
+.ans>p,.qtext>p{margin:5px 0}
+.ans>p>strong:first-child{display:block;margin-bottom:2px}
+math{line-height:1.4;font-size:1.1em}
+math[display=block]{margin:8px 0;padding:2px 0;white-space:nowrap}
+.q{padding:14px 18px;margin:20px 0}
+.qhead{margin-bottom:8px}
+.box{margin:14px 0}
+table{margin:10px 0;line-height:1.45}
+th,td{padding:6px 10px}
+h2{margin:1.8em 0 .6em}
+h3{margin:1.2em 0 .4em}
+/* detailed index: question links under each heading */
+.qn{display:flex;flex-wrap:wrap;gap:4px;padding:3px 8px 8px 12px}
+.idx .qn a,.top .idxp .qn a,.toc .qn a{display:inline-block;font-size:11.5px;line-height:1.2;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--soft);color:var(--fg);text-decoration:none;white-space:nowrap}
+.idx .qn a:hover,.top .idxp .qn a:hover,.toc .qn a:hover{border-color:var(--u)}
+/* detailed home page */
+.units{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.units a{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:6px 10px;text-decoration:none;color:var(--fg);font-size:14px;background:var(--card)}
+.home.detail{display:block}
+.home.detail .card{margin:16px 0;scroll-margin-top:calc(var(--navh) + 8px)}
+.home.detail .card a.open{display:block;margin:10px 0 0;font-weight:650}
+.toc{margin:6px 0 4px}
+.toc>a{display:flex;justify-content:space-between;gap:8px;margin:0;padding:4px 8px;border:0;background:none;border-radius:6px;font-size:14px;line-height:1.35;text-decoration:none;color:var(--fg)}
+.toc>a.t2{font-weight:650;border-top:1px solid var(--line);border-radius:0;margin-top:4px;padding-top:7px}
+.toc>a.t3{padding-left:20px}
+.toc .n,.idx .n,.idxp .n{color:var(--mut);font-size:12px}
+@media (max-width:640px){body{font-size:16px}.q{padding:12px 12px}}
+.home.detail h3.bm{border:0;padding:0;margin:14px 0 4px;font-size:1em}
+.mrow{border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:2px 8px 4px}
+.home.detail .card .mrow a.mlink{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;padding:8px 2px 4px;border:0;background:none;text-decoration:none;color:var(--fg)}
+.mrow .toc{margin:0}
+.mrow .toc>summary{font-weight:500;font-size:13.5px;color:var(--mut)}
+.jump.marks a.on{background:var(--u);border-color:var(--u);color:#fff}
+/* headings wrap in full and scroll with the page; only the header stays pinned */
+.sec>h2,.sub>h3{position:static;height:auto;white-space:normal;overflow:visible;text-overflow:clip;box-shadow:none}
+.sub>h3{padding:0 0 0 10px}
+[id],.sec>h2[id],.sub>h3[id]{scroll-margin-top:calc(var(--navh) + 12px)}
+.top .row2 .sh,.top .row1 .sh{display:none}
+.idx b{margin-top:10px}
+.mw .katex,.ans .katex,.qtext .katex{max-width:100%}
+@media (max-width:900px){.top .row2 a,.top .row2 .off{padding:6px 8px;font-size:13px}}
+@media (max-width:700px){.top .row1 .lg,.top .row2 .lg{display:none}.top .row1 .sh,.top .row2 .sh{display:inline}
+ .top .row2 a,.top .row2 .off{flex:1 1 auto;text-align:center;padding:6px 3px;font-size:12.5px}.top .row2{gap:3px}
+ math[display=block]{font-size:.94em}.dm-n math[display=block]{font-size:.86em}.q{padding:12px 10px}
+ main .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;scrollbar-width:thin}
+ .dm-w .katex,.dm-n .katex,main .katex:has(math[display=block]){display:block}}
+@media (min-width:780px){body.has-idx .jump:not(.marks),body.has-idx .units{display:none}}
+@media (max-width:700px){.top:not(:has(.row2)){height:auto}:root:not(:has(.row2)){--navh:52px}}
+.fig{margin:14px 0;padding:10px 10px 6px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;font-family:system-ui,"Segoe UI",sans-serif}
+.fig figcaption{font-size:13.5px;color:var(--mut);text-align:center;margin-top:4px}
+@media (min-width:780px) and (max-width:900px){.dm-w{display:none}.dm-n{display:block}table.t-wide{display:none}table.t-alt{display:table}}
+table.t-wide.t10 th,table.t-wide.t10 td{padding:5px 4px;font-size:13px}
+table.t-wide.t10 math{font-size:1em}
+/* figures */
+.mrow .mlink{gap:10px}.mrow .mlink .n{white-space:nowrap}
+@media (max-width:420px){li>.katex,p>.katex,li>.mw>.katex,p>.mw>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
+.fig{margin:14px auto;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:14px;color:var(--mut)}
+.fig svg text{fill:var(--fg)}
+.fig{margin:24px auto}
+.exam{border:1px solid var(--u);border-left:5px solid var(--u);border-radius:10px;padding:10px 16px;margin:12px 0 18px;background:color-mix(in srgb,var(--u) 7%,transparent)}.exam>p:first-child{margin-top:0;color:var(--u);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.04em}.exam h4{margin:12px 0 4px}.fig{margin:14px auto;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:14px;color:var(--mut)}
+.fig svg text{fill:var(--fg)}
+.fig{margin:14px auto}
+.exam h4{margin:8px 0 2px}
+:root{--u:#b5652a}:root{--u:#b5652a}</style></head><body id="top" class="has-idx"><nav class="top"><div class="row1"><a href="index.html">Home</a><a href="Unit-1_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>1</a><a href="Unit-2_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>2</a><a href="Unit-3_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>3</a><a href="Unit-4_Notes.html" class="on"><span class="lg">Unit </span><span class="sh">U</span>4</a><a href="PYQ_Home.html">PYQ</a><details class="idxm"><summary></summary><div class="idxp"><b>On this page</b><a class="i2" href="#t-tensile-test-and-stress-strain-curve">Tensile test and stress-strain curve<span class="n">7</span></a><a class="i3" href="#t-tensile-test-and-stress-strain-curve-m8">8 marks<span class="n">1</span></a><a class="i3" href="#t-tensile-test-and-stress-strain-curve-m9">9 marks<span class="n">1</span></a><a class="i3" href="#t-tensile-test-and-stress-strain-curve-m10">10 marks<span class="n">5</span></a><a class="i2" href="#t-slip-twinning-fracture-and-creep">Slip, twinning, fracture and creep<span class="n">6</span></a><a class="i3" href="#t-slip-twinning-fracture-and-creep-m6">6 marks<span class="n">1</span></a><a class="i3" href="#t-slip-twinning-fracture-and-creep-m10">10 marks<span class="n">5</span></a><a class="i2" href="#t-hardness-and-impact-testing">Hardness and impact testing<span class="n">3</span></a><a class="i3" href="#t-hardness-and-impact-testing-m6">6 marks<span class="n">1</span></a><a class="i3" href="#t-hardness-and-impact-testing-m8">8 marks<span class="n">1</span></a><a class="i3" href="#t-hardness-and-impact-testing-m10">10 marks<span class="n">1</span></a><a class="i2" href="#t-characterization-and-coatings">Characterization and coatings<span class="n">2</span></a><a class="i3" href="#t-characterization-and-coatings-m8">8 marks<span class="n">2</span></a></div></details></div><div class="row2"><a href="Unit-4_Notes.html">Notes</a><a href="Unit-4_Formulas-and-Methods.html"><span class="lg">Formula Sheet</span><span class="sh">Formulas</span></a><a href="Unit-4_Question-Bank-Solved.html"><span class="lg">Question Bank</span><span class="sh">QB</span></a><a href="PYQ_Unit-4.html" class="on">PYQs</a><span class="off">Derivations</span><span class="off"><span class="lg">Marks-wise</span><span class="sh">Marks</span></span></div></nav><aside class="idx"><b>On this page</b><a class="i2" href="#t-tensile-test-and-stress-strain-curve">Tensile test and stress-strain curve<span class="n">7</span></a><a class="i3" href="#t-tensile-test-and-stress-strain-curve-m8">8 marks<span class="n">1</span></a><a class="i3" href="#t-tensile-test-and-stress-strain-curve-m9">9 marks<span class="n">1</span></a><a class="i3" href="#t-tensile-test-and-stress-strain-curve-m10">10 marks<span class="n">5</span></a><a class="i2" href="#t-slip-twinning-fracture-and-creep">Slip, twinning, fracture and creep<span class="n">6</span></a><a class="i3" href="#t-slip-twinning-fracture-and-creep-m6">6 marks<span class="n">1</span></a><a class="i3" href="#t-slip-twinning-fracture-and-creep-m10">10 marks<span class="n">5</span></a><a class="i2" href="#t-hardness-and-impact-testing">Hardness and impact testing<span class="n">3</span></a><a class="i3" href="#t-hardness-and-impact-testing-m6">6 marks<span class="n">1</span></a><a class="i3" href="#t-hardness-and-impact-testing-m8">8 marks<span class="n">1</span></a><a class="i3" href="#t-hardness-and-impact-testing-m10">10 marks<span class="n">1</span></a><a class="i2" href="#t-characterization-and-coatings">Characterization and coatings<span class="n">2</span></a><a class="i3" href="#t-characterization-and-coatings-m8">8 marks<span class="n">2</span></a></aside><main><h1>PYQ - Unit 4: Material Characterization, Testing and Surface Coating Technologies</h1><p>Material Science and Metallurgy (UE25ME231A). Previous year questions arranged topic-wise, then marks-wise (newest paper first): 18 of 18 solved. Parts asked in several papers appear once.</p><div class="jump"><a href="#t-tensile-test-and-stress-strain-curve">Tensile test and stress-strain curve</a><a href="#t-slip-twinning-fracture-and-creep">Slip, twinning, fracture and creep</a><a href="#t-hardness-and-impact-testing">Hardness and impact testing</a><a href="#t-characterization-and-coatings">Characterization and coatings</a></div><section class="sec"><h2 id="t-tensile-test-and-stress-strain-curve">Tensile test and stress-strain curve</h2>
+<div class="jump marks"><a href="#t-tensile-test-and-stress-strain-curve-m8">8 marks (1)</a><a href="#t-tensile-test-and-stress-strain-curve-m9">9 marks (1)</a><a href="#t-tensile-test-and-stress-strain-curve-m10">10 marks (5)</a></div>
+
+<div class="sub"><h3 id="t-tensile-test-and-stress-strain-curve-m8">8 marks</h3>
+<section class="q" id="PYQ-P02-5c">
+<div class="qhead"><span class="id">PYQ-P02-5c</span><span class="mk">8 marks</span><span class="src">Asked once: Jul 2023 UE20ME201 Q5.c (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P02-5c.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.c as printed in the Jul 2023 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Points on the curve</h4>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proportional limit</td>
+<td>up to it stress is proportional to strain (Hooke's law)</td>
+</tr>
+<tr>
+<td>Elastic limit</td>
+<td>highest stress from which the specimen recovers fully</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hooke's law: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mi>E</mi><mtext> </mtext><mi>ε</mi></mrow><annotation encoding="application/x-tex">\sigma=E\,\varepsilon</annotation></semantics></math></span> up to the proportional limit.</p>
+<h4>Properties in the linear elastic region</h4>
+<ul>
+<li><strong>Stiffness:</strong> resistance to elastic deformation; measured by Young's modulus E.</li>
+<li><strong>Elastic strength:</strong> stress at the change from the elastic to the plastic range.</li>
+<li><strong>Resilience:</strong> absorbs energy elastically and recovers it.</li>
+</ul>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>U</mi><mi>r</mi></msub><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>E</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">U_r=\dfrac{\sigma^2}{2E}</annotation></semantics></math></span></p>
+<p>Modulus of resilience: strain energy per unit volume at the elastic limit; gives the capacity to withstand shock and vibration (springs).</p>
+<p><strong>Yield point and ductility.</strong>
+Load the specimen beyond the elastic limit. It enters the elasto-plastic zone.</p>
+<p>Here the specimen lengthens by a large amount with no visible rise in load.</p>
+<p>Sometimes the yielding comes with a sudden drop of load and stress. Then there are two stress values:</p>
+<ul>
+<li><strong>upper yield point (stress):</strong> the peak before the drop</li>
+<li><strong>lower yield point (stress):</strong> the level after the drop</li>
+</ul>
+<p>Percentage elongation and percentage reduction in cross-sectional area measure ductility.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mtext> elongation</mtext><mo>=</mo><mfrac><mrow><msub><mi>L</mi><mi>f</mi></msub><mo>−</mo><msub><mi>L</mi><mn>0</mn></msub></mrow><msub><mi>L</mi><mn>0</mn></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\ \text{elongation}=\dfrac{L_f-L_0}{L_0}\times100</annotation></semantics></math></span></p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mtext> reduction in area</mtext><mo>=</mo><mfrac><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>−</mo><msub><mi>A</mi><mi>f</mi></msub></mrow><msub><mi>A</mi><mn>0</mn></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\ \text{reduction in area}=\dfrac{A_0-A_f}{A_0}\times100</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mi mathvariant="normal">%</mi><mtext> </mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mtext>reduction in area</mtext></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>−</mo><msub><mi>A</mi><mi>f</mi></msub></mrow><msub><mi>A</mi><mn>0</mn></msub></mfrac><mo>×</mo><mn>100</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}&amp;\%\  \\  \text{reduction in area}&amp;=\dfrac{A_0-A_f}{A_0}\times100\end{aligned}</annotation></semantics></math></span></span></p>
+<p>Read more: <a href="Unit-4_Notes.html#d">Unit 4 notes, topic D</a>.</p></div></details>
+</section>
+
+</div><div class="sub"><h3 id="t-tensile-test-and-stress-strain-curve-m9">9 marks</h3>
+<section class="q" id="PYQ-P12-4a">
+<div class="qhead"><span class="id">PYQ-P12-4a</span><span class="mk">9 marks</span><span class="src">Asked once: Dec 2025 UE24ME231A Q4.a (9m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P12-4a.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.a as printed in the Dec 2025 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><p>Sometimes stress is not proportional to strain in the elastic range. That is non-linear elastic behaviour.</p>
+<p>Examples: rubber, polymers, grey cast iron.</p>
+<p>Three properties apply here: secant modulus, tangent modulus and resilience.</p>
+<p>There is no single Young's modulus on a curved line, so two moduli are used.</p>
+<ul>
+<li><strong>Secant modulus:</strong> the slope of a line from the origin to a chosen point. It is the average stiffness between the origin and that stress.</li>
+<li><strong>Tangent modulus:</strong> the slope of the tangent at a chosen point. It is the instantaneous stiffness at that stress.</li>
+</ul>
+<p>The modulus of resilience does not apply, because there is no proportional limit.</p>
+<p>The strain energy stored per unit volume is the area under the stress-strain curve. For an elastic material it is not always fully recovered.</p>
+<p>For rubber, the loading curve and the unloading curve enclose different areas:</p>
+<ul>
+<li>area under the loading curve: energy put in</li>
+<li>area under the unloading curve: energy recovered</li>
+</ul>
+<p>The recovered energy is less. The difference is lost as internal friction in the rubber.</p>
+<p>Resilience for a non-linear elastic material is the ratio of the recoverable energy to the energy invested, as a percentage:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Resilience</mtext><mo>=</mo><mfrac><mtext>area under the unloading curve</mtext><mtext>area under the loading curve</mtext></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\text{Resilience}=\dfrac{\text{area under the unloading curve}}{\text{area under the loading curve}}\times100</annotation></semantics></math></span></p>
+<p>A low resilience is wanted for good damping. A high resilience gives low internal heat generation.</p>
+<p>The modulus of resilience is the strain energy stored per unit volume at the elastic limit.</p>
+<p>It gives the capacity to withstand shock and vibration. Example: springs.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>U</mi><mi>r</mi></msub><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>E</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">U_r=\dfrac{\sigma^2}{2E}</annotation></semantics></math></span></p>
+<p>sigma is the stress at point A (the elastic limit or yield stress used) and E is Young's modulus.</p>
+<p>Worked check with made-up round numbers (an illustration, not course data): sigma = 200 MPa and E = 200 000 MPa.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>U</mi><mi>r</mi></msub><mo>=</mo><mfrac><mrow><mn>20</mn><msup><mn>0</mn><mn>2</mn></msup></mrow><mrow><mn>2</mn><mo>×</mo><mn>200</mn><mtext> </mtext><mn>000</mn></mrow></mfrac><mo>=</mo><mn>0.1</mn><mtext> </mtext><msup><mtext>MJ/m</mtext><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">U_r=\dfrac{200^2}{2\times200\,000}=0.1\ \text{MJ/m}^3</annotation></semantics></math></span></p>
+<p>Read more: <a href="Unit-4_Notes.html#c">Unit 4 notes, topic C</a>.</p></div></details>
+</section>
+
+</div><div class="sub"><h3 id="t-tensile-test-and-stress-strain-curve-m10">10 marks</h3>
+<section class="q" id="PYQ-P11-5a">
+<div class="qhead"><span class="id">PYQ-P11-5a</span><span class="mk">10 marks</span><span class="src">Asked 2 times: Jul 2025 UE20ME201 Q5.a (10m); May 2024 UE21ME231A Q5.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P11-5a.png" width="675" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.a as printed in the Jul 2025 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><p><strong>Strength</strong> is a material's ability to withstand load before failure; it is read from the curve as the yield and ultimate stresses.</p>
+<h4>Points on the curve</h4>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proportional limit</td>
+<td>up to it stress is proportional to strain (Hooke's law)</td>
+</tr>
+<tr>
+<td>Elastic limit</td>
+<td>highest stress from which the specimen recovers fully</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hooke's law: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mi>E</mi><mtext> </mtext><mi>ε</mi></mrow><annotation encoding="application/x-tex">\sigma=E\,\varepsilon</annotation></semantics></math></span> up to the proportional limit.</p>
+<h4>Properties in the linear elastic region</h4>
+<ul>
+<li><strong>Stiffness:</strong> resistance to elastic deformation; measured by Young's modulus E.</li>
+<li><strong>Elastic strength:</strong> stress at the change from the elastic to the plastic range.</li>
+<li><strong>Resilience:</strong> absorbs energy elastically and recovers it.</li>
+</ul>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>U</mi><mi>r</mi></msub><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>E</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">U_r=\dfrac{\sigma^2}{2E}</annotation></semantics></math></span></p>
+<p>Modulus of resilience: strain energy per unit volume at the elastic limit; gives the capacity to withstand shock and vibration (springs).</p>
+<p><strong>Ductility.</strong>
+Percentage elongation and percentage reduction in cross-sectional area measure ductility.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mtext> elongation</mtext><mo>=</mo><mfrac><mrow><msub><mi>L</mi><mi>f</mi></msub><mo>−</mo><msub><mi>L</mi><mn>0</mn></msub></mrow><msub><mi>L</mi><mn>0</mn></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\ \text{elongation}=\dfrac{L_f-L_0}{L_0}\times100</annotation></semantics></math></span></p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mtext> reduction in area</mtext><mo>=</mo><mfrac><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>−</mo><msub><mi>A</mi><mi>f</mi></msub></mrow><msub><mi>A</mi><mn>0</mn></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\ \text{reduction in area}=\dfrac{A_0-A_f}{A_0}\times100</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mi mathvariant="normal">%</mi><mtext> </mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mtext>reduction in area</mtext></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>−</mo><msub><mi>A</mi><mi>f</mi></msub></mrow><msub><mi>A</mi><mn>0</mn></msub></mfrac><mo>×</mo><mn>100</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}&amp;\%\  \\  \text{reduction in area}&amp;=\dfrac{A_0-A_f}{A_0}\times100\end{aligned}</annotation></semantics></math></span></span></p>
+<p>Read more: <a href="Unit-4_Notes.html#c">Unit 4 notes, topic C</a>.</p></div></details>
+</section>
+
+<section class="q" id="PYQ-P10-5a">
+<div class="qhead"><span class="id">PYQ-P10-5a</span><span class="mk">10 marks</span><span class="src">Asked 3 times: Jul 2025 UE19ME201 Q5.a (10m); Dec 2023 UE20ME201 Q5.b (10m); Jul 2023 UE19ME201 Q5.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P10-5a.png" width="675" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.a as printed in the Jul 2025 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Points on the curve</h4>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proportional limit</td>
+<td>up to it stress is proportional to strain (Hooke's law)</td>
+</tr>
+<tr>
+<td>Elastic limit</td>
+<td>highest stress from which the specimen recovers fully</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hooke's law: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mi>E</mi><mtext> </mtext><mi>ε</mi></mrow><annotation encoding="application/x-tex">\sigma=E\,\varepsilon</annotation></semantics></math></span> up to the proportional limit.</p>
+<h4>Properties in the linear elastic region</h4>
+<ul>
+<li><strong>Stiffness:</strong> resistance to elastic deformation; measured by Young's modulus E.</li>
+<li><strong>Elastic strength:</strong> stress at the change from the elastic to the plastic range.</li>
+<li><strong>Resilience:</strong> absorbs energy elastically and recovers it.</li>
+</ul>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>U</mi><mi>r</mi></msub><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>E</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">U_r=\dfrac{\sigma^2}{2E}</annotation></semantics></math></span></p>
+<p>Modulus of resilience: strain energy per unit volume at the elastic limit; gives the capacity to withstand shock and vibration (springs).</p>
+<h4>Linear and non-linear elastic</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Linear</th>
+<th>Non-linear</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Curve</td><td data-l="Linear">straight</td><td data-l="Non-linear">curved (rubber, polymers, grey cast iron)</td></tr>
+<tr><td data-l="">Stiffness</td><td data-l="Linear">Young's modulus</td><td data-l="Non-linear">secant modulus (average) and tangent modulus (instantaneous)</td></tr>
+<tr><td data-l="">Resilience</td><td data-l="Linear"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>2</mn><mi>E</mi></mrow><annotation encoding="application/x-tex">\sigma^2/2E</annotation></semantics></math></span></td><td data-l="Non-linear">area under unloading curve over area under loading curve, x 100</td></tr>
+</tbody>
+</table></div>
+<p>Secant modulus: slope of the line from the origin to a point. Tangent modulus: slope of the tangent at a point.</p>
+<p><strong>Exam-ready conclusion:</strong> Hooke's law holds to the proportional limit; for non-linear materials the secant and tangent moduli replace Young's modulus.</p>
+<p><strong>Plastic range.</strong></p>
+<h4>Points after the elastic limit</h4>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yield point</td>
+<td>considerable elongation without a rise in load</td>
+</tr>
+<tr>
+<td>Upper and lower yield points</td>
+<td>peak before the stress drop and level after it</td>
+</tr>
+<tr>
+<td>Proof stress</td>
+<td>yield strength by the 0.2 % offset method</td>
+</tr>
+<tr>
+<td>UTS</td>
+<td>maximum engineering stress, without necking</td>
+</tr>
+<tr>
+<td>Fracture strength</td>
+<td>stress at fracture load: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>f</mi></msub><mo>=</mo><msub><mi>P</mi><mi>f</mi></msub><mi mathvariant="normal">/</mi><msub><mi>A</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\sigma_f=P_f/A_0</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td>Nominal breaking stress</td>
+<td>on the original area; lower than UTS</td>
+</tr>
+<tr>
+<td>True breaking stress</td>
+<td>on the reduced neck area; higher than UTS</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read more: <a href="Unit-4_Notes.html#c">Unit 4 notes, topic C</a>.</p></div></details>
+</section>
+
+<section class="q" id="PYQ-P07-5a">
+<div class="qhead"><span class="id">PYQ-P07-5a</span><span class="mk">10 marks</span><span class="src">Asked once: May 2024 UE20ME201 Q5.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P07-5a.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.a as printed in the May 2024 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Points on the curve</h4>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proportional limit</td>
+<td>up to it stress is proportional to strain (Hooke's law)</td>
+</tr>
+<tr>
+<td>Elastic limit</td>
+<td>highest stress from which the specimen recovers fully</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hooke's law: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mi>E</mi><mtext> </mtext><mi>ε</mi></mrow><annotation encoding="application/x-tex">\sigma=E\,\varepsilon</annotation></semantics></math></span> up to the proportional limit.</p>
+<h4>Properties in the linear elastic region</h4>
+<ul>
+<li><strong>Stiffness:</strong> resistance to elastic deformation; measured by Young's modulus E.</li>
+<li><strong>Elastic strength:</strong> stress at the change from the elastic to the plastic range.</li>
+<li><strong>Resilience:</strong> absorbs energy elastically and recovers it.</li>
+</ul>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>U</mi><mi>r</mi></msub><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>E</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">U_r=\dfrac{\sigma^2}{2E}</annotation></semantics></math></span></p>
+<p>Modulus of resilience: strain energy per unit volume at the elastic limit; gives the capacity to withstand shock and vibration (springs).</p>
+<p><strong>Ultimate stress.</strong>
+After yield the load rises again as the material strain-hardens, and the curve goes up to its highest point, the ultimate stress.</p>
+<p>The <strong>ultimate tensile stress (UTS)</strong>, also called tensile strength, is the maximum stress the material can withstand in the plastic region without necking or failure. In a brittle material the UTS is also the breaking stress.</p>
+<p>Read more: <a href="Unit-4_Notes.html#c">Unit 4 notes, topic C</a>.</p></div></details>
+</section>
+
+<section class="q" id="PYQ-P06-4c">
+<div class="qhead"><span class="id">PYQ-P06-4c</span><span class="mk">10 marks</span><span class="src">Asked once: Dec 2023 UE22ME231A Q4.c (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P06-4c.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.c as printed in the Dec 2023 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Points on the curve</h4>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proportional limit</td>
+<td>up to it stress is proportional to strain (Hooke's law)</td>
+</tr>
+<tr>
+<td>Elastic limit</td>
+<td>highest stress from which the specimen recovers fully</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hooke's law: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mi>E</mi><mtext> </mtext><mi>ε</mi></mrow><annotation encoding="application/x-tex">\sigma=E\,\varepsilon</annotation></semantics></math></span> up to the proportional limit.</p>
+<h4>Properties in the linear elastic region</h4>
+<ul>
+<li><strong>Stiffness:</strong> resistance to elastic deformation; measured by Young's modulus E.</li>
+<li><strong>Elastic strength:</strong> stress at the change from the elastic to the plastic range.</li>
+<li><strong>Resilience:</strong> absorbs energy elastically and recovers it.</li>
+</ul>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>U</mi><mi>r</mi></msub><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>E</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">U_r=\dfrac{\sigma^2}{2E}</annotation></semantics></math></span></p>
+<p>Modulus of resilience: strain energy per unit volume at the elastic limit; gives the capacity to withstand shock and vibration (springs).</p>
+<p><strong>Yield strength, ductility and breaking strength.</strong>
+The lower yield stress is normally taken as the yield stress of the material.</p>
+<p>Reason: the upper yield stress depends on the speed of testing, the form of the specimen and the shape of the cross-section.</p>
+<p>For a material with a sharp yield point, the lower yield point is the yield strength used for design.</p>
+<p>The notes say the same: lower yield stress is commonly used.</p>
+<p>Percentage elongation and percentage reduction in cross-sectional area measure ductility.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mtext> elongation</mtext><mo>=</mo><mfrac><mrow><msub><mi>L</mi><mi>f</mi></msub><mo>−</mo><msub><mi>L</mi><mn>0</mn></msub></mrow><msub><mi>L</mi><mn>0</mn></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\ \text{elongation}=\dfrac{L_f-L_0}{L_0}\times100</annotation></semantics></math></span></p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mtext> reduction in area</mtext><mo>=</mo><mfrac><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>−</mo><msub><mi>A</mi><mi>f</mi></msub></mrow><msub><mi>A</mi><mn>0</mn></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\ \text{reduction in area}=\dfrac{A_0-A_f}{A_0}\times100</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mi mathvariant="normal">%</mi><mtext> </mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mtext>reduction in area</mtext></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>−</mo><msub><mi>A</mi><mi>f</mi></msub></mrow><msub><mi>A</mi><mn>0</mn></msub></mfrac><mo>×</mo><mn>100</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}&amp;\%\  \\  \text{reduction in area}&amp;=\dfrac{A_0-A_f}{A_0}\times100\end{aligned}</annotation></semantics></math></span></span></p>
+<p>After the ultimate load the load falls. Fracture happens at a particular load.</p>
+<p>The stress at that load is the fracture strength, also called breaking stress.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>σ</mi><mi>f</mi></msub><mo>=</mo><mfrac><msub><mi>P</mi><mi>f</mi></msub><msub><mi>A</mi><mn>0</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">\sigma_f=\dfrac{P_f}{A_0}</annotation></semantics></math></span></p>
+<p>P_f is the fracture load and A_0 the original cross-sectional area. The unit is N/mm2.</p>
+<p>Read more: <a href="Unit-4_Notes.html#d">Unit 4 notes, topic D</a>.</p></div></details>
+</section>
+
+<section class="q" id="PYQ-P05-5a">
+<div class="qhead"><span class="id">PYQ-P05-5a</span><span class="mk">10 marks</span><span class="src">Asked once: Dec 2023 UE21ME231A Q5.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P05-5a.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.a as printed in the Dec 2023 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Points on the curve</h4>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proportional limit</td>
+<td>up to it stress is proportional to strain (Hooke's law)</td>
+</tr>
+<tr>
+<td>Elastic limit</td>
+<td>highest stress from which the specimen recovers fully</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hooke's law: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mi>E</mi><mtext> </mtext><mi>ε</mi></mrow><annotation encoding="application/x-tex">\sigma=E\,\varepsilon</annotation></semantics></math></span> up to the proportional limit.</p>
+<h4>Properties in the linear elastic region</h4>
+<ul>
+<li><strong>Stiffness:</strong> resistance to elastic deformation; measured by Young's modulus E.</li>
+<li><strong>Elastic strength:</strong> stress at the change from the elastic to the plastic range.</li>
+<li><strong>Resilience:</strong> absorbs energy elastically and recovers it.</li>
+</ul>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>U</mi><mi>r</mi></msub><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>E</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">U_r=\dfrac{\sigma^2}{2E}</annotation></semantics></math></span></p>
+<p>Modulus of resilience: strain energy per unit volume at the elastic limit; gives the capacity to withstand shock and vibration (springs).</p>
+<p><strong>Yield strength and ductility.</strong>
+The lower yield stress is normally taken as the yield stress of the material.</p>
+<p>Reason: the upper yield stress depends on the speed of testing, the form of the specimen and the shape of the cross-section.</p>
+<p>For a material with a sharp yield point, the lower yield point is the yield strength used for design.</p>
+<p>The notes say the same: lower yield stress is commonly used.</p>
+<p>Percentage elongation and percentage reduction in cross-sectional area measure ductility.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mtext> elongation</mtext><mo>=</mo><mfrac><mrow><msub><mi>L</mi><mi>f</mi></msub><mo>−</mo><msub><mi>L</mi><mn>0</mn></msub></mrow><msub><mi>L</mi><mn>0</mn></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\ \text{elongation}=\dfrac{L_f-L_0}{L_0}\times100</annotation></semantics></math></span></p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mtext> reduction in area</mtext><mo>=</mo><mfrac><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>−</mo><msub><mi>A</mi><mi>f</mi></msub></mrow><msub><mi>A</mi><mn>0</mn></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\ \text{reduction in area}=\dfrac{A_0-A_f}{A_0}\times100</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mi mathvariant="normal">%</mi><mtext> </mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mtext>reduction in area</mtext></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>−</mo><msub><mi>A</mi><mi>f</mi></msub></mrow><msub><mi>A</mi><mn>0</mn></msub></mfrac><mo>×</mo><mn>100</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}&amp;\%\  \\  \text{reduction in area}&amp;=\dfrac{A_0-A_f}{A_0}\times100\end{aligned}</annotation></semantics></math></span></span></p>
+<p>Read more: <a href="Unit-4_Notes.html#d">Unit 4 notes, topic D</a>.</p></div></details>
+</section>
+
+</div></section><section class="sec"><h2 id="t-slip-twinning-fracture-and-creep">Slip, twinning, fracture and creep</h2>
+<div class="jump marks"><a href="#t-slip-twinning-fracture-and-creep-m6">6 marks (1)</a><a href="#t-slip-twinning-fracture-and-creep-m10">10 marks (5)</a></div>
+
+<div class="sub"><h3 id="t-slip-twinning-fracture-and-creep-m6">6 marks</h3>
+<section class="q" id="PYQ-P02-5a">
+<div class="qhead"><span class="id">PYQ-P02-5a</span><span class="mk">6 marks</span><span class="src">Asked once: Jul 2023 UE20ME201 Q5.a (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P02-5a.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.a as printed in the Jul 2023 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definition</h4>
+<p>Fracture is failure in which a metal separates into pieces under stress, below its melting point. It breaks atomic bonds and makes new surfaces. Three stages: crack initiation, crack propagation, failure.</p>
+<h4>Types</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Type</th>
+<th>Name</th>
+<th>Features</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Type">I</td><td data-l="Name">ductile</td><td data-l="Features">extensive plastic deformation, slow crack, dull surface</td></tr>
+<tr><td data-l="Type">II</td><td data-l="Name">brittle</td><td data-l="Features">little deformation, fast crack, little energy absorbed, no warning</td></tr>
+<tr><td data-l="Type">III</td><td data-l="Name">shear</td><td data-l="Features">extensive shear and slip</td></tr>
+</tbody>
+</table></div>
+<h4>Ductile fractures</h4>
+<ul>
+<li><strong>Completely ductile:</strong> necks to a point, 100 % reduction in area (gold, lead).</li>
+<li><strong>Moderately ductile (cup and cone):</strong> necking, microvoids form in the neck, voids join into a crack, crack spreads, rapid final fracture. Shear lip at the rim at about 45 degrees; fibrous interior.</li>
+</ul>
+<h4>Brittle fracture</h4>
+<p>Crack moves along cleavage planes. Transgranular: through grains, grainy surface. Intergranular: along grain boundaries. Likelier at low temperature, high strain rate or loading rate.</p>
+<h4>Ductile-to-brittle transition</h4>
+<p>Below the transition temperature some steels fracture in a brittle way. Alloying usually raises it; use such alloys above it.</p>
+<h4>Griffith's criterion</h4>
+<p>A brittle material has micro-cracks that raise the stress locally. A crack propagates when the elastic strain energy released is at least the surface energy needed for the new crack surface.</p>
+<p><strong>Exam-ready conclusion:</strong> ductile fracture is slow with large deformation, brittle fracture is fast without warning; Griffith's criterion balances released elastic energy against surface energy.</p>
+<p>Read more: <a href="Unit-4_Notes.html#g">Unit 4 notes, topic G</a>.</p></div></details>
+</section>
+
+</div><div class="sub"><h3 id="t-slip-twinning-fracture-and-creep-m10">10 marks</h3>
+<section class="q" id="PYQ-P13-5a">
+<div class="qhead"><span class="id">PYQ-P13-5a</span><span class="mk">10 marks</span><span class="src">Asked 2 times: May 2026 UE20ME201 Q5.a (10m); Jul 2025 UE19ME201 Q5.b (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P13-5a.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.a as printed in the May 2026 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definitions</h4>
+<ul>
+<li><strong>Single crystal:</strong> one grain, no grain boundaries. <strong>Polycrystal:</strong> many crystals of different orientation with boundaries.</li>
+<li><strong>Slip:</strong> plastic deformation by movement of dislocations along preferred planes and directions.</li>
+<li><strong>Slip system:</strong> the slip plane (preferred plane) plus the slip direction (direction in that plane).</li>
+<li><strong>Twinning:</strong> the atoms on one side of the twin boundary are a mirror image of those on the other; a shear force along the boundary shifts them.</li>
+</ul>
+<h4>Rules of slip</h4>
+<ol>
+<li>Slip occurs along certain planes and directions.</li>
+<li>The slip direction is the most closely packed direction.</li>
+<li>Slip occurs on the system with maximum shear stress, at about 45 degrees to the tensile load.</li>
+</ol>
+<h4>Twin types</h4>
+<p>Annealing twins: FCC metals. Mechanical twins: BCC and HCP metals.</p>
+<h4>Slip against twinning</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Slip</th>
+<th>Twinning</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Atom movement</td><td data-l="Slip">all atoms in a block move the same distance</td><td data-l="Twinning">planes move a fraction of a distance</td></tr>
+<tr><td data-l="">Microscope</td><td data-l="Slip">thin lines</td><td data-l="Twinning">broad lines or bands</td></tr>
+<tr><td data-l="">Shear stress</td><td data-l="Slip">lower</td><td data-l="Twinning">higher</td></tr>
+<tr><td data-l="">Metals</td><td data-l="Slip">many slip systems, Cu (FCC)</td><td data-l="Twinning">few slip systems, Zn (HCP)</td></tr>
+<tr><td data-l="">Favoured by</td><td data-l="Slip">higher temperature, gradual loading</td><td data-l="Twinning">low temperature, impact loading</td></tr>
+<tr><td data-l="">Orientation</td><td data-l="Slip">little change</td><td data-l="Twinning">changes in twinned region</td></tr>
+</tbody>
+</table></div>
+<p><strong>Exam-ready conclusion:</strong> slip is the easier mode; twinning takes over where slip systems are limited.</p>
+<p>Read more: <a href="Unit-4_Notes.html#f">Unit 4 notes, topic F</a>.</p></div></details>
+</section>
+
+<section class="q" id="PYQ-P13-5b">
+<div class="qhead"><span class="id">PYQ-P13-5b</span><span class="mk">10 marks</span><span class="src">Asked 3 times: May 2026 UE20ME201 Q5.b (10m); Dec 2024 UE23ME231A Q4.a (8m); Dec 2023 UE22ME231A Q4.b (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P13-5b.png" width="675" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.b as printed in the May 2026 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definition</h4>
+<p>Creep is a time-dependent, slow, progressive deformation at constant stress, usually at high temperature. It becomes noticeable at about 30 % of the melting point (the slide also writes 0.5 Tm). Found in boilers, gas turbines and ovens.</p>
+<h4>Creep test and curve</h4>
+<p>A constant tensile load below yield acts on a specimen at constant temperature; strain is recorded against time. The instantaneous strain at loading is not creep.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Rate</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Stage">Primary (transient)</td><td data-l="Rate">decreasing</td><td data-l="Cause">work hardening</td></tr>
+<tr><td data-l="Stage">Secondary (steady state)</td><td data-l="Rate">constant, minimum creep rate</td><td data-l="Cause">work hardening and recovery balance</td></tr>
+<tr><td data-l="Stage">Tertiary</td><td data-l="Rate">increasing, to rupture</td><td data-l="Cause">necking, internal voids, smaller section</td></tr>
+</tbody>
+</table></div>
+<p>Secondary creep is the most important stage, since most working components are in it.</p>
+<h4>Logarithmic creep</h4>
+<p>At low temperature: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mi>α</mi><mi>ln</mi><mo rspace="0.17em">⁡</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">\varepsilon=\alpha\ln t</annotation></semantics></math></span>.</p>
+<h4>High-temperature mechanisms</h4>
+<ul>
+<li>Vacancy concentration rises and diffusion speeds up.</li>
+<li>Dislocations climb over obstacles.</li>
+<li>Grain-boundary sliding gives intergranular cracks.</li>
+</ul>
+<p><strong>Exam-ready conclusion:</strong> creep has three stages; the steady secondary stage sets the design life and the tertiary stage ends in rupture.</p>
+<p>Read more: <a href="Unit-4_Notes.html#h">Unit 4 notes, topic H</a>.</p></div></details>
+</section>
+
+<section class="q" id="PYQ-P05-5b">
+<div class="qhead"><span class="id">PYQ-P05-5b</span><span class="mk">10 marks</span><span class="src">Asked 2 times: Dec 2023 UE21ME231A Q5.b (10m); Jul 2023 UE21ME231A Q5.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P05-5b.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.b as printed in the Dec 2023 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definitions</h4>
+<ul>
+<li><strong>Single crystal:</strong> one grain, no grain boundaries. <strong>Polycrystal:</strong> many crystals of different orientation with boundaries.</li>
+<li><strong>Slip:</strong> plastic deformation by movement of dislocations along preferred planes and directions.</li>
+<li><strong>Slip system:</strong> the slip plane (preferred plane) plus the slip direction (direction in that plane).</li>
+<li><strong>Twinning:</strong> the atoms on one side of the twin boundary are a mirror image of those on the other; a shear force along the boundary shifts them.</li>
+</ul>
+<h4>Rules of slip</h4>
+<ol>
+<li>Slip occurs along certain planes and directions.</li>
+<li>The slip direction is the most closely packed direction.</li>
+<li>Slip occurs on the system with maximum shear stress, at about 45 degrees to the tensile load.</li>
+</ol>
+<h4>Twin types</h4>
+<p>Annealing twins: FCC metals. Mechanical twins: BCC and HCP metals.</p>
+<h4>Slip against twinning</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Slip</th>
+<th>Twinning</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Atom movement</td><td data-l="Slip">all atoms in a block move the same distance</td><td data-l="Twinning">planes move a fraction of a distance</td></tr>
+<tr><td data-l="">Microscope</td><td data-l="Slip">thin lines</td><td data-l="Twinning">broad lines or bands</td></tr>
+<tr><td data-l="">Shear stress</td><td data-l="Slip">lower</td><td data-l="Twinning">higher</td></tr>
+<tr><td data-l="">Metals</td><td data-l="Slip">many slip systems, Cu (FCC)</td><td data-l="Twinning">few slip systems, Zn (HCP)</td></tr>
+<tr><td data-l="">Favoured by</td><td data-l="Slip">higher temperature, gradual loading</td><td data-l="Twinning">low temperature, impact loading</td></tr>
+<tr><td data-l="">Orientation</td><td data-l="Slip">little change</td><td data-l="Twinning">changes in twinned region</td></tr>
+</tbody>
+</table></div>
+<p><strong>Exam-ready conclusion:</strong> slip is the easier mode; twinning takes over where slip systems are limited.</p>
+<p>Read more: <a href="Unit-4_Notes.html#f">Unit 4 notes, topic F</a>.</p></div></details>
+</section>
+
+<section class="q" id="PYQ-P04-5a">
+<div class="qhead"><span class="id">PYQ-P04-5a</span><span class="mk">10 marks</span><span class="src">Asked once: Dec 2023 UE20ME201 Q5.a (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P04-5a.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.a as printed in the Dec 2023 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><p><strong>(i) Ductile and brittle fracture.</strong></p>
+<h4>Ductile fractures</h4>
+<ul>
+<li><strong>Completely ductile:</strong> necks to a point, 100 % reduction in area (gold, lead).</li>
+<li><strong>Moderately ductile (cup and cone):</strong> necking, microvoids form in the neck, voids join into a crack, crack spreads, rapid final fracture. Shear lip at the rim at about 45 degrees; fibrous interior.</li>
+</ul>
+<h4>Brittle fracture</h4>
+<p>Crack moves along cleavage planes. Transgranular: through grains, grainy surface. Intergranular: along grain boundaries. Likelier at low temperature, high strain rate or loading rate.</p>
+<p><strong>(ii) Slip and twinning.</strong></p>
+<h4>Slip against twinning</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Slip</th>
+<th>Twinning</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Atom movement</td><td data-l="Slip">all atoms in a block move the same distance</td><td data-l="Twinning">planes move a fraction of a distance</td></tr>
+<tr><td data-l="">Microscope</td><td data-l="Slip">thin lines</td><td data-l="Twinning">broad lines or bands</td></tr>
+<tr><td data-l="">Shear stress</td><td data-l="Slip">lower</td><td data-l="Twinning">higher</td></tr>
+<tr><td data-l="">Metals</td><td data-l="Slip">many slip systems, Cu (FCC)</td><td data-l="Twinning">few slip systems, Zn (HCP)</td></tr>
+<tr><td data-l="">Favoured by</td><td data-l="Slip">higher temperature, gradual loading</td><td data-l="Twinning">low temperature, impact loading</td></tr>
+<tr><td data-l="">Orientation</td><td data-l="Slip">little change</td><td data-l="Twinning">changes in twinned region</td></tr>
+</tbody>
+</table></div>
+<p>Read more: <a href="Unit-4_Notes.html#g">Unit 4 notes, topic G</a>.</p></div></details>
+</section>
+
+<section class="q" id="PYQ-P01-5b">
+<div class="qhead"><span class="id">PYQ-P01-5b</span><span class="mk">10 marks</span><span class="src">Asked once: Jul 2023 UE19ME201 Q5.b (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P01-5b.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.b as printed in the Jul 2023 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definitions</h4>
+<ul>
+<li><strong>Single crystal:</strong> one grain, no grain boundaries. <strong>Polycrystal:</strong> many crystals of different orientation with boundaries.</li>
+<li><strong>Slip:</strong> plastic deformation by movement of dislocations along preferred planes and directions.</li>
+<li><strong>Slip system:</strong> the slip plane (preferred plane) plus the slip direction (direction in that plane).</li>
+<li><strong>Twinning:</strong> the atoms on one side of the twin boundary are a mirror image of those on the other; a shear force along the boundary shifts them.</li>
+</ul>
+<h4>Rules of slip</h4>
+<ol>
+<li>Slip occurs along certain planes and directions.</li>
+<li>The slip direction is the most closely packed direction.</li>
+<li>Slip occurs on the system with maximum shear stress, at about 45 degrees to the tensile load.</li>
+</ol>
+<h4>Twin types</h4>
+<p>Annealing twins: FCC metals. Mechanical twins: BCC and HCP metals.</p>
+<h4>Slip against twinning</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Slip</th>
+<th>Twinning</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Atom movement</td><td data-l="Slip">all atoms in a block move the same distance</td><td data-l="Twinning">planes move a fraction of a distance</td></tr>
+<tr><td data-l="">Microscope</td><td data-l="Slip">thin lines</td><td data-l="Twinning">broad lines or bands</td></tr>
+<tr><td data-l="">Shear stress</td><td data-l="Slip">lower</td><td data-l="Twinning">higher</td></tr>
+<tr><td data-l="">Metals</td><td data-l="Slip">many slip systems, Cu (FCC)</td><td data-l="Twinning">few slip systems, Zn (HCP)</td></tr>
+<tr><td data-l="">Favoured by</td><td data-l="Slip">higher temperature, gradual loading</td><td data-l="Twinning">low temperature, impact loading</td></tr>
+<tr><td data-l="">Orientation</td><td data-l="Slip">little change</td><td data-l="Twinning">changes in twinned region</td></tr>
+</tbody>
+</table></div>
+<p><strong>Exam-ready conclusion:</strong> slip is the easier mode; twinning takes over where slip systems are limited.</p>
+<p><strong>Creep.</strong></p>
+<h4>Definition</h4>
+<p>Creep is a time-dependent, slow, progressive deformation at constant stress, usually at high temperature. It becomes noticeable at about 30 % of the melting point (the slide also writes 0.5 Tm). Found in boilers, gas turbines and ovens.</p>
+<h4>Creep test and curve</h4>
+<p>A constant tensile load below yield acts on a specimen at constant temperature; strain is recorded against time. The instantaneous strain at loading is not creep.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Rate</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Stage">Primary (transient)</td><td data-l="Rate">decreasing</td><td data-l="Cause">work hardening</td></tr>
+<tr><td data-l="Stage">Secondary (steady state)</td><td data-l="Rate">constant, minimum creep rate</td><td data-l="Cause">work hardening and recovery balance</td></tr>
+<tr><td data-l="Stage">Tertiary</td><td data-l="Rate">increasing, to rupture</td><td data-l="Cause">necking, internal voids, smaller section</td></tr>
+</tbody>
+</table></div>
+<p>Secondary creep is the most important stage, since most working components are in it.</p>
+<p>Read more: <a href="Unit-4_Notes.html#h">Unit 4 notes, topic H</a>.</p></div></details>
+</section>
+
+</div></section><section class="sec"><h2 id="t-hardness-and-impact-testing">Hardness and impact testing</h2>
+<div class="jump marks"><a href="#t-hardness-and-impact-testing-m6">6 marks (1)</a><a href="#t-hardness-and-impact-testing-m8">8 marks (1)</a><a href="#t-hardness-and-impact-testing-m10">10 marks (1)</a></div>
+
+<div class="sub"><h3 id="t-hardness-and-impact-testing-m6">6 marks</h3>
+<section class="q" id="PYQ-P02-5b">
+<div class="qhead"><span class="id">PYQ-P02-5b</span><span class="mk">6 marks</span><span class="src">Asked once: Jul 2023 UE20ME201 Q5.b (6m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P02-5b.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.b as printed in the Jul 2023 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definition</h4>
+<p>An impact test shows how a material behaves under shock loading; it finds the energy absorbed in a collision and so toughness and notch behaviour.</p>
+<h4>Principle</h4>
+<ol>
+<li>The specimen sits in a fixture.</li>
+<li>A pendulum of known weight is released from a known height.</li>
+<li>It hits the specimen suddenly.</li>
+<li>The energy lost by the pendulum is the energy absorbed, read on a dial.</li>
+</ol>
+<h4>Charpy and Izod</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Charpy</th>
+<th>Izod</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Specimen</td><td data-l="Charpy">simply supported, horizontal</td><td data-l="Izod">vertical cantilever</td></tr>
+<tr><td data-l="">Hit</td><td data-l="Charpy">opposite the notch</td><td data-l="Izod">on the notched side</td></tr>
+<tr><td data-l="">Bar length</td><td data-l="Charpy">55 mm (10 mm x 10 mm)</td><td data-l="Izod">75 mm (10 mm x 10 mm)</td></tr>
+</tbody>
+</table></div>
+<p>Results depend on temperature, notch geometry, specimen size and procedure.</p>
+<p><strong>Exam-ready conclusion:</strong> Charpy and Izod measure the energy absorbed in fracture of a notched bar; compare values only under the same standard.</p>
+<p>Read more: <a href="Unit-4_Notes.html#k">Unit 4 notes, topic K</a>.</p></div></details>
+</section>
+
+</div><div class="sub"><h3 id="t-hardness-and-impact-testing-m8">8 marks</h3>
+<section class="q" id="PYQ-P12-4b">
+<div class="qhead"><span class="id">PYQ-P12-4b</span><span class="mk">8 marks</span><span class="src">Asked 3 times: Dec 2025 UE24ME231A Q4.b (8m); Jul 2025 UE20ME201 Q5.b (10m); May 2024 UE20ME201 Q5.b (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P12-4b.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.b as printed in the Dec 2025 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><h4>Definition</h4>
+<p>Hardness is the ability of a material to withstand indentation or scratches. Macro hardness (Brinell, Rockwell) uses more than 1 kg; micro hardness (Knoop) uses less than 1 kg for thin parts and plated surfaces.</p>
+<h4>Tests compared</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Brinell</th>
+<th>Rockwell</th>
+<th>Vickers</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Indenter</td><td data-l="Brinell">steel ball 1 to 10 mm</td><td data-l="Rockwell">ball (B) or 120 degree diamond cone (C)</td><td data-l="Vickers">diamond pyramid, 136 degrees</td></tr>
+<tr><td data-l="">Load</td><td data-l="Brinell">chosen load, held 10 to 15 s</td><td data-l="Rockwell">minor then major load</td><td data-l="Vickers">load P in kgf</td></tr>
+<tr><td data-l="">Reading</td><td data-l="Brinell">impression diameter, formula</td><td data-l="Rockwell">scale reading, no formula</td><td data-l="Vickers">mean diagonal, formula</td></tr>
+<tr><td data-l="">Suited to</td><td data-l="Brinell">less hard, bulk material</td><td data-l="Rockwell">B: low and medium carbon steels; C: harder material</td><td data-l="Vickers">very hard material; small regions</td></tr>
+</tbody>
+</table></div>
+<h4>Formulas</h4>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mi>H</mi><mi>N</mi><mo>=</mo><mfrac><mi>P</mi><mrow><mfrac><mrow><mi>π</mi><mi>D</mi></mrow><mn>2</mn></mfrac><mrow><mo fence="true">[</mo><mi>D</mi><mo>−</mo><msqrt><mrow><msup><mi>D</mi><mn>2</mn></msup><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup></mrow></msqrt><mo fence="true">]</mo></mrow></mrow></mfrac><mspace width="2em"/><mi>V</mi><mi>H</mi><mi>N</mi><mo>=</mo><mfrac><mrow><mn>1.854</mn><mtext> </mtext><mi>P</mi></mrow><msup><mi>d</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">BHN=\dfrac{P}{\dfrac{\pi D}{2}\left[D-\sqrt{D^2-d^2}\right]}\qquad VHN=\dfrac{1.854\,P}{d^2}</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>B</mi><mi>H</mi><mi>N</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mi>P</mi><mrow><mfrac><mrow><mi>π</mi><mi>D</mi></mrow><mn>2</mn></mfrac><mo stretchy="false">[</mo><mi>D</mi><mo>−</mo><msqrt><mrow><msup><mi>D</mi><mn>2</mn></msup><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup></mrow></msqrt><mo stretchy="false">]</mo></mrow></mfrac></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>V</mi><mi>H</mi><mi>N</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mn>1.854</mn><mtext> </mtext><mi>P</mi></mrow><msup><mi>d</mi><mn>2</mn></msup></mfrac></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}BHN&amp;=\dfrac{P}{\dfrac{\pi D}{2}[D-\sqrt{D^2-d^2}]}  \\  VHN&amp;=\dfrac{1.854\,P}{d^2}\end{aligned}</annotation></semantics></math></span></span></p>
+<p>P in kgf; D, d in mm. Rockwell has no formula.</p>
+<p><strong>Exam-ready conclusion:</strong> Brinell and Vickers give a number from the impression size; Rockwell reads it directly from the scale.</p>
+<p>Hardness is the ability of a material to withstand indentation or scratches. Brinell and Rockwell are macro hardness tests; the load is more than 1 kg. Vickers is also a standard indentation test.</p>
+<p>The full details of each test are in <a href="Unit-4_Notes.html#j">Notes J</a> and <a href="Unit-4_Formulas-and-Methods.html#m8">Method 8</a>. The comparison table below is built from those sections.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Brinell</th>
+<th>Rockwell</th>
+<th>Vickers</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Indenter</td><td data-l="Brinell">steel ball, 1 to 10 mm diameter</td><td data-l="Rockwell">steel ball (B scale) or diamond cone, 120 degrees (C scale)</td><td data-l="Vickers">square-based diamond pyramid, 136 degrees between opposite faces</td></tr>
+<tr><td data-l="">Load</td><td data-l="Brinell">a chosen load set with the load selector, held 10 to 15 s for iron and steel</td><td data-l="Rockwell">a minor load first (seats the indenter, reference depth), then a major load</td><td data-l="Vickers">load P in kgf, applied to the diamond pyramid</td></tr>
+<tr><td data-l="">What is measured</td><td data-l="Brinell">diameter of the impression, with a microscope</td><td data-l="Rockwell">penetration, read directly from the scale</td><td data-l="Vickers">diagonals of the impression, mean diagonal d</td></tr>
+<tr><td data-l="">Formula</td><td data-l="Brinell"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>H</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">BHN</annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mi>P</mi><mrow><mfrac><mrow><mi>π</mi><mi>D</mi></mrow><mn>2</mn></mfrac><mrow><mo fence="true">[</mo><mi>D</mi><mo>−</mo><msqrt><mrow><msup><mi>D</mi><mn>2</mn></msup><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup></mrow></msqrt><mo fence="true">]</mo></mrow></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">=\dfrac{P}{\frac{\pi D}{2}\left[D-\sqrt{D^2-d^2}\right]}</annotation></semantics></math></span></td><td data-l="Rockwell">none; number read from the scale</td><td data-l="Vickers"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>H</mi><mi>N</mi><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>1.854</mn><mtext> </mtext><mi>P</mi></mrow><msup><mi>d</mi><mn>2</mn></msup></mfrac></mstyle></mrow><annotation encoding="application/x-tex">VHN=\dfrac{1.854\,P}{d^2}</annotation></semantics></math></span></td></tr>
+<tr><td data-l="">Suited to</td><td data-l="Brinell">less hard material, bulk; large impression averages a bigger region</td><td data-l="Rockwell">B scale: low and medium carbon steels; C scale: harder material such as cast iron</td><td data-l="Vickers">very hard material (diamond does not deform at high loads); small test regions</td></tr>
+</tbody>
+</table></div>
+<p>( to 7.3. The notes' comparison table is mis-aligned in extraction; the rows above follow the section texts and the slides.)</p>
+<p><strong>Diagram of the indenters.</strong> Brinell: ball pressed into the surface, circular impression of diameter d. Rockwell: ball or cone, depth measured. Vickers: pyramid, square impression with diagonals measured.</p>
+<p><strong>Conclusion.</strong> Brinell and Vickers give a number from a formula using the impression size; Rockwell gives the number directly from the scale. Same as assignment item 4. See <a href="Unit-4_Formulas-and-Methods.html#m8">Method 8</a> and <a href="Unit-4_Question-Bank-Solved.html#U4-Q59">Q59</a>.</p>
+<p>Read more: <a href="Unit-4_Notes.html#j">Unit 4 notes, topic J</a>.</p></div></details>
+</section>
+
+</div><div class="sub"><h3 id="t-hardness-and-impact-testing-m10">10 marks</h3>
+<section class="q" id="PYQ-P08-5b">
+<div class="qhead"><span class="id">PYQ-P08-5b</span><span class="mk">10 marks</span><span class="src">Asked once: May 2024 UE21ME231A Q5.b (10m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P08-5b.png" width="680" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.b as printed in the May 2024 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><p>Hardness is the ability of a material to withstand indentation or scratches. Brinell and Rockwell are macro hardness tests; the load is more than 1 kg. Vickers is also a standard indentation test.</p>
+<p>The full details of each test are in <a href="Unit-4_Notes.html#j">Notes J</a> and <a href="Unit-4_Formulas-and-Methods.html#m8">Method 8</a>. The comparison table below is built from those sections.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Brinell</th>
+<th>Rockwell</th>
+<th>Vickers</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Indenter</td><td data-l="Brinell">steel ball, 1 to 10 mm diameter</td><td data-l="Rockwell">steel ball (B scale) or diamond cone, 120 degrees (C scale)</td><td data-l="Vickers">square-based diamond pyramid, 136 degrees between opposite faces</td></tr>
+<tr><td data-l="">Load</td><td data-l="Brinell">a chosen load set with the load selector, held 10 to 15 s for iron and steel</td><td data-l="Rockwell">a minor load first (seats the indenter, reference depth), then a major load</td><td data-l="Vickers">load P in kgf, applied to the diamond pyramid</td></tr>
+<tr><td data-l="">What is measured</td><td data-l="Brinell">diameter of the impression, with a microscope</td><td data-l="Rockwell">penetration, read directly from the scale</td><td data-l="Vickers">diagonals of the impression, mean diagonal d</td></tr>
+<tr><td data-l="">Formula</td><td data-l="Brinell"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>H</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">BHN</annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mi>P</mi><mrow><mfrac><mrow><mi>π</mi><mi>D</mi></mrow><mn>2</mn></mfrac><mrow><mo fence="true">[</mo><mi>D</mi><mo>−</mo><msqrt><mrow><msup><mi>D</mi><mn>2</mn></msup><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup></mrow></msqrt><mo fence="true">]</mo></mrow></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">=\dfrac{P}{\frac{\pi D}{2}\left[D-\sqrt{D^2-d^2}\right]}</annotation></semantics></math></span></td><td data-l="Rockwell">none; number read from the scale</td><td data-l="Vickers"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>H</mi><mi>N</mi><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>1.854</mn><mtext> </mtext><mi>P</mi></mrow><msup><mi>d</mi><mn>2</mn></msup></mfrac></mstyle></mrow><annotation encoding="application/x-tex">VHN=\dfrac{1.854\,P}{d^2}</annotation></semantics></math></span></td></tr>
+<tr><td data-l="">Suited to</td><td data-l="Brinell">less hard material, bulk; large impression averages a bigger region</td><td data-l="Rockwell">B scale: low and medium carbon steels; C scale: harder material such as cast iron</td><td data-l="Vickers">very hard material (diamond does not deform at high loads); small test regions</td></tr>
+</tbody>
+</table></div>
+<p>( to 7.3. The notes' comparison table is mis-aligned in extraction; the rows above follow the section texts and the slides.)</p>
+<p><strong>Diagram of the indenters.</strong> Brinell: ball pressed into the surface, circular impression of diameter d. Rockwell: ball or cone, depth measured. Vickers: pyramid, square impression with diagonals measured.</p>
+<p><strong>Conclusion.</strong> Brinell and Vickers give a number from a formula using the impression size; Rockwell gives the number directly from the scale. Same as assignment item 4. See <a href="Unit-4_Formulas-and-Methods.html#m8">Method 8</a> and <a href="Unit-4_Question-Bank-Solved.html#U4-Q59">Q59</a>.</p>
+<p>Read more: <a href="Unit-4_Notes.html#j">Unit 4 notes, topic J</a>.</p></div></details>
+</section>
+
+</div></section><section class="sec"><h2 id="t-characterization-and-coatings">Characterization and coatings</h2>
+<div class="jump marks"><a href="#t-characterization-and-coatings-m8">8 marks (2)</a></div>
+
+<div class="sub"><h3 id="t-characterization-and-coatings-m8">8 marks</h3>
+<section class="q" id="PYQ-P12-4c">
+<div class="qhead"><span class="id">PYQ-P12-4c</span><span class="mk">8 marks</span><span class="src">Asked 2 times: Dec 2025 UE24ME231A Q4.c (8m); Dec 2024 UE23ME231A Q4.b (9m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P12-4c.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.c as printed in the Dec 2025 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><p>XRD studies crystalline materials by measuring the angles and intensities of diffracted X-rays.</p>
+<p><strong>Bragg's law</strong>:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>n</mi><mi>λ</mi><mo>=</mo><mn>2</mn><mi>d</mi><mi>sin</mi><mo rspace="0.17em">⁡</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">n\lambda=2d\sin\theta</annotation></semantics></math></span></p>
+<ul>
+<li>n: order of diffraction (an integer)</li>
+<li>lambda: wavelength of the X-rays</li>
+<li>d: spacing between crystal planes</li>
+<li>theta: angle of incidence, the Bragg angle</li>
+</ul>
+<p>When X-rays hit a crystal they are scattered by the electrons. At particular angles the scattered waves reinforce each other, giving intense diffracted beams. Measuring these angles gives the interplanar spacings, which tell about the atomic structure.</p>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X-ray source</td>
+<td>an X-ray tube with a metal target, usually copper, giving characteristic X-ray wavelengths</td>
+</tr>
+<tr>
+<td>Sample holder</td>
+<td>holds the sample in a fixed position; the stage can rotate so different planes diffract</td>
+</tr>
+<tr>
+<td>Detector</td>
+<td>at an angle to the beam; it moves around the sample and records the intensity of the diffracted X-rays</td>
+</tr>
+<tr>
+<td>Goniometer</td>
+<td>controls precisely the angles of the beam, the sample and the detector</td>
+</tr>
+</tbody>
+</table></div>
+<p>The diffraction pattern identifies crystalline phases and gives the interplanar spacing and information about the crystal structure.</p>
+<p><strong>Advantages:</strong> non-destructive; high accuracy; qualitative and quantitative analysis (it can identify phases and give their relative amounts); it can estimate crystallite size and lattice strain.</p>
+<p><strong>Disadvantages:</strong> the sample must be a fine powder or thin, which is not always possible; it is surface sensitive, so it may not represent bulk properties; it does not work well with amorphous materials, which give no clear pattern; X-rays have limited penetration, so very thick or dense materials cannot be probed well.</p>
+<p>Read more: <a href="Unit-4_Notes.html#l">Unit 4 notes, topic L</a>.</p></div></details>
+</section>
+
+<section class="q" id="PYQ-P09-4c">
+<div class="qhead"><span class="id">PYQ-P09-4c</span><span class="mk">8 marks</span><span class="src">Asked once: Dec 2024 UE23ME231A Q4.c (8m)</span></div>
+<div class="qtext"><p><img src="pyq-img/P09-4c.png" width="673" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.c as printed in the Dec 2024 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><ul>
+<li><strong>Vacuum chamber:</strong> keeps a high vacuum, which reduces contamination.</li>
+<li><strong>Target (source) material:</strong> for example titanium or chromium, in solid form. It is the source of the vapour.</li>
+<li><strong>Substrate holder:</strong> holds the part, and may rotate for an even coating.</li>
+<li><strong>Power supply:</strong> gives the energy (heat or plasma) to vaporize the target.</li>
+</ul>
+<ol>
+<li><strong>Vaporization:</strong> a high-energy source such as an electric arc, an electron beam or sputtering turns the target into vapour.</li>
+<li><strong>Transport:</strong> the vapour moves in a straight line in the vacuum toward the substrate.</li>
+<li><strong>Deposition:</strong> the atoms condense on the cooler substrate into a thin, uniform film. With a reactive gas, compounds form, such as titanium nitride (TiN) or chromium nitride (CrN).</li>
+</ol>
+<p>The notes name evaporation and sputtering as the common approaches.</p>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Advantages</th>
+<th>Disadvantages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>very hard and wear resistant</td>
+<td>expensive equipment, high-vacuum system</td>
+</tr>
+<tr>
+<td>thin (often microns) but durable; hardly changes the dimensions</td>
+<td>needs a vacuum, which limits the size of parts</td>
+</tr>
+<tr>
+<td>clean: no toxic by-products</td>
+<td>line-of-sight: complex shapes and hidden recesses coat poorly</td>
+</tr>
+<tr>
+<td>wide range of materials: metals, alloys, ceramics</td>
+<td>longer process time</td>
+</tr>
+<tr>
+<td>strong adhesion</td>
+<td>high energy consumption</td>
+</tr>
+</tbody>
+</table></div>
+<p>adds that many PVD processes run at lower substrate temperatures than conventional CVD.</p>
+<p>Read more: <a href="Unit-4_Notes.html#m">Unit 4 notes, topic M</a>.</p></div></details>
+</section></div></section></main><a class="fab" href="#top">Top &uarr;</a></body></html>

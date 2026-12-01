@@ -94,7 +94,7 @@ table.t-alt{display:none;width:auto;min-width:60%}
 .idxm>summary{list-style:none;cursor:pointer;white-space:nowrap;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--u);background:var(--u);color:#fff;font-weight:600}
 .idxm>summary::-webkit-details-marker{display:none}
 .idxm>summary::before{content:"\2630  Index"}
-.idxm[open]>summary::before{content:"¹5  Close"}
+.idxm[open]>summary::before{content:"\2715  Close"}
 .top .idxp a{border:0;background:none;white-space:normal;color:var(--fg);font-size:14px;padding:7px 8px}
 .top .idxp a:hover{background:var(--soft)}
 .top .idxp a.i2{border-top:1px solid var(--line);border-radius:0}
@@ -109,9 +109,34 @@ details.idxm>summary::before,details.idxm[open]>summary::before{width:auto;heigh
 @media (min-width:701px) and (max-width:1179px){:root{--navh:60px}}
 @media (max-width:700px){:root{--navh:86px;--h2h:42px}.lg{display:none}.sh{display:inline}.top{height:var(--navh);align-content:flex-start}.sec>h2{font-size:1.02em;padding:11px 0 6px}.sub>h3{font-size:.95em}}
 @media print{.idx,.idxm{display:none}body.has-idx{padding-left:0}.sec>h2,.sub>h3{position:static}}
-.exam{border:1px solid var(--u);border-left:5px solid var(--u);border-radius:10px;padding:10px 16px;margin:12px 0 18px;background:color-mix(in srgb,var(--u) 7%,transparent)}.exam>p:first-child{margin-top:0;color:var(--u);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.04em}.exam h4{margin:12px 0 4px}.fig{margin:14px auto;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:14px;color:var(--mut)}
-.fig svg text{fill:var(--fg)}
-/* reading layout modelled on a clean chat-style page: 16px/26px text, one idea per line, centred equations */
+.top{display:block;padding:0}
+.top .row1,.top .row2{display:flex;align-items:center;gap:6px;padding:7px 12px;overflow-x:auto;scrollbar-width:none}
+.top .row2{border-top:1px solid var(--line);background:var(--soft)}
+.top .row1{overflow:visible}
+.top .row2 a,.top .row2 .off{flex:0 0 auto}
+.idxm .idxp{left:8px;right:8px}
+.idx details.iu>summary,.idxp details.iu>summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:7px 8px;border-top:1px solid var(--line)}
+.idx a.on,.idxp a.on,.top .idxp a.on{background:var(--u);color:#fff}
+.idx b{margin-top:14px}
+.mrow .mlink{display:flex;justify-content:space-between;gap:10px}
+:root{--navh:98px}
+@media (min-width:701px){:root{--navh:98px}}
+@media (min-width:780px){
+ body.has-idx{padding-left:226px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:0;bottom:0;width:216px;overflow-y:auto;padding:4px 8px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (max-width:700px){:root{--navh:92px}.top{height:var(--navh)}.top .row1,.top .row2{padding:6px 8px;gap:4px}.top .row1 a,.top .row1 .off{padding:6px 8px}.top .idxm>summary{padding:6px 9px;font-size:13px}}
+@media print{body.has-idx{padding-left:0}.idx{display:none!important}}
+@media print{.top,.jump,.fab{display:none}body{font-size:12pt;background:#fff;color:#000}.q,.box{break-inside:avoid;box-shadow:none}details>summary{display:none}}
+.sbars{margin:10px 0 16px}
+.sbar{display:grid;grid-template-columns:minmax(0,17em) minmax(60px,1fr) 3.6em;gap:10px;align-items:center;margin:6px 0}
+.sbar .sl{line-height:1.3}.sbar .st{height:12px}
+.sbar .st i{display:block;height:100%;background:#3b6fd4;border-radius:0 4px 4px 0}
+.sbar .sv{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.sbar{grid-template-columns:1fr 3.6em;gap:3px 8px}.sbar .sl{grid-column:1/-1}}
+@media print{.sbar .st i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* reading layout shared with the other subjects: compact lines, one idea per line */
 body{font-size:16px;line-height:1.5}
 main{max-width:760px}
 p{margin:5px 0}
@@ -129,14 +154,63 @@ math[display=block]{margin:8px 0;padding:2px 0;white-space:nowrap}
 .box{margin:14px 0}
 table{margin:10px 0;line-height:1.45}
 th,td{padding:6px 10px}
-.fig{margin:14px auto}
 h2{margin:1.8em 0 .6em}
 h3{margin:1.2em 0 .4em}
+/* detailed index: question links under each heading */
+.qn{display:flex;flex-wrap:wrap;gap:4px;padding:3px 8px 8px 12px}
+.idx .qn a,.top .idxp .qn a,.toc .qn a{display:inline-block;font-size:11.5px;line-height:1.2;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--soft);color:var(--fg);text-decoration:none;white-space:nowrap}
+.idx .qn a:hover,.top .idxp .qn a:hover,.toc .qn a:hover{border-color:var(--u)}
+/* detailed home page */
+.units{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.units a{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:6px 10px;text-decoration:none;color:var(--fg);font-size:14px;background:var(--card)}
+.home.detail{display:block}
+.home.detail .card{margin:16px 0;scroll-margin-top:calc(var(--navh) + 8px)}
+.home.detail .card a.open{display:block;margin:10px 0 0;font-weight:650}
+.toc{margin:6px 0 4px}
+.toc>a{display:flex;justify-content:space-between;gap:8px;margin:0;padding:4px 8px;border:0;background:none;border-radius:6px;font-size:14px;line-height:1.35;text-decoration:none;color:var(--fg)}
+.toc>a.t2{font-weight:650;border-top:1px solid var(--line);border-radius:0;margin-top:4px;padding-top:7px}
+.toc>a.t3{padding-left:20px}
+.toc .n,.idx .n,.idxp .n{color:var(--mut);font-size:12px}
+@media (max-width:640px){body{font-size:16px}.q{padding:12px 12px}}
+.home.detail h3.bm{border:0;padding:0;margin:14px 0 4px;font-size:1em}
+.mrow{border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:2px 8px 4px}
+.home.detail .card .mrow a.mlink{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;padding:8px 2px 4px;border:0;background:none;text-decoration:none;color:var(--fg)}
+.mrow .toc{margin:0}
+.mrow .toc>summary{font-weight:500;font-size:13.5px;color:var(--mut)}
+.jump.marks a.on{background:var(--u);border-color:var(--u);color:#fff}
+/* headings wrap in full and scroll with the page; only the header stays pinned */
+.sec>h2,.sub>h3{position:static;height:auto;white-space:normal;overflow:visible;text-overflow:clip;box-shadow:none}
+.sub>h3{padding:0 0 0 10px}
+[id],.sec>h2[id],.sub>h3[id]{scroll-margin-top:calc(var(--navh) + 12px)}
+.top .row2 .sh,.top .row1 .sh{display:none}
+.idx b{margin-top:10px}
+.mw .katex,.ans .katex,.qtext .katex{max-width:100%}
+@media (max-width:900px){.top .row2 a,.top .row2 .off{padding:6px 8px;font-size:13px}}
+@media (max-width:700px){.top .row1 .lg,.top .row2 .lg{display:none}.top .row1 .sh,.top .row2 .sh{display:inline}
+ .top .row2 a,.top .row2 .off{flex:1 1 auto;text-align:center;padding:6px 3px;font-size:12.5px}.top .row2{gap:3px}
+ math[display=block]{font-size:.94em}.dm-n math[display=block]{font-size:.86em}.q{padding:12px 10px}
+ main .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;scrollbar-width:thin}
+ .dm-w .katex,.dm-n .katex,main .katex:has(math[display=block]){display:block}}
+@media (min-width:780px){body.has-idx .jump:not(.marks),body.has-idx .units{display:none}}
+@media (max-width:700px){.top:not(:has(.row2)){height:auto}:root:not(:has(.row2)){--navh:52px}}
+.fig{margin:14px 0;padding:10px 10px 6px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;font-family:system-ui,"Segoe UI",sans-serif}
+.fig figcaption{font-size:13.5px;color:var(--mut);text-align:center;margin-top:4px}
+@media (min-width:780px) and (max-width:900px){.dm-w{display:none}.dm-n{display:block}table.t-wide{display:none}table.t-alt{display:table}}
+table.t-wide.t10 th,table.t-wide.t10 td{padding:5px 4px;font-size:13px}
+table.t-wide.t10 math{font-size:1em}
+/* figures */
+.mrow .mlink{gap:10px}.mrow .mlink .n{white-space:nowrap}
+@media (max-width:420px){li>.katex,p>.katex,li>.mw>.katex,p>.mw>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
+.fig{margin:14px auto;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:14px;color:var(--mut)}
+.fig svg text{fill:var(--fg)}
+.fig{margin:24px auto}
+.exam{border:1px solid var(--u);border-left:5px solid var(--u);border-radius:10px;padding:10px 16px;margin:12px 0 18px;background:color-mix(in srgb,var(--u) 7%,transparent)}.exam>p:first-child{margin-top:0;color:var(--u);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.04em}.exam h4{margin:12px 0 4px}.fig{margin:14px auto;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:14px;color:var(--mut)}
+.fig svg text{fill:var(--fg)}
+.fig{margin:14px auto}
 .exam h4{margin:8px 0 2px}
-@media (max-width:640px){body{font-size:16px}.q{padding:14px 12px}}
-@media print{.top,.jump,.fab{display:none}body{font-size:12pt;background:#fff;color:#000}.q,.box{break-inside:avoid;box-shadow:none}details>summary{display:none}}
-:root{--u:#2f855a}</style></head><body id="top" class="has-idx"><nav class="top"><a href="index.html">Home</a><span class="off" title="Not built yet"><span class="lg">Unit </span><span class="sh">U</span>1</span><span class="off" title="Not built yet"><span class="lg">Unit </span><span class="sh">U</span>2</span><a href="Unit-3_Concepts.html" class="on"><span class="lg">Unit </span><span class="sh">U</span>3</a><a href="Unit-4_Concepts.html"><span class="lg">Unit </span><span class="sh">U</span>4</a><span class="sep"></span><a href="Unit-3_Concepts.html"><span class="lg">Concepts</span><span class="sh">Concepts</span></a><a href="Unit-3_Formulas-and-Methods.html"><span class="lg">Formulas</span><span class="sh">Formulas</span></a><a href="Unit-3_Question-Bank-Solved.html" class="on"><span class="lg">Question Bank</span><span class="sh">QB</span></a><details class="idxm"><summary></summary><div class="idxp"><b>On this page</b><a class="i2" href="#easy1">Group Easy: Q1 to Q10<span class="n">10</span></a><a class="i2" href="#easy2">Group Easy: Q11 to Q20<span class="n">10</span></a><a class="i2" href="#easy3">Group Easy: Q21 to Q30<span class="n">10</span></a><a class="i2" href="#easy4">Group Easy: Q31 to Q40<span class="n">10</span></a><a class="i2" href="#easy5">Group Easy: Q41 to Q50<span class="n">10</span></a><a class="i2" href="#easy6">Group Easy: Q51 to Q60<span class="n">10</span></a><a class="i2" href="#med1">Group Medium: Q61 to Q66<span class="n">6</span></a><a class="i2" href="#med2">Group Medium: Q67 to Q72<span class="n">6</span></a><a class="i2" href="#med3">Group Medium: Q73 to Q78<span class="n">6</span></a><a class="i2" href="#med4">Group Medium: Q79 to Q84<span class="n">6</span></a><a class="i2" href="#med5">Group Medium: Q85 to Q90<span class="n">6</span></a><a class="i2" href="#med6">Group Medium: Q91 to Q96<span class="n">6</span></a><a class="i2" href="#tough1">Group Tough: Q97 to Q100<span class="n">4</span></a><a class="i2" href="#tough2">Group Tough: Q101 to Q104<span class="n">4</span></a><a class="i2" href="#tough3">Group Tough: Q105 to Q108<span class="n">4</span></a><a class="i2" href="#tough4">Group Tough: Q109 to Q112<span class="n">4</span></a><a class="i2" href="#tough5">Group Tough: Q113 to Q116<span class="n">4</span></a><a class="i2" href="#tough6">Group Tough: Q117 to Q120<span class="n">4</span></a><a class="i2" href="#qa">Q and A model answers (linked, solved once)<span class="n">6</span></a><a class="i2" href="#assign">Assignment questions (solved)<span class="n">6</span></a></div></details></nav><aside class="idx"><b>On this page</b><a class="i2" href="#easy1">Group Easy: Q1 to Q10<span class="n">10</span></a><a class="i2" href="#easy2">Group Easy: Q11 to Q20<span class="n">10</span></a><a class="i2" href="#easy3">Group Easy: Q21 to Q30<span class="n">10</span></a><a class="i2" href="#easy4">Group Easy: Q31 to Q40<span class="n">10</span></a><a class="i2" href="#easy5">Group Easy: Q41 to Q50<span class="n">10</span></a><a class="i2" href="#easy6">Group Easy: Q51 to Q60<span class="n">10</span></a><a class="i2" href="#med1">Group Medium: Q61 to Q66<span class="n">6</span></a><a class="i2" href="#med2">Group Medium: Q67 to Q72<span class="n">6</span></a><a class="i2" href="#med3">Group Medium: Q73 to Q78<span class="n">6</span></a><a class="i2" href="#med4">Group Medium: Q79 to Q84<span class="n">6</span></a><a class="i2" href="#med5">Group Medium: Q85 to Q90<span class="n">6</span></a><a class="i2" href="#med6">Group Medium: Q91 to Q96<span class="n">6</span></a><a class="i2" href="#tough1">Group Tough: Q97 to Q100<span class="n">4</span></a><a class="i2" href="#tough2">Group Tough: Q101 to Q104<span class="n">4</span></a><a class="i2" href="#tough3">Group Tough: Q105 to Q108<span class="n">4</span></a><a class="i2" href="#tough4">Group Tough: Q109 to Q112<span class="n">4</span></a><a class="i2" href="#tough5">Group Tough: Q113 to Q116<span class="n">4</span></a><a class="i2" href="#tough6">Group Tough: Q117 to Q120<span class="n">4</span></a><a class="i2" href="#qa">Q and A model answers (linked, solved once)<span class="n">6</span></a><a class="i2" href="#assign">Assignment questions (solved)<span class="n">6</span></a></aside><main><h1>Unit 3: Phase Diagrams, Heat Treatment and Structure-Property Correlation - Question Bank Solved</h1><p>Material Science and Metallurgy (UE25ME231A)</p><div class="jump"><a href="#easy1">Group Easy: Q1 to Q10</a><a href="#easy2">Group Easy: Q11 to Q20</a><a href="#easy3">Group Easy: Q21 to Q30</a><a href="#easy4">Group Easy: Q31 to Q40</a><a href="#easy5">Group Easy: Q41 to Q50</a><a href="#easy6">Group Easy: Q51 to Q60</a><a href="#med1">Group Medium: Q61 to Q66</a><a href="#med2">Group Medium: Q67 to Q72</a><a href="#med3">Group Medium: Q73 to Q78</a><a href="#med4">Group Medium: Q79 to Q84</a><a href="#med5">Group Medium: Q85 to Q90</a><a href="#med6">Group Medium: Q91 to Q96</a><a href="#tough1">Group Tough: Q97 to Q100</a><a href="#tough2">Group Tough: Q101 to Q104</a><a href="#tough3">Group Tough: Q105 to Q108</a><a href="#tough4">Group Tough: Q109 to Q112</a><a href="#tough5">Group Tough: Q113 to Q116</a><a href="#tough6">Group Tough: Q117 to Q120</a><a href="#qa">Q and A model answers (linked, solved once)</a><a href="#assign">Assignment questions (solved)</a></div><p>This page solves the Unit 3 question bank (Phase diagrams, heat treatment and structure-property correlation), 120 questions: Easy 1 to 60, Medium 61 to 96, Tough 97 to 120. Each question is solved once. Repeats in the Q and A and the assignments are linked at the end of the page.</p>
-<p>Facts come from the course notes (N) and class slides (C1 to C9). Page references are on the Concepts page.</p>
+:root{--u:#2f855a}:root{--u:#2f855a}</style></head><body id="top" class="has-idx"><nav class="top"><div class="row1"><a href="index.html">Home</a><a href="Unit-1_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>1</a><a href="Unit-2_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>2</a><a href="Unit-3_Notes.html" class="on"><span class="lg">Unit </span><span class="sh">U</span>3</a><a href="Unit-4_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>4</a><a href="PYQ_Home.html">PYQ</a><details class="idxm"><summary></summary><div class="idxp"><b>On this page</b><a class="i2" href="#easy1">Group Easy: Q1 to Q10<span class="n">10</span></a><a class="i2" href="#easy2">Group Easy: Q11 to Q20<span class="n">10</span></a><a class="i2" href="#easy3">Group Easy: Q21 to Q30<span class="n">10</span></a><a class="i2" href="#easy4">Group Easy: Q31 to Q40<span class="n">10</span></a><a class="i2" href="#easy5">Group Easy: Q41 to Q50<span class="n">10</span></a><a class="i2" href="#easy6">Group Easy: Q51 to Q60<span class="n">10</span></a><a class="i2" href="#med1">Group Medium: Q61 to Q66<span class="n">6</span></a><a class="i2" href="#med2">Group Medium: Q67 to Q72<span class="n">6</span></a><a class="i2" href="#med3">Group Medium: Q73 to Q78<span class="n">6</span></a><a class="i2" href="#med4">Group Medium: Q79 to Q84<span class="n">6</span></a><a class="i2" href="#med5">Group Medium: Q85 to Q90<span class="n">6</span></a><a class="i2" href="#med6">Group Medium: Q91 to Q96<span class="n">6</span></a><a class="i2" href="#tough1">Group Tough: Q97 to Q100<span class="n">4</span></a><a class="i2" href="#tough2">Group Tough: Q101 to Q104<span class="n">4</span></a><a class="i2" href="#tough3">Group Tough: Q105 to Q108<span class="n">4</span></a><a class="i2" href="#tough4">Group Tough: Q109 to Q112<span class="n">4</span></a><a class="i2" href="#tough5">Group Tough: Q113 to Q116<span class="n">4</span></a><a class="i2" href="#tough6">Group Tough: Q117 to Q120<span class="n">4</span></a><a class="i2" href="#qa">Q and A model answers (linked, solved once)<span class="n">6</span></a><a class="i2" href="#assign">Assignment questions (solved)<span class="n">6</span></a></div></details></div><div class="row2"><a href="Unit-3_Notes.html">Notes</a><a href="Unit-3_Formulas-and-Methods.html"><span class="lg">Formula Sheet</span><span class="sh">Formulas</span></a><a href="Unit-3_Question-Bank-Solved.html" class="on"><span class="lg">Question Bank</span><span class="sh">QB</span></a><a href="PYQ_Unit-3.html">PYQs</a><span class="off">Derivations</span><span class="off"><span class="lg">Marks-wise</span><span class="sh">Marks</span></span></div></nav><aside class="idx"><b>On this page</b><a class="i2" href="#easy1">Group Easy: Q1 to Q10<span class="n">10</span></a><a class="i2" href="#easy2">Group Easy: Q11 to Q20<span class="n">10</span></a><a class="i2" href="#easy3">Group Easy: Q21 to Q30<span class="n">10</span></a><a class="i2" href="#easy4">Group Easy: Q31 to Q40<span class="n">10</span></a><a class="i2" href="#easy5">Group Easy: Q41 to Q50<span class="n">10</span></a><a class="i2" href="#easy6">Group Easy: Q51 to Q60<span class="n">10</span></a><a class="i2" href="#med1">Group Medium: Q61 to Q66<span class="n">6</span></a><a class="i2" href="#med2">Group Medium: Q67 to Q72<span class="n">6</span></a><a class="i2" href="#med3">Group Medium: Q73 to Q78<span class="n">6</span></a><a class="i2" href="#med4">Group Medium: Q79 to Q84<span class="n">6</span></a><a class="i2" href="#med5">Group Medium: Q85 to Q90<span class="n">6</span></a><a class="i2" href="#med6">Group Medium: Q91 to Q96<span class="n">6</span></a><a class="i2" href="#tough1">Group Tough: Q97 to Q100<span class="n">4</span></a><a class="i2" href="#tough2">Group Tough: Q101 to Q104<span class="n">4</span></a><a class="i2" href="#tough3">Group Tough: Q105 to Q108<span class="n">4</span></a><a class="i2" href="#tough4">Group Tough: Q109 to Q112<span class="n">4</span></a><a class="i2" href="#tough5">Group Tough: Q113 to Q116<span class="n">4</span></a><a class="i2" href="#tough6">Group Tough: Q117 to Q120<span class="n">4</span></a><a class="i2" href="#qa">Q and A model answers (linked, solved once)<span class="n">6</span></a><a class="i2" href="#assign">Assignment questions (solved)<span class="n">6</span></a></aside><main><h1>Unit 3: Phase Diagrams, Heat Treatment and Structure-Property Correlation - Question Bank Solved</h1><p>Material Science and Metallurgy (UE25ME231A)</p><div class="jump"><a href="#easy1">Group Easy: Q1 to Q10</a><a href="#easy2">Group Easy: Q11 to Q20</a><a href="#easy3">Group Easy: Q21 to Q30</a><a href="#easy4">Group Easy: Q31 to Q40</a><a href="#easy5">Group Easy: Q41 to Q50</a><a href="#easy6">Group Easy: Q51 to Q60</a><a href="#med1">Group Medium: Q61 to Q66</a><a href="#med2">Group Medium: Q67 to Q72</a><a href="#med3">Group Medium: Q73 to Q78</a><a href="#med4">Group Medium: Q79 to Q84</a><a href="#med5">Group Medium: Q85 to Q90</a><a href="#med6">Group Medium: Q91 to Q96</a><a href="#tough1">Group Tough: Q97 to Q100</a><a href="#tough2">Group Tough: Q101 to Q104</a><a href="#tough3">Group Tough: Q105 to Q108</a><a href="#tough4">Group Tough: Q109 to Q112</a><a href="#tough5">Group Tough: Q113 to Q116</a><a href="#tough6">Group Tough: Q117 to Q120</a><a href="#qa">Q and A model answers (linked, solved once)</a><a href="#assign">Assignment questions (solved)</a></div><p>This page solves the Unit 3 question bank (Phase diagrams, heat treatment and structure-property correlation), 120 questions: Easy 1 to 60, Medium 61 to 96, Tough 97 to 120. Each question is solved once. Repeats in the Q and A and the assignments are linked at the end of the page.</p>
+<p>Facts come from the course notes (N) and class slides (C1 to C9). Page references are on the Notes page.</p>
 <section class="sec"><h2 id="easy1">Group Easy: Q1 to Q10</h2>
 <section class="q" id="U3-Q1">
 <div class="qhead"><span class="id">U3-Q1</span><span class="src">Q1 | Easy | Solid solution</span></div>
@@ -184,8 +258,7 @@ h3{margin:1.2em 0 .4em}
 <text x="0" y="205" fill="currentColor" stroke="none">small solute fits in the gaps</text></g>
 <g font-size="11" stroke="none" fill="currentColor"><circle cx="455" cy="222" r="5" fill="#5b7fa8"/><text x="465" y="226">solvent (base metal)</text><circle cx="555" cy="222" r="5" fill="#c0392b"/><text x="565" y="226">solute</text></g>
 </svg><figcaption>Substitutional (disordered and ordered) and interstitial solid solutions.</figcaption></figure>
-
-<p><strong>Conclusion.</strong> Substitutional needs similar size. Interstitial needs a small solute. See <a href="Unit-3_Concepts.html#a3">Concepts A3 to A6</a>.</p></div></details>
+<p><strong>Conclusion.</strong> Substitutional needs similar size. Interstitial needs a small solute. See <a href="Unit-3_Notes.html#a3">Notes A3 to A6</a>.</p></div></details>
 </section>
 
 <section class="q" id="U3-Q3">
@@ -231,14 +304,14 @@ h3{margin:1.2em 0 .4em}
 <li>Electronegativity: a large difference makes electrons transfer and forms compounds (NaCl).</li>
 </ul>
 <p><strong>Example.</strong> Cu and Ni: similar size, both FCC, and they dissolve completely.</p>
-<p>This is also Q&amp;A answer 1 and assignment item 1. See <a href="Unit-3_Concepts.html#b">Concepts B</a>.</p></div></details>
+<p>This is also Q&amp;A answer 1 and assignment item 1. See <a href="Unit-3_Notes.html#b">Notes B</a>.</p></div></details>
 </section>
 
 <section class="q" id="U3-Q7">
 <div class="qhead"><span class="id">U3-Q7</span><span class="src">Q7 | Easy | Size factor</span></div>
 <div class="qtext"><p>Explain the size-factor criterion of the Hume-Rothery rules and its importance in solid-solution formation.</p></div>
 <details open><summary>Solution</summary><div class="ans"><p><strong>Rule.</strong> The atomic radii of solute and solvent should differ by no more than about 15 % for extensive substitutional solubility (Q&amp;A).</p>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mtext> size difference</mtext><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>u</mi><mi>t</mi><mi>e</mi></mrow></msub><mo>−</mo><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\ \text{size difference}=\dfrac{r_{solute}-r_{solvent}}{r_{solvent}}\times100</annotation></semantics></math></span></p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mtext> size difference</mtext><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>u</mi><mi>t</mi><mi>e</mi></mrow></msub><mo>−</mo><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\ \text{size difference}=\dfrac{r_{solute}-r_{solvent}}{r_{solvent}}\times100</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mi mathvariant="normal">%</mi><mtext> </mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mtext>size difference</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>u</mi><mi>t</mi><mi>e</mi></mrow></msub><mo>−</mo><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mfrac><mo>×</mo><mn>100</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}&amp;\%\  \\ &amp; \text{size difference} \\ &amp;=\dfrac{r_{solute}-r_{solvent}}{r_{solvent}}\times100\end{aligned}</annotation></semantics></math></span></span></p>
 <p><strong>Importance.</strong> A larger difference distorts the lattice, so the strain energy becomes too high and solubility is limited.</p></div></details>
 </section>
 
@@ -265,7 +338,7 @@ h3{margin:1.2em 0 .4em}
 <details open><summary>Solution</summary><div class="ans"><p><strong>Definition.</strong> The solubility limit is the largest solute concentration that still gives a single-phase solution at a given temperature.</p>
 <p><strong>Significance.</strong> Beyond the limit a second phase appears, so the phases present change.</p>
 <p><strong>Example.</strong> Sugar in water at 20 deg C: limit 64 wt% sugar. Below it, one phase (syrup). Above it, two phases: saturated syrup and solid sugar.</p>
-<p>This is also Q&amp;A answer 2. See <a href="Unit-3_Concepts.html#c2">Concepts C2</a>.</p></div></details>
+<p>This is also Q&amp;A answer 2. See <a href="Unit-3_Notes.html#c2">Notes C2</a>.</p></div></details>
 </section>
 
 </section><section class="sec"><h2 id="easy2">Group Easy: Q11 to Q20</h2>
@@ -304,7 +377,7 @@ h3{margin:1.2em 0 .4em}
 <div class="qhead"><span class="id">U3-Q14</span><span class="src">Q14 | Easy | No rate information</span></div>
 <div class="qtext"><p>Explain why an equilibrium phase diagram does not provide information about the rate of phase transformation.</p></div>
 <details open><summary>Solution</summary><div class="ans"><p>An equilibrium diagram describes the state reached after very slow cooling, when the system has had unlimited time. It gives which phases are stable, not how long they take to form.</p>
-<p>Time does not appear on the diagram. With fast cooling, phases appear that the diagram does not show. That gap is filled by TTT diagrams (see <a href="Unit-3_Concepts.html#k">Concepts K</a>).</p></div></details>
+<p>Time does not appear on the diagram. With fast cooling, phases appear that the diagram does not show. That gap is filled by TTT diagrams (see <a href="Unit-3_Notes.html#k">Notes K</a>).</p></div></details>
 </section>
 
 <section class="q" id="U3-Q15">
@@ -328,7 +401,6 @@ h3{margin:1.2em 0 .4em}
 <line x1="400" y1="256" x2="400" y2="264"/>
 <text x="64" y="250" fill="currentColor" stroke="none" font-size="11">schematic, not to scale</text>
 </svg><figcaption>Pressure-temperature diagram of water (schematic).</figcaption></figure>
-
 <p><strong>Explanation.</strong> The plane has three regions: solid (ice), liquid and vapour. Lines between regions are where two phases coexist. The three lines meet at the triple point, where all three phases coexist.</p>
 <p><strong>Conclusion.</strong> Pressure and temperature fix the phase of the pure substance.</p></div></details>
 </section>
@@ -348,7 +420,7 @@ h3{margin:1.2em 0 .4em}
 <li><strong>Solidus:</strong> at and below this line the alloy is fully solid. Above it, melting has begun.</li>
 </ul>
 <p>Between the two lines the alloy is a mixture of liquid and solid. So an alloy freezes over a range of temperature, unlike a pure metal, which freezes at one temperature. Example melting points on the slide: Cu 1085 deg C, Ni 1453 deg C (C2).</p>
-<p>See <a href="Unit-3_Concepts.html#d3">Concepts D3</a>. This is also part of assignment item 2.</p></div></details>
+<p>See <a href="Unit-3_Notes.html#d3">Notes D3</a>. This is also part of assignment item 2.</p></div></details>
 </section>
 
 <section class="q" id="U3-Q18">
@@ -384,8 +456,7 @@ h3{margin:1.2em 0 .4em}
 <text x="52" y="288" fill="currentColor" stroke="none">20</text><text x="508" y="288" fill="currentColor" stroke="none">50</text>
 <text x="62" y="16" fill="currentColor" stroke="none" font-size="11">Cu-Ni, window 20 to 50 wt% Ni (schematic; 32, 35, 43 and points A, B from the slides)</text>
 </svg><figcaption>Part of the Cu-Ni diagram: liquid, alpha + L, alpha, with the liquidus and solidus.</figcaption></figure>
-
-<p>See <a href="Unit-3_Concepts.html#d">Concepts D</a>.</p></div></details>
+<p>See <a href="Unit-3_Notes.html#d">Notes D</a>.</p></div></details>
 </section>
 
 <section class="q" id="U3-Q19">
@@ -466,7 +537,6 @@ h3{margin:1.2em 0 .4em}
 <text x="52" y="288" fill="currentColor" stroke="none">20</text><text x="508" y="288" fill="currentColor" stroke="none">50</text>
 <text x="62" y="16" fill="currentColor" stroke="none" font-size="11">Cu-Ni, window 20 to 50 wt% Ni (schematic; 32, 35, 43 and points A, B from the slides)</text>
 </svg><figcaption>Tie line at 1250 deg C for a 35 wt% Ni alloy (C_L = 32, C_alpha = 43).</figcaption></figure>
-
 <p>This is also part of assignment item 2.</p></div></details>
 </section>
 
@@ -474,7 +544,7 @@ h3{margin:1.2em 0 .4em}
 <div class="qhead"><span class="id">U3-Q23</span><span class="src">Q23 | Easy | Lever rule principle</span></div>
 <div class="qtext"><p>Explain the principle of the lever rule and its importance in determining phase fractions.</p></div>
 <details open><summary>Solution</summary><div class="ans"><p><strong>Principle.</strong> On the tie line, the fraction of one phase is the length of the arm from C0 to the boundary of the other phase, divided by the whole tie line. The amount of a phase is the lever arm on the opposite side.</p>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mi>L</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mn>0</mn></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac><mspace width="2em"/><msub><mi>W</mi><mi>α</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">W_L=\dfrac{C_\alpha-C_0}{C_\alpha-C_L}\qquad W_\alpha=\dfrac{C_0-C_L}{C_\alpha-C_L}</annotation></semantics></math></span></p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mi>L</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mn>0</mn></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac><mspace width="2em"/><msub><mi>W</mi><mi>α</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">W_L=\dfrac{C_\alpha-C_0}{C_\alpha-C_L}\qquad W_\alpha=\dfrac{C_0-C_L}{C_\alpha-C_L}</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>W</mi><mi>L</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mn>0</mn></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>W</mi><mi>α</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}W_L&amp;=\dfrac{C_\alpha-C_0}{C_\alpha-C_L}  \\  W_\alpha&amp;=\dfrac{C_0-C_L}{C_\alpha-C_L}\end{aligned}</annotation></semantics></math></span></span></p>
 <p>The fractions add to 1. Multiply by 100 for percent, or by the total mass for the mass of each phase.</p>
 <p><strong>Importance.</strong> It is the only way the diagram gives the amount of each phase.</p>
 <p><strong>Example:</strong> 35 wt% Ni at 1250 deg C: W_L = 8/11 = 0.727 and W_alpha = 3/11 = 0.273.</p></div></details>
@@ -720,7 +790,6 @@ h3{margin:1.2em 0 .4em}
 <text x="20" y="268" fill="currentColor" stroke="none" font-size="11">outer ring: chill zone | middle ring: columnar zone | centre: equiaxed zone</text>
 <text x="20" y="284" fill="currentColor" stroke="none" font-size="11">Schematic cross-section; the mould wall is at the outer edge.</text>
 </svg><figcaption>Schematic cast structure: chill, columnar and equiaxed zones.</figcaption></figure>
-
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -735,7 +804,7 @@ h3{margin:1.2em 0 .4em}
 <tr><td data-l="Zone">Equiaxed</td><td data-l="Where">centre</td><td data-l="Why it forms">free-floating nuclei or broken dendrite pieces freeze in random orientations</td></tr>
 </tbody>
 </table></div>
-<p>See <a href="Unit-3_Concepts.html#g3">Concepts G</a>.</p></div></details>
+<p>See <a href="Unit-3_Notes.html#g3">Notes G</a>.</p></div></details>
 </section>
 
 <section class="q" id="U3-Q34">
@@ -804,9 +873,8 @@ h3{margin:1.2em 0 .4em}
 <text x="230" y="326" fill="currentColor" stroke="none">Composition (wt% C)</text>
 <text x="4" y="22" fill="currentColor" stroke="none" font-size="10">Temperature (deg C). Simplified; only the temperatures and compositions marked are.</text>
 </svg><figcaption>Simplified Fe-Fe3C diagram with the temperatures and compositions marked.</figcaption></figure>
-
 <p><strong>Importance.</strong> Steels and cast irons are iron-carbon alloys. The diagram shows which alloys form, which heat-treatment temperatures to use, and how the properties can change.</p>
-<p>See <a href="Unit-3_Concepts.html#h">Concepts H</a>.</p></div></details>
+<p>See <a href="Unit-3_Notes.html#h">Notes H</a>.</p></div></details>
 </section>
 
 <section class="q" id="U3-Q37">
@@ -873,10 +941,10 @@ h3{margin:1.2em 0 .4em}
 <div class="qhead"><span class="id">U3-Q42</span><span class="src">Q42 | Easy | Pearlite</span></div>
 <div class="qtext"><p>Explain the formation, composition, and structure of pearlite in the iron-carbon system.</p></div>
 <details open><summary>Solution</summary><div class="ans"><p><strong>Formation.</strong> Pearlite forms at 727 deg C by the eutectoid decomposition of austenite. The austenite wants to become BCC ferrite, which holds only about 0.022 wt% C. The extra carbon forms cementite, and carbon diffuses between the two.</p>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>γ</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.76</mn><mo stretchy="false">)</mo><mtext> </mtext><mo>⟶</mo><mtext> </mtext><mi>α</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.022</mn><mo stretchy="false">)</mo><mo>+</mo><mrow><mi mathvariant="normal">F</mi><msub><mi mathvariant="normal">e</mi><mn>3</mn></msub><mi mathvariant="normal">C</mi></mrow><mtext> </mtext><mo stretchy="false">(</mo><mn>6.67</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\gamma\ (0.76)\ \longrightarrow\ \alpha\ (0.022)+\mathrm{Fe_3C}\ (6.67)</annotation></semantics></math></span></p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>γ</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.76</mn><mo stretchy="false">)</mo><mtext> </mtext><mo>⟶</mo><mtext> </mtext><mi>α</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.022</mn><mo stretchy="false">)</mo><mo>+</mo><mrow><mi mathvariant="normal">F</mi><msub><mi mathvariant="normal">e</mi><mn>3</mn></msub><mi mathvariant="normal">C</mi></mrow><mtext> </mtext><mo stretchy="false">(</mo><mn>6.67</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\gamma\ (0.76)\ \longrightarrow\ \alpha\ (0.022)+\mathrm{Fe_3C}\ (6.67)</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>γ</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.76</mn><mo stretchy="false">)</mo><mtext> </mtext></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>⟶</mo><mtext> </mtext><mi>α</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.022</mn><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mspace width="1em"/><mo>+</mo><mrow><mi mathvariant="normal">F</mi><msub><mi mathvariant="normal">e</mi><mn>3</mn></msub><mi mathvariant="normal">C</mi></mrow><mtext> </mtext><mo stretchy="false">(</mo><mn>6.67</mn><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}\gamma\ (0.76)\ &amp;\longrightarrow\ \alpha\ (0.022)  \\  &amp;\quad +\mathrm{Fe_3C}\ (6.67)\end{aligned}</annotation></semantics></math></span></span></p>
 <p><strong>Composition.</strong> 0.76 wt% C overall.</p>
 <p><strong>Structure.</strong> A fine mixture of ferrite and cementite in alternate plates (lamellae). Under a microscope it looks like mother-of-pearl, hence the name. It grows from the grain boundary into the unreacted austenite grain.</p>
-<p>Also part of assignment item 3. See <a href="Unit-3_Concepts.html#j3">Concepts J3 to J4</a>.</p></div></details>
+<p>Also part of assignment item 3. See <a href="Unit-3_Notes.html#j3">Notes J3 to J4</a>.</p></div></details>
 </section>
 
 <section class="q" id="U3-Q43">
@@ -952,7 +1020,7 @@ h3{margin:1.2em 0 .4em}
 <div class="qtext"><p>Explain the transformation of austenite into ferrite and cementite during eutectoid transformation.</p></div>
 <details open><summary>Solution</summary><div class="ans"><p>At 727 deg C iron wants to change from FCC austenite to BCC ferrite. BCC ferrite can hold only about 0.022 wt% C, so the extra carbon is pushed out and forms cementite, Fe3C, with 6.67 wt% C.</p>
 <p>Carbon diffuses away from the 0.022 wt% ferrite regions to the 6.67 wt% cementite layers. The product is a layered mixture, pearlite.</p>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>γ</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.76</mn><mo stretchy="false">)</mo><mtext> </mtext><mo>⟶</mo><mtext> </mtext><mi>α</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.022</mn><mo stretchy="false">)</mo><mo>+</mo><mrow><mi mathvariant="normal">F</mi><msub><mi mathvariant="normal">e</mi><mn>3</mn></msub><mi mathvariant="normal">C</mi></mrow><mtext> </mtext><mo stretchy="false">(</mo><mn>6.67</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\gamma\ (0.76)\ \longrightarrow\ \alpha\ (0.022)+\mathrm{Fe_3C}\ (6.67)</annotation></semantics></math></span></p></div></details>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>γ</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.76</mn><mo stretchy="false">)</mo><mtext> </mtext><mo>⟶</mo><mtext> </mtext><mi>α</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.022</mn><mo stretchy="false">)</mo><mo>+</mo><mrow><mi mathvariant="normal">F</mi><msub><mi mathvariant="normal">e</mi><mn>3</mn></msub><mi mathvariant="normal">C</mi></mrow><mtext> </mtext><mo stretchy="false">(</mo><mn>6.67</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\gamma\ (0.76)\ \longrightarrow\ \alpha\ (0.022)+\mathrm{Fe_3C}\ (6.67)</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>γ</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.76</mn><mo stretchy="false">)</mo><mtext> </mtext></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>⟶</mo><mtext> </mtext><mi>α</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.022</mn><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mspace width="1em"/><mo>+</mo><mrow><mi mathvariant="normal">F</mi><msub><mi mathvariant="normal">e</mi><mn>3</mn></msub><mi mathvariant="normal">C</mi></mrow><mtext> </mtext><mo stretchy="false">(</mo><mn>6.67</mn><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}\gamma\ (0.76)\ &amp;\longrightarrow\ \alpha\ (0.022)  \\  &amp;\quad +\mathrm{Fe_3C}\ (6.67)\end{aligned}</annotation></semantics></math></span></span></p></div></details>
 </section>
 
 <section class="q" id="U3-Q48">
@@ -1034,7 +1102,6 @@ h3{margin:1.2em 0 .4em}
 <text x="2" y="170" fill="currentColor" stroke="none" font-size="11">Temp</text>
 <text x="62" y="346" fill="currentColor" stroke="none" font-size="10">Schematic, not to scale. Temperatures are the values stated in the notes and slides.</text>
 </svg><figcaption>Schematic TTT diagram for eutectoid steel (not to scale).</figcaption></figure>
-
 <ul>
 <li><strong>Start curve:</strong> left of it the austenite is still untransformed (unstable below 727 deg C but has not had time to change). Crossing it marks the first product.</li>
 <li><strong>Finish curve:</strong> right of it the transformation is complete.</li>
@@ -1167,9 +1234,9 @@ h3{margin:1.2em 0 .4em}
 </tbody>
 </table></div>
 <p><strong>Step 1 in numbers:</strong></p>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mtext> size difference</mtext><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>u</mi><mi>t</mi><mi>e</mi></mrow></msub><mo>−</mo><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\ \text{size difference}=\dfrac{r_{solute}-r_{solvent}}{r_{solvent}}\times100</annotation></semantics></math></span></p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mtext> size difference</mtext><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>u</mi><mi>t</mi><mi>e</mi></mrow></msub><mo>−</mo><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\ \text{size difference}=\dfrac{r_{solute}-r_{solvent}}{r_{solvent}}\times100</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mi mathvariant="normal">%</mi><mtext> </mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mtext>size difference</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>u</mi><mi>t</mi><mi>e</mi></mrow></msub><mo>−</mo><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mfrac><mo>×</mo><mn>100</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}&amp;\%\  \\ &amp; \text{size difference} \\ &amp;=\dfrac{r_{solute}-r_{solvent}}{r_{solvent}}\times100\end{aligned}</annotation></semantics></math></span></span></p>
 <p>and compare with 15 %.</p>
-<p><strong>Conclusion.</strong> Select the pair only if all four are met. All four satisfied: expect extensive substitutional solid solution. Example: Cu and Ni (similar size, both FCC) dissolve completely. If one is badly broken, solubility is limited or a compound forms. See <a href="Unit-3_Formulas-and-Methods.html#m4">Method 4</a> and <a href="Unit-3_Concepts.html#b6">Concepts B6</a>.</p>
+<p><strong>Conclusion.</strong> Select the pair only if all four are met. All four satisfied: expect extensive substitutional solid solution. Example: Cu and Ni (similar size, both FCC) dissolve completely. If one is badly broken, solubility is limited or a compound forms. See <a href="Unit-3_Formulas-and-Methods.html#m4">Method 4</a> and <a href="Unit-3_Notes.html#b6">Notes B6</a>.</p>
 <p>The course gives no table of atomic radii, so no numerical check is shown here.</p></div></details>
 </section>
 
@@ -1219,7 +1286,6 @@ h3{margin:1.2em 0 .4em}
 <text x="52" y="288" fill="currentColor" stroke="none">20</text><text x="508" y="288" fill="currentColor" stroke="none">50</text>
 <text x="62" y="16" fill="currentColor" stroke="none" font-size="11">Cu-Ni, window 20 to 50 wt% Ni (schematic; 32, 35, 43 and points A, B from the slides)</text>
 </svg><figcaption>Part of the Cu-Ni diagram: liquid above the liquidus, alpha + L between the lines, alpha below the solidus.</figcaption></figure>
-
 <p><strong>Examples from the slides.</strong></p>
 <div class="tsc"><table class="stk">
 <thead>
@@ -1272,7 +1338,6 @@ h3{margin:1.2em 0 .4em}
 <text x="52" y="288" fill="currentColor" stroke="none">20</text><text x="508" y="288" fill="currentColor" stroke="none">50</text>
 <text x="62" y="16" fill="currentColor" stroke="none" font-size="11">Cu-Ni, window 20 to 50 wt% Ni (schematic; 32, 35, 43 and points A, B from the slides)</text>
 </svg><figcaption>Tie line at 1250 deg C for 35 wt% Ni: C_L = 32 and C_alpha = 43 wt% Ni.</figcaption></figure>
-
 <p><strong>Worked case.</strong> 1250 deg C and 35 wt% Ni give C_L = 32 wt% Ni and C_alpha = 43 wt% Ni. ( reads 31.5 and 42.5 from the same tie line; a reading difference, not a different method.)</p>
 <p><strong>Special cases.</strong> In a single-phase region the phase has the alloy composition: at 1320 deg C only liquid with C_L = 35, at 1190 deg C only alpha with C_alpha = 35 wt% Ni.</p>
 <p><strong>Conclusion.</strong> The tie line gives the compositions; the amounts follow from the lever rule (<a href="#U3-Q65">Q65</a>). This is also Q&amp;A answer 3.</p></div></details>
@@ -1355,7 +1420,6 @@ h3{margin:1.2em 0 .4em}
 <text x="52" y="288" fill="currentColor" stroke="none">20</text><text x="508" y="288" fill="currentColor" stroke="none">50</text>
 <text x="62" y="16" fill="currentColor" stroke="none" font-size="11">Cu-Ni, window 20 to 50 wt% Ni (schematic; 32, 35, 43 and points A, B from the slides)</text>
 </svg><figcaption>At a fixed temperature, moving left to right across the diagram crosses the liquidus and the solidus.</figcaption></figure>
-
 <p><strong>Slide example.</strong> Point B (1250 deg C, 35 wt% Ni) is in alpha + L; a change of composition at fixed temperature can take it to another region (path B to C). The same happens with temperature at fixed composition: 35 wt% Ni is liquid at 1320 deg C, two-phase at 1250 deg C and alpha at 1190 deg C.</p>
 <p><strong>Conclusion.</strong> Where the alloy ends up depends on the boundary it crosses. In the two-phase region use the tie line and lever rule for compositions and amounts.</p></div></details>
 </section>
@@ -1524,7 +1588,6 @@ h3{margin:1.2em 0 .4em}
 <text x="20" y="268" fill="currentColor" stroke="none" font-size="11">outer ring: chill zone | middle ring: columnar zone | centre: equiaxed zone</text>
 <text x="20" y="284" fill="currentColor" stroke="none" font-size="11">Schematic cross-section; the mould wall is at the outer edge.</text>
 </svg><figcaption>Columnar zone: long grains growing inward from the chill zone.</figcaption></figure>
-
 <p><strong>Promoting grain refinement.</strong></p>
 <ol>
 <li>Add inoculants (grain refiners) so heterogeneous nucleation gives many nuclei at small undercooling.</li>
@@ -1659,7 +1722,6 @@ h3{margin:1.2em 0 .4em}
 <text x="20" y="268" fill="currentColor" stroke="none" font-size="11">outer ring: chill zone | middle ring: columnar zone | centre: equiaxed zone</text>
 <text x="20" y="284" fill="currentColor" stroke="none" font-size="11">Schematic cross-section; the mould wall is at the outer edge.</text>
 </svg><figcaption>Chill, columnar and equiaxed zones from the mould wall to the centre.</figcaption></figure>
-
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -1723,7 +1785,6 @@ h3{margin:1.2em 0 .4em}
 <text x="230" y="326" fill="currentColor" stroke="none">Composition (wt% C)</text>
 <text x="4" y="22" fill="currentColor" stroke="none" font-size="10">Temperature (deg C). Simplified; only the temperatures and compositions marked are.</text>
 </svg><figcaption>Simplified Fe-Fe3C diagram (values marked).</figcaption></figure>
-
 <p><strong>What the regions mean for slowly cooled steel (from the path descriptions).</strong></p>
 <div class="tsc"><table>
 <thead>
@@ -1855,7 +1916,7 @@ h3{margin:1.2em 0 .4em}
 <tr><td data-l="Stage">3</td><td data-l="Temperature">below 727 deg C to room temperature</td><td data-l="Phases">ferrite + cementite as pearlite</td><td data-l="What happens">layered structure; structure stays the same on further cooling</td></tr>
 </tbody>
 </table></div>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>γ</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.76</mn><mo stretchy="false">)</mo><mtext> </mtext><mo>⟶</mo><mtext> </mtext><mi>α</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.022</mn><mo stretchy="false">)</mo><mo>+</mo><mrow><mi mathvariant="normal">F</mi><msub><mi mathvariant="normal">e</mi><mn>3</mn></msub><mi mathvariant="normal">C</mi></mrow><mtext> </mtext><mo stretchy="false">(</mo><mn>6.67</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\gamma\ (0.76)\ \longrightarrow\ \alpha\ (0.022)+\mathrm{Fe_3C}\ (6.67)</annotation></semantics></math></span></p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>γ</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.76</mn><mo stretchy="false">)</mo><mtext> </mtext><mo>⟶</mo><mtext> </mtext><mi>α</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.022</mn><mo stretchy="false">)</mo><mo>+</mo><mrow><mi mathvariant="normal">F</mi><msub><mi mathvariant="normal">e</mi><mn>3</mn></msub><mi mathvariant="normal">C</mi></mrow><mtext> </mtext><mo stretchy="false">(</mo><mn>6.67</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\gamma\ (0.76)\ \longrightarrow\ \alpha\ (0.022)+\mathrm{Fe_3C}\ (6.67)</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>γ</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.76</mn><mo stretchy="false">)</mo><mtext> </mtext></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>⟶</mo><mtext> </mtext><mi>α</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.022</mn><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mspace width="1em"/><mo>+</mo><mrow><mi mathvariant="normal">F</mi><msub><mi mathvariant="normal">e</mi><mn>3</mn></msub><mi mathvariant="normal">C</mi></mrow><mtext> </mtext><mo stretchy="false">(</mo><mn>6.67</mn><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}\gamma\ (0.76)\ &amp;\longrightarrow\ \alpha\ (0.022)  \\  &amp;\quad +\mathrm{Fe_3C}\ (6.67)\end{aligned}</annotation></semantics></math></span></span></p>
 <p><strong>Why layers.</strong> Carbon moves from the 0.022 wt% ferrite regions to the 6.67 wt% cementite layers. Thin layers keep the diffusion distance short. Pearlite grows from a grain boundary into the unreacted austenite.</p>
 <p><strong>Final structure.</strong> 100 % pearlite, fine lamellae of ferrite and cementite.</p>
 <p>Total amounts in the pearlite (illustration): 88.9 % ferrite and 11.1 % cementite by mass.</p></div></details>
@@ -1900,7 +1961,7 @@ h3{margin:1.2em 0 .4em}
 <tr><td data-l="">Martensite, bainite</td><td data-l="Fe-Fe3C diagram">not shown</td><td data-l="TTT / CCT diagram">shown</td></tr>
 </tbody>
 </table></div>
-<p><strong>Conclusion.</strong> For fast cooling use the TTT and CCT diagrams (see <a href="Unit-3_Concepts.html#k">Concepts K</a> and <a href="Unit-3_Concepts.html#l">L</a>). This is also Q&amp;A answer 5.</p></div></details>
+<p><strong>Conclusion.</strong> For fast cooling use the TTT and CCT diagrams (see <a href="Unit-3_Notes.html#k">Notes K</a> and <a href="Unit-3_Notes.html#l">L</a>). This is also Q&amp;A answer 5.</p></div></details>
 </section>
 
 </section><section class="sec"><h2 id="med4">Group Medium: Q79 to Q84</h2>
@@ -1976,7 +2037,6 @@ h3{margin:1.2em 0 .4em}
 <text x="2" y="170" fill="currentColor" stroke="none" font-size="11">Temp</text>
 <text x="62" y="346" fill="currentColor" stroke="none" font-size="10">Schematic, not to scale. Temperatures are the values stated in the notes and slides.</text>
 </svg><figcaption>Schematic TTT diagram for eutectoid steel (not to scale).</figcaption></figure>
-
 <p><strong>Isothermal paths (cool quickly to a temperature and hold).</strong></p>
 <div class="tsc"><table class="stk">
 <thead>
@@ -2129,8 +2189,8 @@ h3{margin:1.2em 0 .4em}
 </tr>
 </tbody>
 </table></div>
-<p>The temperature values differ between the notes and slides; see the table in <a href="Unit-3_Concepts.html#m8">Concepts M8</a>.</p>
-<p>Also part of assignment item 4. See <a href="Unit-3_Concepts.html#m5">Concepts M5</a>.</p></div></details>
+<p>The temperature values differ between the notes and slides; see the table in <a href="Unit-3_Notes.html#m8">Notes M8</a>.</p>
+<p>Also part of assignment item 4. See <a href="Unit-3_Notes.html#m5">Notes M5</a>.</p></div></details>
 </section>
 
 <section class="q" id="U3-Q86">
@@ -2248,7 +2308,6 @@ h3{margin:1.2em 0 .4em}
 <text x="226" y="48" fill="currentColor" stroke="none">HRC</text>
 <text x="274" y="290" fill="currentColor" stroke="none" font-size="10">Schematic trend; the slide plots 0.2 to 0.6 % C steels (values not read).</text>
 </svg><figcaption>Jominy test: 25 mm diameter, 100 mm long bar; water jet at 24 deg C on one end (dimensions as).</figcaption></figure>
-
 <ol>
 <li>A round bar 25 mm in diameter and 100 mm long hangs from a mounting fixture.</li>
 <li>A water jet at 24 deg C (12.5 mm opening, 12.5 mm below the bar) quenches the bottom end only.</li>
@@ -2333,7 +2392,7 @@ h3{margin:1.2em 0 .4em}
 </tbody>
 </table></div>
 <p><strong>Why the core stays tough.</strong> The core keeps its low-carbon composition and structure in case hardening, or is heated only by conduction in flame hardening, so it does not form martensite.</p>
-<p><strong>Conclusion for a gear.</strong> Low-carbon steel with a carburized case (hard, wear-resistant skin, tough core), or an induction-hardened or flame-hardened surface if the steel has enough hardenability. This is also part of assignment item 5. See <a href="Unit-3_Concepts.html#p">Concepts P</a>.</p></div></details>
+<p><strong>Conclusion for a gear.</strong> Low-carbon steel with a carburized case (hard, wear-resistant skin, tough core), or an induction-hardened or flame-hardened surface if the steel has enough hardenability. This is also part of assignment item 5. See <a href="Unit-3_Notes.html#p">Notes P</a>.</p></div></details>
 </section>
 
 <section class="q" id="U3-Q94">
@@ -2454,7 +2513,7 @@ h3{margin:1.2em 0 .4em}
 <tr><td data-l="Step">6</td><td data-l="Action">Choose the candidate that passes all four</td><td data-l="Criterion"></td><td data-l="Justification">all four met gives extensive substitutional solubility; one clear failure means limited solubility or a compound</td></tr>
 </tbody>
 </table></div>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mtext> size difference</mtext><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>u</mi><mi>t</mi><mi>e</mi></mrow></msub><mo>−</mo><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\ \text{size difference}=\dfrac{r_{solute}-r_{solvent}}{r_{solvent}}\times100</annotation></semantics></math></span></p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mtext> size difference</mtext><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>u</mi><mi>t</mi><mi>e</mi></mrow></msub><mo>−</mo><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\ \text{size difference}=\dfrac{r_{solute}-r_{solvent}}{r_{solvent}}\times100</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mi mathvariant="normal">%</mi><mtext> </mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mtext>size difference</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>u</mi><mi>t</mi><mi>e</mi></mrow></msub><mo>−</mo><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mfrac><mo>×</mo><mn>100</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}&amp;\%\  \\ &amp; \text{size difference} \\ &amp;=\dfrac{r_{solute}-r_{solvent}}{r_{solvent}}\times100\end{aligned}</annotation></semantics></math></span></span></p>
 <p><strong>Order and stopping.</strong> Check in this order and stop at the first clear failure (the order is a convenient one; any order gives the same result).</p>
 <p><strong>Example (course).</strong> Cu and Ni: similar size, both FCC. They dissolve completely, so Ni is a valid solute in Cu.</p>
 <p><strong>Why strengthening follows.</strong> The solute atoms in solution distort the lattice. The course files describe the distortion but give no strengthening formula, so none is quoted. Strong strengthening needs a solute that dissolves but is not identical in size, within the limits above.</p>
@@ -2472,22 +2531,22 @@ h3{margin:1.2em 0 .4em}
 <li><strong>Compositions (rule 2).</strong> Where it meets the left boundary read C_L; where it meets the right boundary read C_alpha.</li>
 <li><strong>Fractions (rule 3).</strong></li>
 </ol>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mi>L</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mn>0</mn></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac><mspace width="2em"/><msub><mi>W</mi><mi>α</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">W_L=\dfrac{C_\alpha-C_0}{C_\alpha-C_L}\qquad W_\alpha=\dfrac{C_0-C_L}{C_\alpha-C_L}</annotation></semantics></math></span></p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mi>L</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mn>0</mn></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac><mspace width="2em"/><msub><mi>W</mi><mi>α</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">W_L=\dfrac{C_\alpha-C_0}{C_\alpha-C_L}\qquad W_\alpha=\dfrac{C_0-C_L}{C_\alpha-C_L}</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>W</mi><mi>L</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mn>0</mn></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>W</mi><mi>α</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}W_L&amp;=\dfrac{C_\alpha-C_0}{C_\alpha-C_L}  \\  W_\alpha&amp;=\dfrac{C_0-C_L}{C_\alpha-C_L}\end{aligned}</annotation></semantics></math></span></span></p>
 <ol start="5">
 <li><strong>Check.</strong> W_L + W_alpha = 1.</li>
 <li><strong>Percent.</strong> Multiply the fractions by 100.</li>
 <li><strong>Mass.</strong> For total alloy mass M:</li>
 </ol>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>M</mi><mi>L</mi></msub><mo>=</mo><msub><mi>W</mi><mi>L</mi></msub><mtext> </mtext><mi>M</mi><mspace width="2em"/><msub><mi>M</mi><mi>α</mi></msub><mo>=</mo><msub><mi>W</mi><mi>α</mi></msub><mtext> </mtext><mi>M</mi></mrow><annotation encoding="application/x-tex">M_L=W_L\,M\qquad M_\alpha=W_\alpha\,M</annotation></semantics></math></span></p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>M</mi><mi>L</mi></msub><mo>=</mo><msub><mi>W</mi><mi>L</mi></msub><mtext> </mtext><mi>M</mi><mspace width="2em"/><msub><mi>M</mi><mi>α</mi></msub><mo>=</mo><msub><mi>W</mi><mi>α</mi></msub><mtext> </mtext><mi>M</mi></mrow><annotation encoding="application/x-tex">M_L=W_L\,M\qquad M_\alpha=W_\alpha\,M</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>M</mi><mi>L</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>W</mi><mi>L</mi></msub><mtext> </mtext><mi>M</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>M</mi><mi>α</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>W</mi><mi>α</mi></msub><mtext> </mtext><mi>M</mi></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}M_L&amp;=W_L\,M  \\  M_\alpha&amp;=W_\alpha\,M\end{aligned}</annotation></semantics></math></span></span></p>
 <p>and check that M_L + M_alpha = M.</p>
 <p><strong>Derivation of the formulas (mass balance, a step the slides skip).</strong></p>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mi>L</mi></msub><mo>+</mo><msub><mi>W</mi><mi>α</mi></msub><mo>=</mo><mn>1</mn><mspace width="2em"/><msub><mi>C</mi><mn>0</mn></msub><mo>=</mo><msub><mi>W</mi><mi>L</mi></msub><msub><mi>C</mi><mi>L</mi></msub><mo>+</mo><msub><mi>W</mi><mi>α</mi></msub><msub><mi>C</mi><mi>α</mi></msub></mrow><annotation encoding="application/x-tex">W_L+W_\alpha=1\qquad C_0=W_LC_L+W_\alpha C_\alpha</annotation></semantics></math></span></p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mi>L</mi></msub><mo>+</mo><msub><mi>W</mi><mi>α</mi></msub><mo>=</mo><mn>1</mn><mspace width="2em"/><msub><mi>C</mi><mn>0</mn></msub><mo>=</mo><msub><mi>W</mi><mi>L</mi></msub><msub><mi>C</mi><mi>L</mi></msub><mo>+</mo><msub><mi>W</mi><mi>α</mi></msub><msub><mi>C</mi><mi>α</mi></msub></mrow><annotation encoding="application/x-tex">W_L+W_\alpha=1\qquad C_0=W_LC_L+W_\alpha C_\alpha</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><msub><mi>W</mi><mi>L</mi></msub><mo>+</mo><msub><mi>W</mi><mi>α</mi></msub></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>1</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>C</mi><mn>0</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>W</mi><mi>L</mi></msub><msub><mi>C</mi><mi>L</mi></msub><mo>+</mo><msub><mi>W</mi><mi>α</mi></msub><msub><mi>C</mi><mi>α</mi></msub></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}W_L+W_\alpha&amp;=1  \\  C_0&amp;=W_LC_L+W_\alpha C_\alpha\end{aligned}</annotation></semantics></math></span></span></p>
 <p>Eliminating W_alpha gives the expressions above (<a href="#U3-Q24">Q24</a>).</p>
 <p><strong>Worked example (with an assumed total mass).</strong> 35 wt% Ni at 1250 deg C, from the tie line C_L = 32 and C_alpha = 43 wt% Ni.</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mi>L</mi></msub><mo>=</mo><mfrac><mrow><mn>43</mn><mo>−</mo><mn>35</mn></mrow><mrow><mn>43</mn><mo>−</mo><mn>32</mn></mrow></mfrac><mo>=</mo><mfrac><mn>8</mn><mn>11</mn></mfrac><mo>=</mo><mn>0.727</mn></mrow><annotation encoding="application/x-tex">W_L=\dfrac{43-35}{43-32}=\dfrac{8}{11}=0.727</annotation></semantics></math></span></p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mi>α</mi></msub><mo>=</mo><mfrac><mrow><mn>35</mn><mo>−</mo><mn>32</mn></mrow><mrow><mn>43</mn><mo>−</mo><mn>32</mn></mrow></mfrac><mo>=</mo><mfrac><mn>3</mn><mn>11</mn></mfrac><mo>=</mo><mn>0.273</mn></mrow><annotation encoding="application/x-tex">W_\alpha=\dfrac{35-32}{43-32}=\dfrac{3}{11}=0.273</annotation></semantics></math></span></p>
 <p>For M = 10 kg (assumed, for illustration):</p>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>M</mi><mi>L</mi></msub><mo>=</mo><mn>0.727</mn><mo>×</mo><mn>10</mn><mo>=</mo><mn>7.27</mn><mtext> kg</mtext><mspace width="2em"/><msub><mi>M</mi><mi>α</mi></msub><mo>=</mo><mn>0.273</mn><mo>×</mo><mn>10</mn><mo>=</mo><mn>2.73</mn><mtext> kg</mtext></mrow><annotation encoding="application/x-tex">M_L=0.727\times10=7.27\ \text{kg}\qquad M_\alpha=0.273\times10=2.73\ \text{kg}</annotation></semantics></math></span></p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>M</mi><mi>L</mi></msub><mo>=</mo><mn>0.727</mn><mo>×</mo><mn>10</mn><mo>=</mo><mn>7.27</mn><mtext> kg</mtext><mspace width="2em"/><msub><mi>M</mi><mi>α</mi></msub><mo>=</mo><mn>0.273</mn><mo>×</mo><mn>10</mn><mo>=</mo><mn>2.73</mn><mtext> kg</mtext></mrow><annotation encoding="application/x-tex">M_L=0.727\times10=7.27\ \text{kg}\qquad M_\alpha=0.273\times10=2.73\ \text{kg}</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>M</mi><mi>L</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>0.727</mn><mo>×</mo><mn>10</mn><mo>=</mo><mn>7.27</mn><mtext> kg</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>M</mi><mi>α</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>0.273</mn><mo>×</mo><mn>10</mn><mo>=</mo><mn>2.73</mn><mtext> kg</mtext></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}M_L&amp;=0.727\times10=7.27\ \text{kg}  \\  M_\alpha&amp;=0.273\times10=2.73\ \text{kg}\end{aligned}</annotation></semantics></math></span></span></p>
 <p>Check: 0.727 + 0.273 = 1 and 7.27 + 2.73 = 10 kg.</p>
 <div class="tsc"><table class="stk">
 <thead>
@@ -2630,7 +2689,7 @@ h3{margin:1.2em 0 .4em}
 <li>Evaluate the microstructure: grain size, morphology, columnar and equiaxed fraction, porosity, segregation, phase distribution.</li>
 </ol>
 <p><strong>Desired result.</strong> Fine grains, uniform distribution, controlled morphology, less segregation, fewer defects, suitable mechanical properties.</p>
-<p><strong>Link to the ingot structure.</strong> Chill zone (large undercooling, many nuclei), columnar zone (directional heat flow), equiaxed zone (free nuclei) (<a href="Unit-3_Concepts.html#g">Concepts G</a>).</p>
+<p><strong>Link to the ingot structure.</strong> Chill zone (large undercooling, many nuclei), columnar zone (directional heat flow), equiaxed zone (free nuclei) (<a href="Unit-3_Notes.html#g">Notes G</a>).</p>
 <p>This is also Q&amp;A answer 6.</p></div></details>
 </section>
 
@@ -2645,7 +2704,7 @@ h3{margin:1.2em 0 .4em}
 <li>Pearlite grows from the austenite grain boundary into the unreacted grain.</li>
 <li>All the austenite becomes pearlite. Below 727 deg C to room temperature the structure stays pearlite.</li>
 </ol>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>γ</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.76</mn><mo stretchy="false">)</mo><mtext> </mtext><mo>⟶</mo><mtext> </mtext><mi>α</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.022</mn><mo stretchy="false">)</mo><mo>+</mo><mrow><mi mathvariant="normal">F</mi><msub><mi mathvariant="normal">e</mi><mn>3</mn></msub><mi mathvariant="normal">C</mi></mrow><mtext> </mtext><mo stretchy="false">(</mo><mn>6.67</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\gamma\ (0.76)\ \longrightarrow\ \alpha\ (0.022)+\mathrm{Fe_3C}\ (6.67)</annotation></semantics></math></span></p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>γ</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.76</mn><mo stretchy="false">)</mo><mtext> </mtext><mo>⟶</mo><mtext> </mtext><mi>α</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.022</mn><mo stretchy="false">)</mo><mo>+</mo><mrow><mi mathvariant="normal">F</mi><msub><mi mathvariant="normal">e</mi><mn>3</mn></msub><mi mathvariant="normal">C</mi></mrow><mtext> </mtext><mo stretchy="false">(</mo><mn>6.67</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\gamma\ (0.76)\ \longrightarrow\ \alpha\ (0.022)+\mathrm{Fe_3C}\ (6.67)</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>γ</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.76</mn><mo stretchy="false">)</mo><mtext> </mtext></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>⟶</mo><mtext> </mtext><mi>α</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.022</mn><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mspace width="1em"/><mo>+</mo><mrow><mi mathvariant="normal">F</mi><msub><mi mathvariant="normal">e</mi><mn>3</mn></msub><mi mathvariant="normal">C</mi></mrow><mtext> </mtext><mo stretchy="false">(</mo><mn>6.67</mn><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}\gamma\ (0.76)\ &amp;\longrightarrow\ \alpha\ (0.022)  \\  &amp;\quad +\mathrm{Fe_3C}\ (6.67)\end{aligned}</annotation></semantics></math></span></span></p>
 <p><strong>How diffusion makes the lamellae.</strong> The parent has 0.76 wt% C. The two products have very different carbon contents: 0.022 and 6.67 wt%. Carbon must therefore move from the ferrite regions into the cementite layers. Thin alternating plates keep the diffusion distance very short. The result is the lamellar (layered) structure.</p>
 <p><strong>Temperature effect on layer thickness.</strong></p>
 <div class="tsc"><table class="stk">
@@ -2662,9 +2721,9 @@ h3{margin:1.2em 0 .4em}
 </tbody>
 </table></div>
 <p><strong>Amounts in the pearlite (illustration, lever rule with diagram values).</strong></p>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mi>α</mi></msub><mo>=</mo><mfrac><mrow><mn>6.67</mn><mo>−</mo><mn>0.76</mn></mrow><mrow><mn>6.67</mn><mo>−</mo><mn>0.022</mn></mrow></mfrac><mo>=</mo><mn>0.889</mn><mspace width="2em"/><msub><mi>W</mi><mrow><mi>F</mi><msub><mi>e</mi><mn>3</mn></msub><mi>C</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>0.76</mn><mo>−</mo><mn>0.022</mn></mrow><mrow><mn>6.67</mn><mo>−</mo><mn>0.022</mn></mrow></mfrac><mo>=</mo><mn>0.111</mn></mrow><annotation encoding="application/x-tex">W_\alpha=\dfrac{6.67-0.76}{6.67-0.022}=0.889\qquad W_{Fe_3C}=\dfrac{0.76-0.022}{6.67-0.022}=0.111</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>W</mi><mi>α</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mn>6.67</mn><mo>−</mo><mn>0.76</mn></mrow><mrow><mn>6.67</mn><mo>−</mo><mn>0.022</mn></mrow></mfrac><mo>=</mo><mn>0.889</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>W</mi><mrow><mi>F</mi><msub><mi>e</mi><mn>3</mn></msub><mi>C</mi></mrow></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mn>0.76</mn><mo>−</mo><mn>0.022</mn></mrow><mrow><mn>6.67</mn><mo>−</mo><mn>0.022</mn></mrow></mfrac><mo>=</mo><mn>0.111</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}W_\alpha&amp;=\dfrac{6.67-0.76}{6.67-0.022}=0.889  \\  W_{Fe_3C}&amp;=\dfrac{0.76-0.022}{6.67-0.022}=0.111\end{aligned}</annotation></semantics></math></span></p>
 <p>So about 88.9 % ferrite and 11.1 % cementite by mass.</p>
-<p><strong>Conclusion.</strong> The change at 727 deg C splits one phase into two of very different carbon content. Diffusion of carbon between them, over a distance that depends on temperature, builds the lamellae. This is also assignment item 3. See <a href="Unit-3_Concepts.html#j2">Concepts J</a>.</p></div></details>
+<p><strong>Conclusion.</strong> The change at 727 deg C splits one phase into two of very different carbon content. Diffusion of carbon between them, over a distance that depends on temperature, builds the lamellae. This is also assignment item 3. See <a href="Unit-3_Notes.html#j2">Notes J</a>.</p></div></details>
 </section>
 
 <section class="q" id="U3-Q104">
@@ -2712,7 +2771,7 @@ h3{margin:1.2em 0 .4em}
 </tr>
 </tbody>
 </table></div>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><msup><mi>α</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></msub><mo>=</mo><mfrac><mrow><mn>0.76</mn><mo>−</mo><mn>0.40</mn></mrow><mrow><mn>0.76</mn><mo>−</mo><mn>0.022</mn></mrow></mfrac><mo>=</mo><mn>0.488</mn><mspace width="2em"/><msub><mi>W</mi><mrow><mi>F</mi><msub><mi>e</mi><mn>3</mn></msub><msup><mi>C</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow></msub><mo>=</mo><mfrac><mrow><mn>1.2</mn><mo>−</mo><mn>0.76</mn></mrow><mrow><mn>6.67</mn><mo>−</mo><mn>0.76</mn></mrow></mfrac><mo>=</mo><mn>0.0745</mn></mrow><annotation encoding="application/x-tex">W_{\alpha&#x27;}=\dfrac{0.76-0.40}{0.76-0.022}=0.488\qquad W_{Fe_3C&#x27;}=\dfrac{1.2-0.76}{6.67-0.76}=0.0745</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>W</mi><msup><mi>α</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mn>0.76</mn><mo>−</mo><mn>0.40</mn></mrow><mrow><mn>0.76</mn><mo>−</mo><mn>0.022</mn></mrow></mfrac><mo>=</mo><mn>0.488</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>W</mi><mrow><mi>F</mi><msub><mi>e</mi><mn>3</mn></msub><msup><mi>C</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mn>1.2</mn><mo>−</mo><mn>0.76</mn></mrow><mrow><mn>6.67</mn><mo>−</mo><mn>0.76</mn></mrow></mfrac><mo>=</mo><mn>0.0745</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}W_{\alpha&#x27;}&amp;=\dfrac{0.76-0.40}{0.76-0.022}=0.488  \\  W_{Fe_3C&#x27;}&amp;=\dfrac{1.2-0.76}{6.67-0.76}=0.0745\end{aligned}</annotation></semantics></math></span></p>
 <p>The slides give no numerical steel example, so the amounts are an illustration with the diagram values (<a href="Unit-3_Formulas-and-Methods.html#m3">Method 3</a>).</p>
 <p><strong>Valid only for very slow cooling.</strong> Rapid cooling gives other products and needs the TTT diagram (<a href="#U3-Q78">Q78</a>).</p>
 <p><strong>Conclusion.</strong> Carbon relative to 0.76 wt% decides the pro-eutectoid phase: ferrite below, cementite above. In all three the last austenite becomes pearlite at 727 deg C.</p></div></details>
@@ -2750,9 +2809,9 @@ h3{margin:1.2em 0 .4em}
 <p>(Step 2 applies the solubility-limit idea of the course to the Fe-Fe3C diagram; the slides state the path and the result.)</p>
 <p><strong>Consequence.</strong> The continuous cementite network around the pearlite grains is hard and brittle, so the steel is extremely brittle.</p>
 <p><strong>Amounts (illustration, 1.2 wt% C, just below 727 deg C):</strong></p>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mrow><mi>F</mi><msub><mi>e</mi><mn>3</mn></msub><msup><mi>C</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow></msub><mo>=</mo><mfrac><mrow><mn>1.2</mn><mo>−</mo><mn>0.76</mn></mrow><mrow><mn>6.67</mn><mo>−</mo><mn>0.76</mn></mrow></mfrac><mo>=</mo><mn>0.0745</mn><mspace width="2em"/><msub><mi>W</mi><mi>P</mi></msub><mo>=</mo><mfrac><mrow><mn>6.67</mn><mo>−</mo><mn>1.2</mn></mrow><mrow><mn>6.67</mn><mo>−</mo><mn>0.76</mn></mrow></mfrac><mo>=</mo><mn>0.926</mn></mrow><annotation encoding="application/x-tex">W_{Fe_3C&#x27;}=\dfrac{1.2-0.76}{6.67-0.76}=0.0745\qquad W_P=\dfrac{6.67-1.2}{6.67-0.76}=0.926</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>W</mi><mrow><mi>F</mi><msub><mi>e</mi><mn>3</mn></msub><msup><mi>C</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mn>1.2</mn><mo>−</mo><mn>0.76</mn></mrow><mrow><mn>6.67</mn><mo>−</mo><mn>0.76</mn></mrow></mfrac><mo>=</mo><mn>0.0745</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>W</mi><mi>P</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mn>6.67</mn><mo>−</mo><mn>1.2</mn></mrow><mrow><mn>6.67</mn><mo>−</mo><mn>0.76</mn></mrow></mfrac><mo>=</mo><mn>0.926</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}W_{Fe_3C&#x27;}&amp;=\dfrac{1.2-0.76}{6.67-0.76}=0.0745  \\  W_P&amp;=\dfrac{6.67-1.2}{6.67-0.76}=0.926\end{aligned}</annotation></semantics></math></span></p>
 <p>7.4 % pro-eutectoid cementite and 92.6 % pearlite.</p>
-<p><strong>Conclusion.</strong> The carbon in excess of what austenite can hold is rejected first as cementite; the rest becomes pearlite. See <a href="#U3-Q77">Q77</a> and <a href="Unit-3_Concepts.html#j6">Concepts J6</a>.</p></div></details>
+<p><strong>Conclusion.</strong> The carbon in excess of what austenite can hold is rejected first as cementite; the rest becomes pearlite. See <a href="#U3-Q77">Q77</a> and <a href="Unit-3_Notes.html#j6">Notes J6</a>.</p></div></details>
 </section>
 
 <section class="q" id="U3-Q106">
@@ -2822,7 +2881,7 @@ h3{margin:1.2em 0 .4em}
 </table></div>
 <p><strong>Route 3: nitriding (alloy steel).</strong> Atomic nitrogen from ammonia at about 500 deg C for about 100 hours forms very hard nitrides at the surface. No quench is needed.</p>
 <p><strong>Selection.</strong> Use carburizing for low-carbon steel. Use induction or flame hardening where the steel can harden by quench and only the surface should be hardened. Use nitriding for finished alloy-steel components without quenching distortion.</p>
-<p><strong>Conclusion.</strong> Harden only the skin: either change its composition (carburizing, nitriding) or change only its structure by fast local heating and quenching (induction, flame), then temper. This is also part of assignment item 5. See <a href="Unit-3_Concepts.html#p">Concepts P</a>.</p></div></details>
+<p><strong>Conclusion.</strong> Harden only the skin: either change its composition (carburizing, nitriding) or change only its structure by fast local heating and quenching (induction, flame), then temper. This is also part of assignment item 5. See <a href="Unit-3_Notes.html#p">Notes P</a>.</p></div></details>
 </section>
 
 <section class="q" id="U3-Q108">
@@ -2874,7 +2933,7 @@ h3{margin:1.2em 0 .4em}
 <li>martempering: hold above Ms, then air cool</li>
 </ul>
 <p><strong>How the diagram is made.</strong> Small austenitized samples are held at constant sub-critical temperatures for different times and then quenched; hardness and microstructure are checked.</p>
-<p><strong>Conclusion.</strong> The Fe-Fe3C diagram tells what is stable; the TTT diagram tells what actually forms at a given temperature and time. This is also covered in <a href="#U3-Q78">Q78</a> and <a href="Unit-3_Concepts.html#k">Concepts K</a>.</p></div></details>
+<p><strong>Conclusion.</strong> The Fe-Fe3C diagram tells what is stable; the TTT diagram tells what actually forms at a given temperature and time. This is also covered in <a href="#U3-Q78">Q78</a> and <a href="Unit-3_Notes.html#k">Notes K</a>.</p></div></details>
 </section>
 
 </section><section class="sec"><h2 id="tough4">Group Tough: Q109 to Q112</h2>
@@ -2900,7 +2959,6 @@ h3{margin:1.2em 0 .4em}
 <text x="2" y="170" fill="currentColor" stroke="none" font-size="11">Temp</text>
 <text x="62" y="346" fill="currentColor" stroke="none" font-size="10">Schematic, not to scale. Temperatures are the values stated in the notes and slides.</text>
 </svg><figcaption>Schematic TTT diagram for eutectoid steel: the quench must miss the nose and pass Ms and Mf (not to scale).</figcaption></figure>
-
 <p><strong>Requirements from the diagram.</strong></p>
 <ol>
 <li>The steel must be fully austenite before the quench.</li>
@@ -3027,7 +3085,7 @@ h3{margin:1.2em 0 .4em}
 <li>The result is a fully martensitic structure with minimum distortion and residual stress.</li>
 </ul>
 <p><strong>Comparison with austempering.</strong> Austempering, at 300 to 400 deg C with a long hold, gives 100 % lower bainite and needs no tempering.</p>
-<p><strong>Conclusion.</strong> Equalise the temperature above Ms, then cool: the whole part transforms together. This is also covered in Concepts <a href="Unit-3_Concepts.html#n2">M and N</a>. Related: <a href="#U3-Q89">Q89</a>, <a href="#U3-Q84">Q84</a>.</p></div></details>
+<p><strong>Conclusion.</strong> Equalise the temperature above Ms, then cool: the whole part transforms together. This is also covered in Notes <a href="Unit-3_Notes.html#n2">M and N</a>. Related: <a href="#U3-Q89">Q89</a>, <a href="#U3-Q84">Q84</a>.</p></div></details>
 </section>
 
 </section><section class="sec"><h2 id="tough5">Group Tough: Q113 to Q116</h2>
@@ -3230,7 +3288,7 @@ h3{margin:1.2em 0 .4em}
 </tbody>
 </table></div>
 <p><strong>Order of use.</strong> Annealing or normalizing prepares the structure; hardening then tempering gives the final property balance. Tempering always follows hardening.</p>
-<p><strong>Conclusion.</strong> Choose the process by the property needed: annealing for softness, normalizing for fine uniform grains and strength, hardening for hardness, tempering to buy back toughness and ductility. Values differ between notes and slides in places (<a href="Unit-3_Concepts.html#m8">Concepts M8</a>). This is also assignment item 4.</p></div></details>
+<p><strong>Conclusion.</strong> Choose the process by the property needed: annealing for softness, normalizing for fine uniform grains and strength, hardening for hardness, tempering to buy back toughness and ductility. Values differ between notes and slides in places (<a href="Unit-3_Notes.html#m8">Notes M8</a>). This is also assignment item 4.</p></div></details>
 </section>
 
 </section><section class="sec"><h2 id="tough6">Group Tough: Q117 to Q120</h2>
@@ -3495,7 +3553,7 @@ h3{margin:1.2em 0 .4em}
 <tr><td data-l="Rule">Electronegativity</td><td data-l="Condition">similar values</td><td data-l="Example from the course">a large difference gives compounds, for example Na and Cl forming NaCl</td></tr>
 </tbody>
 </table></div>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mtext> size difference</mtext><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>u</mi><mi>t</mi><mi>e</mi></mrow></msub><mo>−</mo><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\ \text{size difference}=\dfrac{r_{solute}-r_{solvent}}{r_{solvent}}\times100</annotation></semantics></math></span></p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mtext> size difference</mtext><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>u</mi><mi>t</mi><mi>e</mi></mrow></msub><mo>−</mo><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\ \text{size difference}=\dfrac{r_{solute}-r_{solvent}}{r_{solvent}}\times100</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mi mathvariant="normal">%</mi><mtext> </mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mtext>size difference</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>u</mi><mi>t</mi><mi>e</mi></mrow></msub><mo>−</mo><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mfrac><mo>×</mo><mn>100</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}&amp;\%\  \\ &amp; \text{size difference} \\ &amp;=\dfrac{r_{solute}-r_{solvent}}{r_{solvent}}\times100\end{aligned}</annotation></semantics></math></span></span></p>
 <p><strong>Example.</strong> Cu-Ni dissolves completely in the liquid and in the solid. Cu-Zn with more than 30 % Zn shows a second phase because zinc has limited solubility in copper.</p>
 <p>Full answers: <a href="#U3-Q6">QB 6</a>, <a href="#U3-Q61">QB 61</a>, <a href="#U3-Q98">QB 98</a>.</p></div></details>
 </section>
@@ -3518,7 +3576,7 @@ h3{margin:1.2em 0 .4em}
 <tr><td data-l="Term">Lever rule</td><td data-l="Meaning">fraction of a phase = opposite arm / whole tie line</td><td data-l="Significance">gives phase fractions</td></tr>
 </tbody>
 </table></div>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mi>L</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mn>0</mn></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac><mspace width="2em"/><msub><mi>W</mi><mi>α</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">W_L=\dfrac{C_\alpha-C_0}{C_\alpha-C_L}\qquad W_\alpha=\dfrac{C_0-C_L}{C_\alpha-C_L}</annotation></semantics></math></span></p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mi>L</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mn>0</mn></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac><mspace width="2em"/><msub><mi>W</mi><mi>α</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">W_L=\dfrac{C_\alpha-C_0}{C_\alpha-C_L}\qquad W_\alpha=\dfrac{C_0-C_L}{C_\alpha-C_L}</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>W</mi><mi>L</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mn>0</mn></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>W</mi><mi>α</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}W_L&amp;=\dfrac{C_\alpha-C_0}{C_\alpha-C_L}  \\  W_\alpha&amp;=\dfrac{C_0-C_L}{C_\alpha-C_L}\end{aligned}</annotation></semantics></math></span></span></p>
 <p><strong>Worked case.</strong> 35 wt% Ni at 1250 deg C: C_L = 32, C_alpha = 43, so W_L = 8/11 = 0.727 and W_alpha = 3/11 = 0.273 (72.7 % liquid, 27.3 % alpha). The reading (31.5 and 42.5) gives 68 % and 32 %.</p>
 <p>Full answers: <a href="#U3-Q17">QB 17</a>, <a href="#U3-Q22">QB 22</a>, <a href="#U3-Q23">QB 23</a>, <a href="#U3-Q99">QB 99</a>.</p></div></details>
 </section>
@@ -3527,7 +3585,7 @@ h3{margin:1.2em 0 .4em}
 <div class="qhead"><span class="id">U3-AS3</span><span class="src">Assignment 3 | Pearlite formation and effect of temperature</span></div>
 <div class="qtext"><p>Explain the formation of pearlite from austenite during the slow cooling of eutectoid steel, and discuss how transformation temperature affects the resulting pearlite microstructure and properties.</p></div>
 <details open><summary>Solution</summary><div class="ans"><p><strong>Formation.</strong> At 727 deg C the austenite (0.76 wt% C, FCC) changes to ferrite (BCC, 0.022 wt% C) + cementite (6.67 wt% C). Carbon diffuses from the ferrite regions into the cementite layers, so the product is layered. All the austenite becomes pearlite.</p>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>γ</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.76</mn><mo stretchy="false">)</mo><mtext> </mtext><mo>⟶</mo><mtext> </mtext><mi>α</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.022</mn><mo stretchy="false">)</mo><mo>+</mo><mrow><mi mathvariant="normal">F</mi><msub><mi mathvariant="normal">e</mi><mn>3</mn></msub><mi mathvariant="normal">C</mi></mrow><mtext> </mtext><mo stretchy="false">(</mo><mn>6.67</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\gamma\ (0.76)\ \longrightarrow\ \alpha\ (0.022)+\mathrm{Fe_3C}\ (6.67)</annotation></semantics></math></span></p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>γ</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.76</mn><mo stretchy="false">)</mo><mtext> </mtext><mo>⟶</mo><mtext> </mtext><mi>α</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.022</mn><mo stretchy="false">)</mo><mo>+</mo><mrow><mi mathvariant="normal">F</mi><msub><mi mathvariant="normal">e</mi><mn>3</mn></msub><mi mathvariant="normal">C</mi></mrow><mtext> </mtext><mo stretchy="false">(</mo><mn>6.67</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\gamma\ (0.76)\ \longrightarrow\ \alpha\ (0.022)+\mathrm{Fe_3C}\ (6.67)</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>γ</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.76</mn><mo stretchy="false">)</mo><mtext> </mtext></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>⟶</mo><mtext> </mtext><mi>α</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.022</mn><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mspace width="1em"/><mo>+</mo><mrow><mi mathvariant="normal">F</mi><msub><mi mathvariant="normal">e</mi><mn>3</mn></msub><mi mathvariant="normal">C</mi></mrow><mtext> </mtext><mo stretchy="false">(</mo><mn>6.67</mn><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}\gamma\ (0.76)\ &amp;\longrightarrow\ \alpha\ (0.022)  \\  &amp;\quad +\mathrm{Fe_3C}\ (6.67)\end{aligned}</annotation></semantics></math></span></span></p>
 <p><strong>Effect of transformation temperature.</strong></p>
 <div class="tsc"><table class="stk">
 <thead>
@@ -3568,7 +3626,7 @@ h3{margin:1.2em 0 .4em}
 <tr><td data-l="">Properties</td><td data-l="Annealing">soft, ductile</td><td data-l="Normalizing">stronger and tougher than annealed</td><td data-l="Hardening">hardest, brittle</td><td data-l="Tempering">hardness down, toughness and ductility up</td></tr>
 </tbody>
 </table></div>
-<p>(temperature differences between notes and slides are listed in <a href="Unit-3_Concepts.html#m8">Concepts M8</a>.)</p>
+<p>(temperature differences between notes and slides are listed in <a href="Unit-3_Notes.html#m8">Notes M8</a>.)</p>
 <p>Full answers: <a href="#U3-Q85">QB 85</a>, <a href="#U3-Q88">QB 88</a>, <a href="#U3-Q89">QB 89</a>, <a href="#U3-Q91">QB 91</a>, <a href="#U3-Q116">QB 116</a>.</p></div></details>
 </section>
 
@@ -3616,7 +3674,6 @@ h3{margin:1.2em 0 .4em}
 <text x="2" y="170" fill="currentColor" stroke="none" font-size="11">Temp</text>
 <text x="62" y="346" fill="currentColor" stroke="none" font-size="10">Schematic, not to scale. Temperatures are the values stated in the notes and slides.</text>
 </svg><figcaption>Schematic TTT diagram for eutectoid steel (not to scale).</figcaption></figure>
-
 <p><strong>Influence of cooling rate.</strong> The cooling path against the start curve, the nose (about 540 deg C) and the Ms line (about 240 deg C) decides the product. Slow cooling stays on the pearlite side. A path that misses the nose and holds in the bainite range gives bainite. A quench faster than the critical cooling rate gives martensite.</p>
 <div class="tsc"><table class="stk">
 <thead>
