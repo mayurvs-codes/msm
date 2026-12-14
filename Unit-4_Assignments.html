@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unit 4: Material Characterization, Testing and Surface Coating Technologies - Assignments and slide numericals</title><style>
+:root{--u:#3b6fd4;--bg:#f6f6f3;--fg:#1d2125;--mut:#5d646d;--card:#ffffff;--soft:#f3f4f6;--line:#e2e4e8;--box:#f5f8fc;--boxl:#dce5f2;--ok:#eef6f0;--okl:#b9d9c3}
+@media (prefers-color-scheme:dark){:root{--bg:#17191d;--fg:#e3e5e8;--mut:#a2a9b2;--card:#1f2227;--soft:#262a30;--line:#33383f;--box:#1d2330;--boxl:#2f3b50;--ok:#1b2a21;--okl:#2f4a39}}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+[id]{scroll-margin-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ut:color-mix(in srgb,var(--u) 80%,#000000)}
+@media (prefers-color-scheme:dark){body{--ut:color-mix(in srgb,var(--u) 45%,#ffffff)}}
+main{max-width:880px;margin:0 auto;padding:16px 20px 96px}
+.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--u);display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.top a,.top .off{white-space:nowrap;color:var(--fg);text-decoration:none;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--line);background:var(--card)}
+.top a:hover{background:var(--soft)}
+.top a.on{background:var(--u);border-color:var(--u);color:#fff;font-weight:600}
+.top .off{color:var(--mut);opacity:.6;cursor:not-allowed}
+.top .sep{width:1px;align-self:stretch;background:var(--line);margin:2px 4px}
+h1{font-size:1.55em;line-height:1.3;margin:.6em 0 .15em;font-weight:700}
+h1+p{color:var(--mut);margin:0 0 10px}
+h2{font-size:1.28em;line-height:1.35;border-bottom:2px solid var(--u);padding-bottom:5px;margin:2.4em 0 .8em;font-weight:700}
+h3{font-size:1.08em;margin:1.8em 0 .55em;font-weight:700;color:var(--fg);padding-left:10px;border-left:4px solid var(--u)}
+a{color:var(--ut)}
+p{margin:.6em 0}
+ul,ol{padding-left:1.5em;margin:.55em 0}
+li{margin:.35em 0}
+strong,b{font-weight:650}
+code{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:.9em}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.jump a{border:1px solid var(--line);color:var(--fg);background:var(--soft);border-radius:999px;padding:5px 12px;font-size:14px;line-height:1.3;text-decoration:none}
+.jump a:hover{border-color:var(--u)}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 11px;vertical-align:top;text-align:left;overflow-wrap:break-word}
+th{background:var(--soft);font-weight:650}
+.box{background:var(--box);border:1px solid var(--boxl);border-radius:10px;margin:14px 0 16px;overflow:hidden}
+.frow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 18px;padding:10px 16px;border-top:1px solid var(--boxl);align-items:baseline}
+.frow:first-child{border-top:0}
+.frow.wide{grid-template-columns:minmax(0,1fr)}
+.flab{font-weight:650;font-size:14.5px;color:var(--fg)}
+.fml{min-width:0}
+.fml>p{margin:.2em 0}
+.fml math{font-size:1.12em}
+.fml math[display=block]{width:fit-content;max-width:100%;margin:2px 0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:20px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.qhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mut);margin-bottom:8px;line-height:1.4}
+.qhead .id{background:var(--soft);border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:1px 8px;font-weight:700}
+.qhead .mk{border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:0 8px;font-weight:600}
+.qtext>p:first-child{margin-top:0}
+.opts{list-style:none;padding:0;margin:10px 0 6px;display:grid;gap:6px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts li{margin:0;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.opts .ok{color:var(--mut);margin-right:2px}
+details{margin-top:10px}
+details>summary{cursor:pointer;font-weight:650;color:var(--fg);list-style:none;padding:4px 0;display:inline-flex;align-items:center;gap:8px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--u);border-bottom:2px solid var(--u);transform:rotate(-45deg)}
+details[open]>summary::before{transform:rotate(45deg)}
+.ans{border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.ans li{margin:.45em 0}
+math{font-size:1.07em}
+math:not([display=block]),mstyle[displaystyle=false]{math-style:normal}
+math:not([display=block]) munder,math:not([display=block]) munderover{math-style:compact}
+math[display=block]{overflow-x:auto;overflow-y:hidden;padding:6px 0;margin:4px 0}
+.mw{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}
+.texerr{color:#cf222e}
+.mw,math[display=block]{scrollbar-width:thin}
+menclose[notation~=box]{border:1.5px solid var(--okl);padding:4px 10px;border-radius:6px;background:var(--ok)}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px}
+.card{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:16px 18px;background:var(--card)}
+.card h2{margin:0 0 2px;font-size:1.2em;border:0;padding:0}
+.card p{color:var(--mut);margin:0 0 12px}
+.card a{display:block;margin:8px 0;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--fg);text-decoration:none;font-weight:600}
+.card a:hover{border-color:var(--c)}
+.fab{position:fixed;right:14px;bottom:14px;z-index:6;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.dm-w{display:block}.dm-n{display:none}
+.tsc{overflow-x:auto;scrollbar-width:thin;margin:14px 0}.tsc table{margin:0}
+table.t-alt{display:none;width:auto;min-width:60%}
+@media (max-width:1000px){table.t-wide.t10{display:none}table.t-alt.t10{display:table}}
+@media (max-width:700px){table.t-wide{display:none}table.t-alt{display:table}}
+@media (max-width:700px){.dm-w{display:none}.dm-n{display:block}table.stk,table.stk tbody,table.stk tr,table.stk td{display:block;width:100%}table.stk thead{display:none}table.stk tr{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;overflow:hidden;background:var(--card)}table.stk td{border:0;border-top:1px solid var(--line);padding:6px 10px}table.stk td:first-child{border-top:0;background:var(--soft);font-weight:600}table.stk td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--mut)}}
+@media (max-width:640px){body{font-size:16px}main{padding:10px 12px 88px}.q{padding:12px 13px}h1{font-size:1.32em}h2{font-size:1.16em}.opts.two{grid-template-columns:1fr}table{font-size:14px}th,td{padding:6px 7px}.frow{grid-template-columns:minmax(0,1fr);padding:9px 12px}.flab{font-size:13.5px;color:var(--mut)}.top{gap:5px;padding:6px 8px}.top a,.top .off{padding:5px 9px;font-size:13.5px}.fab{right:10px;bottom:10px;padding:7px 13px;font-size:13px}}
+:root{--navh:52px;--h2h:46px}
+.lg{display:inline}.sh{display:none}
+.sec>h2{position:sticky;top:var(--navh);z-index:3;background:var(--bg);height:var(--h2h);margin:2.2em 0 .6em;padding:12px 0 6px;font-size:1.15em;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+.sub>h3{position:sticky;top:calc(var(--navh) + var(--h2h));z-index:2;background:var(--bg);margin:1.4em 0 .5em;padding:7px 10px;line-height:1.35;font-size:1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 6px -6px rgba(0,0,0,.12)}
+[id]{scroll-margin-top:calc(var(--navh) + var(--h2h) + 44px)}
+.sec>h2[id],.sub>h3[id]{scroll-margin-top:var(--navh)}
+.idx{display:none}
+.idx b,.idxp b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:4px 8px 8px}
+.idx a,.idxp a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:var(--fg);border-radius:6px;padding:5px 8px;font-size:13.5px;line-height:1.35}
+.idx a:hover,.idxp a:hover{background:var(--soft)}
+.idx a.i2,.idxp a.i2{font-weight:700;margin-top:10px;border-top:1px solid var(--line);border-radius:0 0 6px 6px;padding-top:9px}
+.idx a.i3,.idxp a.i3{padding-left:18px;color:var(--fg)}
+.idx .n,.idxp .n{flex:0 0 auto;color:var(--mut);font-size:12px;font-weight:600;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 7px;height:fit-content}
+.idxm{position:static;margin-left:auto}
+.idxm>summary{list-style:none;cursor:pointer;white-space:nowrap;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--u);background:var(--u);color:#fff;font-weight:600}
+.idxm>summary::-webkit-details-marker{display:none}
+.idxm>summary::before{content:"\2630  Index"}
+.idxm[open]>summary::before{content:"\2715  Close"}
+.top .idxp a{border:0;background:none;white-space:normal;color:var(--fg);font-size:14px;padding:7px 8px}
+.top .idxp a:hover{background:var(--soft)}
+.top .idxp a.i2{border-top:1px solid var(--line);border-radius:0}
+.idxm[open]>summary{background:var(--card);color:var(--fg)}
+details.idxm>summary::before,details.idxm[open]>summary::before{width:auto;height:auto;border:0;transform:none;display:inline}
+.idxp{position:absolute;left:8px;right:8px;top:100%;margin-top:6px;max-height:62vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:9}
+@media (min-width:1180px){
+ body.has-idx{padding-left:290px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:var(--navh);bottom:0;width:280px;overflow-y:auto;padding:12px 10px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (min-width:701px) and (max-width:1179px){:root{--navh:60px}}
+@media (max-width:700px){:root{--navh:86px;--h2h:42px}.lg{display:none}.sh{display:inline}.top{height:var(--navh);align-content:flex-start}.sec>h2{font-size:1.02em;padding:11px 0 6px}.sub>h3{font-size:.95em}}
+@media print{.idx,.idxm{display:none}body.has-idx{padding-left:0}.sec>h2,.sub>h3{position:static}}
+.top{display:block;padding:0}
+.top .row1,.top .row2{display:flex;align-items:center;gap:6px;padding:7px 12px;overflow-x:auto;scrollbar-width:none}
+.top .row2{border-top:1px solid var(--line);background:var(--soft)}
+.top .row1{overflow:visible}
+.top .row2 a,.top .row2 .off{flex:0 0 auto}
+.idxm .idxp{left:8px;right:8px}
+.idx details.iu>summary,.idxp details.iu>summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:7px 8px;border-top:1px solid var(--line)}
+.idx a.on,.idxp a.on,.top .idxp a.on{background:var(--u);color:#fff}
+.idx b{margin-top:14px}
+.mrow .mlink{display:flex;justify-content:space-between;gap:10px}
+:root{--navh:98px}
+@media (min-width:701px){:root{--navh:98px}}
+@media (min-width:780px){
+ body.has-idx{padding-left:226px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:0;bottom:0;width:216px;overflow-y:auto;padding:4px 8px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (max-width:700px){:root{--navh:92px}.top{height:var(--navh)}.top .row1,.top .row2{padding:6px 8px;gap:4px}.top .row1 a,.top .row1 .off{padding:6px 8px}.top .idxm>summary{padding:6px 9px;font-size:13px}}
+@media print{body.has-idx{padding-left:0}.idx{display:none!important}}
+@media print{.top,.jump,.fab{display:none}body{font-size:12pt;background:#fff;color:#000}.q,.box{break-inside:avoid;box-shadow:none}details>summary{display:none}}
+.sbars{margin:10px 0 16px}
+.sbar{display:grid;grid-template-columns:minmax(0,17em) minmax(60px,1fr) 3.6em;gap:10px;align-items:center;margin:6px 0}
+.sbar .sl{line-height:1.3}.sbar .st{height:12px}
+.sbar .st i{display:block;height:100%;background:#3b6fd4;border-radius:0 4px 4px 0}
+.sbar .sv{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.sbar{grid-template-columns:1fr 3.6em;gap:3px 8px}.sbar .sl{grid-column:1/-1}}
+@media print{.sbar .st i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* reading layout shared with the other subjects: compact lines, one idea per line */
+body{font-size:16px;line-height:1.5}
+main{max-width:760px}
+p{margin:5px 0}
+ul,ol{margin:4px 0 8px;padding-left:1.6em}
+li{margin:2px 0;line-height:1.5}
+li>p{margin:2px 0}
+li>ul,li>ol{margin:2px 0}
+.ans{padding-top:8px}
+.ans>p,.qtext>p{margin:5px 0}
+.ans>p>strong:first-child{display:block;margin-bottom:2px}
+math{line-height:1.4;font-size:1.1em}
+math[display=block]{margin:8px 0;padding:2px 0;white-space:nowrap}
+.q{padding:14px 18px;margin:20px 0}
+.qhead{margin-bottom:8px}
+.tag{display:inline-block;border-radius:999px;padding:1px 9px;font-weight:700;font-size:12px;color:#fff;text-decoration:none;line-height:1.5}
+a.tag:hover{filter:brightness(1.12)}
+.tag.ex{background:#b3261e}.tag.va{background:#9a5800}.tag.pv{background:#6a3fb5}
+.q:has(.qhead .tag.ex){border-left:6px solid #b3261e;background:color-mix(in srgb,#b3261e 6%,var(--card))}
+.q:has(.qhead .tag.va):not(:has(.qhead .tag.ex)){border-left:6px solid #9a5800;background:color-mix(in srgb,#9a5800 7%,var(--card))}
+.q:has(.qhead .tag.pv){border-left:6px solid #6a3fb5;background:color-mix(in srgb,#6a3fb5 7%,var(--card));margin-left:22px}
+.pyqkey{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card);line-height:2}
+@media (max-width:640px){.q:has(.qhead .tag.pv){margin-left:10px}}
+.box{margin:14px 0}
+table{margin:10px 0;line-height:1.45}
+th,td{padding:6px 10px}
+h2{margin:1.8em 0 .6em}
+h3{margin:1.2em 0 .4em}
+/* detailed index: question links under each heading */
+.qn{display:flex;flex-wrap:wrap;gap:4px;padding:3px 8px 8px 12px}
+.idx .qn a,.top .idxp .qn a,.toc .qn a{display:inline-block;font-size:11.5px;line-height:1.2;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--soft);color:var(--fg);text-decoration:none;white-space:nowrap}
+.idx .qn a:hover,.top .idxp .qn a:hover,.toc .qn a:hover{border-color:var(--u)}
+/* detailed home page */
+.units{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.units a{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:6px 10px;text-decoration:none;color:var(--fg);font-size:14px;background:var(--card)}
+.home.detail{display:block}
+.home.detail .card{margin:16px 0;scroll-margin-top:calc(var(--navh) + 8px)}
+.home.detail .card a.open{display:block;margin:10px 0 0;font-weight:650}
+.toc{margin:6px 0 4px}
+.toc>a{display:flex;justify-content:space-between;gap:8px;margin:0;padding:4px 8px;border:0;background:none;border-radius:6px;font-size:14px;line-height:1.35;text-decoration:none;color:var(--fg)}
+.toc>a.t2{font-weight:650;border-top:1px solid var(--line);border-radius:0;margin-top:4px;padding-top:7px}
+.toc>a.t3{padding-left:20px}
+.toc .n,.idx .n,.idxp .n{color:var(--mut);font-size:12px}
+@media (max-width:640px){body{font-size:16px}.q{padding:12px 12px}}
+.home.detail h3.bm{border:0;padding:0;margin:14px 0 4px;font-size:1em}
+.mrow{border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:2px 8px 4px}
+.home.detail .card .mrow a.mlink{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;padding:8px 2px 4px;border:0;background:none;text-decoration:none;color:var(--fg)}
+.mrow .toc{margin:0}
+.mrow .toc>summary{font-weight:500;font-size:13.5px;color:var(--mut)}
+.jump.marks a.on{background:var(--u);border-color:var(--u);color:#fff}
+/* headings wrap in full and scroll with the page; only the header stays pinned */
+.sec>h2,.sub>h3{position:static;height:auto;white-space:normal;overflow:visible;text-overflow:clip;box-shadow:none}
+.sub>h3{padding:0 0 0 10px}
+[id],.sec>h2[id],.sub>h3[id]{scroll-margin-top:calc(var(--navh) + 12px)}
+.top .row2 .sh,.top .row1 .sh{display:none}
+.idx b{margin-top:10px}
+.mw .katex,.ans .katex,.qtext .katex{max-width:100%}
+@media (max-width:900px){.top .row2 a,.top .row2 .off{padding:6px 8px;font-size:13px}}
+@media (max-width:700px){.top .row1 .lg,.top .row2 .lg{display:none}.top .row1 .sh,.top .row2 .sh{display:inline}
+ .top .row2 a,.top .row2 .off{flex:1 1 auto;text-align:center;padding:6px 3px;font-size:12.5px}.top .row2{gap:3px}
+ math[display=block]{font-size:.94em}.dm-n math[display=block]{font-size:.86em}.q{padding:12px 10px}
+ main .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;scrollbar-width:thin}
+ .dm-w .katex,.dm-n .katex,main .katex:has(math[display=block]){display:block}}
+@media (min-width:780px){body.has-idx .jump:not(.marks),body.has-idx .units{display:none}}
+@media (max-width:700px){.top:not(:has(.row2)){height:auto}:root:not(:has(.row2)){--navh:52px}}
+.fig{margin:14px 0;padding:10px 10px 6px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;font-family:system-ui,"Segoe UI",sans-serif}
+.fig figcaption{font-size:13.5px;color:var(--mut);text-align:center;margin-top:4px}
+@media (min-width:780px) and (max-width:900px){.dm-w{display:none}.dm-n{display:block}table.t-wide{display:none}table.t-alt{display:table}}
+table.t-wide.t10 th,table.t-wide.t10 td{padding:5px 4px;font-size:13px}
+table.t-wide.t10 math{font-size:1em}
+/* figures */
+.mrow .mlink{gap:10px}.mrow .mlink .n{white-space:nowrap}
+@media (max-width:420px){li>.katex,p>.katex,li>.mw>.katex,p>.mw>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
+.fig{margin:14px auto;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:14px;color:var(--mut)}
+.fig svg text{fill:var(--fg)}
+.fig{margin:24px auto}
+.exam{border:1px solid var(--u);border-left:5px solid var(--u);border-radius:10px;padding:10px 16px;margin:12px 0 18px;background:color-mix(in srgb,var(--u) 7%,transparent)}.exam>p:first-child{margin-top:0;color:var(--u);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.04em}.exam h4{margin:12px 0 4px}.fig{margin:14px auto;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:14px;color:var(--mut)}
+.fig svg text{fill:var(--fg)}
+.fig{margin:14px auto}
+.exam h4{margin:8px 0 2px}
+.fig svg{max-width:min(100%,560px)!important}
+:root{--u:#b5652a}:root{--u:#b5652a}</style></head><body id="top" class="has-idx"><nav class="top"><div class="row1"><a href="index.html">Home</a><a href="Unit-1_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>1</a><a href="Unit-2_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>2</a><a href="Unit-3_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>3</a><a href="Unit-4_Notes.html" class="on"><span class="lg">Unit </span><span class="sh">U</span>4</a><a href="PYQ_Home.html">PYQ</a><details class="idxm"><summary></summary><div class="idxp"><b>On this page</b><a class="i2" href="#assign">Unit 4 assignments</a><a class="i2" href="#asg">Assignment questions<span class="n">10</span></a></div></details></div><div class="row2"><a href="Unit-4_Notes.html">Notes</a><a href="Unit-4_Formulas-and-Methods.html"><span class="lg">Formula Sheet</span><span class="sh">Formulas</span></a><a href="Unit-4_Question-Bank-Solved.html"><span class="lg">Question Bank</span><span class="sh">QB</span></a><a href="Unit-4_Assignments.html" class="on">Assignments</a><a href="PYQ_Unit-4.html">PYQs</a><a href="Unit-4_Checklist.html">Checklist</a><a href="Unit-4_Derivations.html">Derivations</a><a href="Unit-4_Marks.html"><span class="lg">Marks-wise</span><span class="sh">Marks</span></a></div></nav><aside class="idx"><b>On this page</b><a class="i2" href="#assign">Unit 4 assignments</a><a class="i2" href="#asg">Assignment questions<span class="n">10</span></a></aside><main><h1>Unit 4: Material Characterization, Testing and Surface Coating Technologies - Assignments and slide numericals</h1><p>Material Science and Metallurgy (UE25ME231A)</p><div class="jump"><a href="#assign">Unit 4 assignments</a><a href="#asg">Assignment questions</a></div><section class="sec"><h2 id="assign">Unit 4 assignments</h2>
+<p>The Unit 4 assignment has six questions. Each is also a question-bank question, and its full answer is given here. The Unit 4 slides work no numericals.</p>
+<div class="pyqkey"><b>Past paper colours.</b> <span class="tag ex">Asked in PYQ</span> the same question was asked in a past paper (the badge opens it). <span class="tag va">Below</span> a past paper asked a variant or a similar question; it follows with its solution, marked <span class="tag pv">past paper question</span>.</div>
+
+</section><section class="sec"><h2 id="asg">Assignment questions</h2>
+<section class="q" id="U4-AS1">
+<div class="qhead"><span class="id">U4-AS1</span><span class="src">Assignment 1 | Hooke&#x27;s law (same as QB 13)</span></div>
+<div class="qtext"><p>Explain what Hooke's Law states regarding stress and strain up to the proportional limit.</p></div>
+<details open><summary>Solution</summary><div class="ans"><p>Up to the proportional limit, stress is directly proportional to strain, and the material is elastic:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>σ</mi><mo>=</mo><mi>E</mi><mtext> </mtext><mi>ε</mi></mrow><annotation encoding="application/x-tex">\sigma=E\,\varepsilon</annotation></semantics></math></span></p>
+<p>The constant of proportionality is Young's modulus E, the slope of the straight line.</p>
+<p>This is also assignment item 1. See <a href="Unit-4_Notes.html#c2">Notes C2</a>.</p></div></details>
+</section>
+
+<section class="q" id="U4-AS2">
+<div class="qhead"><span class="id">U4-AS2</span><span class="src">Assignment 2 | Modulus of resilience (same as QB 21)</span></div>
+<div class="qtext"><p>Write the mathematical expression for the modulus of resilience in terms of stress and Young's modulus.</p></div>
+<details open><summary>Solution</summary><div class="ans"><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>U</mi><mi>r</mi></msub><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>E</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">U_r=\dfrac{\sigma^2}{2E}</annotation></semantics></math></span></p>
+<p>sigma is the stress at the elastic limit (point A on the slide) and E is Young's modulus.</p>
+<p>Same as <a href="Unit-4_Question-Bank-Solved.html#U4-Q20">Q20</a>; also assignment item 2. See <a href="Unit-4_Formulas-and-Methods.html#m4">Method 4</a>.</p></div></details>
+</section>
+
+<section class="q" id="U4-AS3">
+<div class="qhead"><span class="id">U4-AS3</span><span class="src">Assignment 3 | Constant creep rate (same as QB 78)</span><span class="tag va">1 similar question from past papers below</span></div>
+<div class="qtext"><p>Explain how a balance between work hardening and recovery effects establishes a constant creep rate during secondary steady-state creep.</p></div>
+<details open><summary>Solution</summary><div class="ans"><p><strong>Statement.</strong> In secondary creep the creep rate is constant because work hardening and recovery balance each other.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" width="560" role="img" aria-label="Schematic creep curve with instantaneous strain, primary, secondary and tertiary creep and rupture" font-family="sans-serif" font-size="12" fill="none" stroke="currentColor" stroke-width="1.6">
+<line x1="60" y1="280" x2="520" y2="280"/><line x1="60" y1="280" x2="60" y2="30"/>
+<path d="M60,235 C80,185 105,170 150,160 L330,125 C400,108 450,85 490,40" stroke="#b5652a" stroke-width="2.4"/>
+<line x1="150" y1="280" x2="150" y2="60" stroke-dasharray="3 3" stroke-opacity=".6"/>
+<line x1="350" y1="280" x2="350" y2="60" stroke-dasharray="3 3" stroke-opacity=".6"/>
+<line x1="490" y1="280" x2="490" y2="40" stroke-dasharray="4 3" stroke-opacity=".6"/>
+<text x="75" y="75" fill="currentColor" stroke="none">primary</text><text x="75" y="92" fill="currentColor" stroke="none" font-size="11">rate falls</text>
+<text x="205" y="75" fill="currentColor" stroke="none">secondary</text><text x="205" y="92" fill="currentColor" stroke="none" font-size="11">constant rate</text>
+<text x="385" y="75" fill="currentColor" stroke="none">tertiary</text><text x="385" y="92" fill="currentColor" stroke="none" font-size="11">rate rises</text>
+<text x="472" y="30" fill="currentColor" stroke="none" font-size="11">rupture</text>
+<line x1="60" y1="235" x2="60" y2="280" stroke="#c0392b" stroke-width="3"/><text x="66" y="262" fill="#c0392b" stroke="none" font-size="11">instantaneous strain</text>
+<text x="18" y="150" fill="currentColor" stroke="none" font-size="11">strain</text>
+<text x="270" y="312" fill="currentColor" stroke="none">time</text>
+<text x="62" y="326" fill="currentColor" stroke="none" font-size="10">Schematic of the curve (no values read).</text>
+</svg><figcaption>The straight middle part of the curve is secondary creep with a constant (minimum) rate. Schematic, no values read.</figcaption></figure>
+<p><strong>Explanation.</strong></p>
+<ol>
+<li>In primary creep the rate falls because work hardening raises the resistance of the metal to further deformation.</li>
+<li>At high temperature atoms and dislocations are more mobile, and dislocations overcome obstacles by climb. This is recovery, which softens the metal.</li>
+<li>In the secondary stage the hardening from deformation and the softening from recovery are equal.</li>
+<li>Because the two effects cancel, the strain rate neither falls nor rises, so the curve is a straight line with a constant rate, the minimum creep rate.</li>
+</ol>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>Action on creep rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Work hardening</td>
+<td>lowers the rate</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>raises the rate</td>
+</tr>
+<tr>
+<td>Both equal</td>
+<td>rate constant (secondary stage)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Later.</strong> When necking or voids reduce the section, the balance is lost and the rate rises (tertiary creep).</p>
+<p>Same as assignment item 3. See <a href="Unit-4_Notes.html#h5">Notes H5</a>.</p></div></details>
+</section>
+
+<section class="q" id="PYQ-P13-5b">
+<div class="qhead"><span class="id">PYQ-P13-5b</span><span class="mk">10 marks</span><span class="src">Similar question of U4-AS3. Asked 4 times: May 2026 UE20ME201 Q5.b (10m); Dec 2024 UE23ME231A Q4.a (8m); Dec 2023 UE22ME231A Q4.b (8m); Jul 2016 UE14ME202 Q2.c (8m)</span><span class="tag pv">Similar past paper question</span></div>
+<div class="qtext"><p><img src="pyq-img/P13-5b.png" width="675" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.b as printed in the May 2026 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><figure class="fig"><img src="fig-img/s4-087-creep-curve.png" alt="Creep curve with its three stages (slide)" loading="lazy" style="max-width:100%;max-height:460px;width:auto;height:auto;background:#fff;border-radius:6px"><figcaption>Creep curve with its three stages (slide)</figcaption></figure>
+<figure class="fig"><img src="fig-img/s4-093-creep-temp.png" alt="Effect of temperature and stress on creep (slide)" loading="lazy" style="max-width:100%;max-height:460px;width:auto;height:auto;background:#fff;border-radius:6px"><figcaption>Effect of temperature and stress on creep (slide)</figcaption></figure>
+<h4>Definition</h4>
+<p>Creep is a time-dependent, slow, progressive deformation at constant stress, usually at high temperature. It becomes noticeable at about 30 % of the melting point (the slide also writes 0.5 Tm). Found in boilers, gas turbines and ovens.</p>
+<h4>Creep test and curve</h4>
+<p>A constant tensile load below yield acts on a specimen at constant temperature; strain is recorded against time. The instantaneous strain at loading is not creep.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Rate</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Stage">Primary (transient)</td><td data-l="Rate">decreasing</td><td data-l="Cause">work hardening</td></tr>
+<tr><td data-l="Stage">Secondary (steady state)</td><td data-l="Rate">constant, minimum creep rate</td><td data-l="Cause">work hardening and recovery balance</td></tr>
+<tr><td data-l="Stage">Tertiary</td><td data-l="Rate">increasing, to rupture</td><td data-l="Cause">necking, internal voids, smaller section</td></tr>
+</tbody>
+</table></div>
+<p>Secondary creep is the most important stage, since most working components are in it.</p>
+<h4>Logarithmic creep</h4>
+<p>At low temperature: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mi>α</mi><mi>ln</mi><mo rspace="0.17em">⁡</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">\varepsilon=\alpha\ln t</annotation></semantics></math></span>.</p>
+<h4>High-temperature mechanisms</h4>
+<ul>
+<li>Vacancy concentration rises and diffusion speeds up.</li>
+<li>Dislocations climb over obstacles.</li>
+<li>Grain-boundary sliding gives intergranular cracks.</li>
+</ul>
+<p><strong>Exam-ready conclusion:</strong> creep has three stages; the steady secondary stage sets the design life and the tertiary stage ends in rupture.</p>
+<p>Read more: <a href="Unit-4_Notes.html#h">Unit 4 notes, topic H</a>.</p></div></details>
+</section>
+
+<section class="q" id="U4-AS4">
+<div class="qhead"><span class="id">U4-AS4</span><span class="src">Assignment 4 | Brinell, Rockwell and Vickers (same as QB 84)</span><span class="tag va">1 similar question from past papers below</span></div>
+<div class="qtext"><p>Compare the indentation techniques, indenter geometries, and load applications of Brinell, Rockwell, and Vickers hardness tests.</p></div>
+<details open><summary>Solution</summary><div class="ans"><p>Hardness is the ability of a material to withstand indentation or scratches. Brinell and Rockwell are macro hardness tests; the load is more than 1 kg. Vickers is also a standard indentation test.</p>
+<p>The full details of each test are in <a href="Unit-4_Notes.html#j">Notes J</a> and <a href="Unit-4_Formulas-and-Methods.html#m8">Method 8</a>. The comparison table below is built from those sections.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Brinell</th>
+<th>Rockwell</th>
+<th>Vickers</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Indenter</td><td data-l="Brinell">steel ball, 1 to 10 mm diameter</td><td data-l="Rockwell">steel ball (B scale) or diamond cone, 120 degrees (C scale)</td><td data-l="Vickers">square-based diamond pyramid, 136 degrees between opposite faces</td></tr>
+<tr><td data-l="">Load</td><td data-l="Brinell">a chosen load set with the load selector, held 10 to 15 s for iron and steel</td><td data-l="Rockwell">a minor load first (seats the indenter, reference depth), then a major load</td><td data-l="Vickers">load P in kgf, applied to the diamond pyramid</td></tr>
+<tr><td data-l="">What is measured</td><td data-l="Brinell">diameter of the impression, with a microscope</td><td data-l="Rockwell">penetration, read directly from the scale</td><td data-l="Vickers">diagonals of the impression, mean diagonal d</td></tr>
+<tr><td data-l="">Formula</td><td data-l="Brinell"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>H</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">BHN</annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mi>P</mi><mrow><mfrac><mrow><mi>π</mi><mi>D</mi></mrow><mn>2</mn></mfrac><mrow><mo fence="true">[</mo><mi>D</mi><mo>−</mo><msqrt><mrow><msup><mi>D</mi><mn>2</mn></msup><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup></mrow></msqrt><mo fence="true">]</mo></mrow></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">=\dfrac{P}{\frac{\pi D}{2}\left[D-\sqrt{D^2-d^2}\right]}</annotation></semantics></math></span></td><td data-l="Rockwell">none; number read from the scale</td><td data-l="Vickers"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>H</mi><mi>N</mi><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>1.854</mn><mtext> </mtext><mi>P</mi></mrow><msup><mi>d</mi><mn>2</mn></msup></mfrac></mstyle></mrow><annotation encoding="application/x-tex">VHN=\dfrac{1.854\,P}{d^2}</annotation></semantics></math></span></td></tr>
+<tr><td data-l="">Suited to</td><td data-l="Brinell">less hard material, bulk; large impression averages a bigger region</td><td data-l="Rockwell">B scale: low and medium carbon steels; C scale: harder material such as cast iron</td><td data-l="Vickers">very hard material (diamond does not deform at high loads); small test regions</td></tr>
+</tbody>
+</table></div>
+<p>( to 7.3. The notes' comparison table is mis-aligned in extraction; the rows above follow the section texts and the slides.)</p>
+<p><strong>Diagram of the indenters.</strong> Brinell: ball pressed into the surface, circular impression of diameter d. Rockwell: ball or cone, depth measured. Vickers: pyramid, square impression with diagonals measured.</p>
+<p><strong>Conclusion.</strong> Brinell and Vickers give a number from a formula using the impression size; Rockwell gives the number directly from the scale. Same as assignment item 4. See <a href="Unit-4_Formulas-and-Methods.html#m8">Method 8</a> and <a href="Unit-4_Question-Bank-Solved.html#U4-Q59">Q59</a>.</p></div></details>
+</section>
+
+<section class="q" id="PYQ-P12-4b">
+<div class="qhead"><span class="id">PYQ-P12-4b</span><span class="mk">8 marks</span><span class="src">Similar question of U4-AS4. Asked 3 times: Dec 2025 UE24ME231A Q4.b (8m); Jul 2025 UE20ME201 Q5.b (10m); May 2024 UE20ME201 Q5.b (10m)</span><span class="tag pv">Similar past paper question</span></div>
+<div class="qtext"><p><img src="pyq-img/P12-4b.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.b as printed in the Dec 2025 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><figure class="fig"><img src="fig-img/s4-118-brinell.png" alt="Brinell hardness tester (slide)" loading="lazy" style="max-width:100%;max-height:460px;width:auto;height:auto;background:#fff;border-radius:6px"><figcaption>Brinell hardness tester (slide)</figcaption></figure>
+<figure class="fig"><img src="fig-img/s4-122-rockwell.png" alt="Rockwell hardness test (slide)" loading="lazy" style="max-width:100%;max-height:460px;width:auto;height:auto;background:#fff;border-radius:6px"><figcaption>Rockwell hardness test (slide)</figcaption></figure>
+<h4>Definition</h4>
+<p>Hardness is the ability of a material to withstand indentation or scratches. Macro hardness (Brinell, Rockwell) uses more than 1 kg; micro hardness (Knoop) uses less than 1 kg for thin parts and plated surfaces.</p>
+<h4>Tests compared</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Brinell</th>
+<th>Rockwell</th>
+<th>Vickers</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Indenter</td><td data-l="Brinell">steel ball 1 to 10 mm</td><td data-l="Rockwell">ball (B) or 120 degree diamond cone (C)</td><td data-l="Vickers">diamond pyramid, 136 degrees</td></tr>
+<tr><td data-l="">Load</td><td data-l="Brinell">chosen load, held 10 to 15 s</td><td data-l="Rockwell">minor then major load</td><td data-l="Vickers">load P in kgf</td></tr>
+<tr><td data-l="">Reading</td><td data-l="Brinell">impression diameter, formula</td><td data-l="Rockwell">scale reading, no formula</td><td data-l="Vickers">mean diagonal, formula</td></tr>
+<tr><td data-l="">Suited to</td><td data-l="Brinell">less hard, bulk material</td><td data-l="Rockwell">B: low and medium carbon steels; C: harder material</td><td data-l="Vickers">very hard material; small regions</td></tr>
+</tbody>
+</table></div>
+<h4>Formulas</h4>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mi>H</mi><mi>N</mi><mo>=</mo><mfrac><mi>P</mi><mrow><mfrac><mrow><mi>π</mi><mi>D</mi></mrow><mn>2</mn></mfrac><mrow><mo fence="true">[</mo><mi>D</mi><mo>−</mo><msqrt><mrow><msup><mi>D</mi><mn>2</mn></msup><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup></mrow></msqrt><mo fence="true">]</mo></mrow></mrow></mfrac><mspace width="2em"/><mi>V</mi><mi>H</mi><mi>N</mi><mo>=</mo><mfrac><mrow><mn>1.854</mn><mtext> </mtext><mi>P</mi></mrow><msup><mi>d</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">BHN=\dfrac{P}{\dfrac{\pi D}{2}\left[D-\sqrt{D^2-d^2}\right]}\qquad VHN=\dfrac{1.854\,P}{d^2}</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>B</mi><mi>H</mi><mi>N</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mi>P</mi><mrow><mfrac><mrow><mi>π</mi><mi>D</mi></mrow><mn>2</mn></mfrac><mo stretchy="false">[</mo><mi>D</mi><mo>−</mo><msqrt><mrow><msup><mi>D</mi><mn>2</mn></msup><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup></mrow></msqrt><mo stretchy="false">]</mo></mrow></mfrac></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>V</mi><mi>H</mi><mi>N</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mn>1.854</mn><mtext> </mtext><mi>P</mi></mrow><msup><mi>d</mi><mn>2</mn></msup></mfrac></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}BHN&amp;=\dfrac{P}{\dfrac{\pi D}{2}[D-\sqrt{D^2-d^2}]}  \\  VHN&amp;=\dfrac{1.854\,P}{d^2}\end{aligned}</annotation></semantics></math></span></span></p>
+<p>P in kgf; D, d in mm. Rockwell has no formula.</p>
+<p><strong>Exam-ready conclusion:</strong> Brinell and Vickers give a number from the impression size; Rockwell reads it directly from the scale.</p>
+<p>Hardness is the ability of a material to withstand indentation or scratches. Brinell and Rockwell are macro hardness tests; the load is more than 1 kg. Vickers is also a standard indentation test.</p>
+<p>The full details of each test are in <a href="Unit-4_Notes.html#j">Notes J</a> and <a href="Unit-4_Formulas-and-Methods.html#m8">Method 8</a>. The comparison table below is built from those sections.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Brinell</th>
+<th>Rockwell</th>
+<th>Vickers</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Indenter</td><td data-l="Brinell">steel ball, 1 to 10 mm diameter</td><td data-l="Rockwell">steel ball (B scale) or diamond cone, 120 degrees (C scale)</td><td data-l="Vickers">square-based diamond pyramid, 136 degrees between opposite faces</td></tr>
+<tr><td data-l="">Load</td><td data-l="Brinell">a chosen load set with the load selector, held 10 to 15 s for iron and steel</td><td data-l="Rockwell">a minor load first (seats the indenter, reference depth), then a major load</td><td data-l="Vickers">load P in kgf, applied to the diamond pyramid</td></tr>
+<tr><td data-l="">What is measured</td><td data-l="Brinell">diameter of the impression, with a microscope</td><td data-l="Rockwell">penetration, read directly from the scale</td><td data-l="Vickers">diagonals of the impression, mean diagonal d</td></tr>
+<tr><td data-l="">Formula</td><td data-l="Brinell"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>H</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">BHN</annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mi>P</mi><mrow><mfrac><mrow><mi>π</mi><mi>D</mi></mrow><mn>2</mn></mfrac><mrow><mo fence="true">[</mo><mi>D</mi><mo>−</mo><msqrt><mrow><msup><mi>D</mi><mn>2</mn></msup><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup></mrow></msqrt><mo fence="true">]</mo></mrow></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">=\dfrac{P}{\frac{\pi D}{2}\left[D-\sqrt{D^2-d^2}\right]}</annotation></semantics></math></span></td><td data-l="Rockwell">none; number read from the scale</td><td data-l="Vickers"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>H</mi><mi>N</mi><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>1.854</mn><mtext> </mtext><mi>P</mi></mrow><msup><mi>d</mi><mn>2</mn></msup></mfrac></mstyle></mrow><annotation encoding="application/x-tex">VHN=\dfrac{1.854\,P}{d^2}</annotation></semantics></math></span></td></tr>
+<tr><td data-l="">Suited to</td><td data-l="Brinell">less hard material, bulk; large impression averages a bigger region</td><td data-l="Rockwell">B scale: low and medium carbon steels; C scale: harder material such as cast iron</td><td data-l="Vickers">very hard material (diamond does not deform at high loads); small test regions</td></tr>
+</tbody>
+</table></div>
+<p>( to 7.3. The notes' comparison table is mis-aligned in extraction; the rows above follow the section texts and the slides.)</p>
+<p><strong>Diagram of the indenters.</strong> Brinell: ball pressed into the surface, circular impression of diameter d. Rockwell: ball or cone, depth measured. Vickers: pyramid, square impression with diagonals measured.</p>
+<p><strong>Conclusion.</strong> Brinell and Vickers give a number from a formula using the impression size; Rockwell gives the number directly from the scale. Same as assignment item 4. See <a href="Unit-4_Formulas-and-Methods.html#m8">Method 8</a> and <a href="Unit-4_Question-Bank-Solved.html#U4-Q59">Q59</a>.</p>
+<p>Read more: <a href="Unit-4_Notes.html#j">Unit 4 notes, topic J</a>.</p></div></details>
+</section>
+
+<section class="q" id="U4-AS5">
+<div class="qhead"><span class="id">U4-AS5</span><span class="src">Assignment 5 | FCC slip and HCP twinning (same as QB 100)</span><span class="tag va">1 similar question from past papers below</span></div>
+<div class="qtext"><p>Evaluate the metallurgical trade-offs involved when selecting between FCC metals undergoing slip and HCP metals undergoing twinning for cryogenic structural applications.</p></div>
+<details open><summary>Solution</summary><div class="ans"><p><strong>What the course gives.</strong></p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>FCC metals (slip)</th>
+<th>HCP metals (twinning)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Example in the slides</td><td data-l="FCC metals (slip)">Cu</td><td data-l="HCP metals (twinning)">Zn</td></tr>
+<tr><td data-l="">Slip systems</td><td data-l="FCC metals (slip)">many</td><td data-l="HCP metals (twinning)">few</td></tr>
+<tr><td data-l="">Deformation mode</td><td data-l="FCC metals (slip)">slip: atoms in a block move the same distance</td><td data-l="HCP metals (twinning)">twinning: planes move a fraction of a distance; mirror-image region</td></tr>
+<tr><td data-l="">Shear stress needed</td><td data-l="FCC metals (slip)">lower (slip)</td><td data-l="HCP metals (twinning)">higher (twinning)</td></tr>
+<tr><td data-l="">Favoured by</td><td data-l="FCC metals (slip)">higher temperature and gradual loading</td><td data-l="HCP metals (twinning)">low temperature and impact loading</td></tr>
+<tr><td data-l="">Lattice orientation</td><td data-l="FCC metals (slip)">very little change</td><td data-l="HCP metals (twinning)">changes in the twinned region</td></tr>
+<tr><td data-l="">Appearance</td><td data-l="FCC metals (slip)">thin lines</td><td data-l="HCP metals (twinning)">broad lines or bands</td></tr>
+<tr><td data-l="">Twin type</td><td data-l="FCC metals (slip)">annealing twins in FCC</td><td data-l="HCP metals (twinning)">mechanical twins in BCC and HCP</td></tr>
+</tbody>
+</table></div>
+<p><strong>Trade-offs read from the table.</strong></p>
+<ol>
+<li>Many slip systems give easy plastic deformation at a lower stress, so more ductile behaviour. In HCP metals slip is limited, so twinning matters.</li>
+<li>Twinning needs a higher stress, and is the mode favoured at low temperature and impact loading, which are cryogenic conditions.</li>
+<li>Brittle fracture is more likely when temperature falls or loading rate rises, and some materials show a ductile-to-brittle transition below a transition temperature. Such materials should be used above it.</li>
+</ol>
+<p><strong>Limit of the course material.</strong> The course gives no data for cryogenic temperatures and does not say which of FCC or HCP behaves better there, and it does not name the transition behaviour of FCC or HCP metals. So no recommendation is made beyond the comparison above: it shows the factors (number of slip systems, stress needed, mode favoured at low temperature) that a selection must weigh. Same as assignment item 5. See <a href="Unit-4_Notes.html#f6">Notes F6</a>.</p></div></details>
+</section>
+
+<section class="q" id="PYQ-P13-5a">
+<div class="qhead"><span class="id">PYQ-P13-5a</span><span class="mk">10 marks</span><span class="src">Similar question of U4-AS5. Asked 6 times: May 2026 UE20ME201 Q5.a (10m); Jul 2025 UE19ME201 Q5.b (10m); Dec 2023 UE21ME231A Q5.b (10m); Jul 2023 UE21ME231A Q5.a (10m); Dec 2021 UE20ME201 Q5.a (6m); Dec 2018 UE17ME201 Q2.a (8m)</span><span class="tag pv">Similar past paper question</span></div>
+<div class="qtext"><p><img src="pyq-img/P13-5a.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.a as printed in the May 2026 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><figure class="fig"><img src="fig-img/s4-055-slip.png" alt="Plastic deformation by slip (slide)" loading="lazy" style="max-width:100%;max-height:460px;width:auto;height:auto;background:#fff;border-radius:6px"><figcaption>Plastic deformation by slip (slide)</figcaption></figure>
+<figure class="fig"><img src="fig-img/s4-057-twinning.png" alt="Plastic deformation by twinning (slide)" loading="lazy" style="max-width:100%;max-height:460px;width:auto;height:auto;background:#fff;border-radius:6px"><figcaption>Plastic deformation by twinning (slide)</figcaption></figure>
+<h4>Definitions</h4>
+<ul>
+<li><strong>Single crystal:</strong> one grain, no grain boundaries. <strong>Polycrystal:</strong> many crystals of different orientation with boundaries.</li>
+<li><strong>Slip:</strong> plastic deformation by movement of dislocations along preferred planes and directions.</li>
+<li><strong>Slip system:</strong> the slip plane (preferred plane) plus the slip direction (direction in that plane).</li>
+<li><strong>Twinning:</strong> the atoms on one side of the twin boundary are a mirror image of those on the other; a shear force along the boundary shifts them.</li>
+</ul>
+<h4>Rules of slip</h4>
+<ol>
+<li>Slip occurs along certain planes and directions.</li>
+<li>The slip direction is the most closely packed direction.</li>
+<li>Slip occurs on the system with maximum shear stress, at about 45 degrees to the tensile load.</li>
+</ol>
+<h4>Twin types</h4>
+<p>Annealing twins: FCC metals. Mechanical twins: BCC and HCP metals.</p>
+<h4>Slip against twinning</h4>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Slip</th>
+<th>Twinning</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Atom movement</td><td data-l="Slip">all atoms in a block move the same distance</td><td data-l="Twinning">planes move a fraction of a distance</td></tr>
+<tr><td data-l="">Microscope</td><td data-l="Slip">thin lines</td><td data-l="Twinning">broad lines or bands</td></tr>
+<tr><td data-l="">Shear stress</td><td data-l="Slip">lower</td><td data-l="Twinning">higher</td></tr>
+<tr><td data-l="">Metals</td><td data-l="Slip">many slip systems, Cu (FCC)</td><td data-l="Twinning">few slip systems, Zn (HCP)</td></tr>
+<tr><td data-l="">Favoured by</td><td data-l="Slip">higher temperature, gradual loading</td><td data-l="Twinning">low temperature, impact loading</td></tr>
+<tr><td data-l="">Orientation</td><td data-l="Slip">little change</td><td data-l="Twinning">changes in twinned region</td></tr>
+</tbody>
+</table></div>
+<p><strong>Exam-ready conclusion:</strong> slip is the easier mode; twinning takes over where slip systems are limited.</p>
+<p>Read more: <a href="Unit-4_Notes.html#f">Unit 4 notes, topic F</a>.</p></div></details>
+</section>
+
+<section class="q" id="U4-AS6">
+<div class="qhead"><span class="id">U4-AS6</span><span class="src">Assignment 6 | Fatigue life of aluminium alloys (same as QB 116)</span><span class="tag va">1 similar question from past papers below</span></div>
+<div class="qtext"><p>Formulate a comprehensive predictive model for estimating fatigue life (N) of aluminum aerospace alloys using S-N curves, stress concentration factors, and environmental corrosion data.</p></div>
+<details open><summary>Solution</summary><div class="ans"><p><strong>What the course gives.</strong></p>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Ingredient</th>
+<th>Course content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S-N curve</td>
+<td>applied stress against number of cycles on a log scale; fatigue life is the number of cycles to failure at a stated stress</td>
+</tr>
+<tr>
+<td>Fatigue limit</td>
+<td>present for some Fe and Ti alloys; non-ferrous materials have no endurance limit, so the S-N curve keeps falling</td>
+</tr>
+<tr>
+<td>Fatigue strength</td>
+<td>stress for failure after a specified number of cycles</td>
+</tr>
+<tr>
+<td>Stress parameters</td>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>σ</mi><mo>=</mo><msub><mi>σ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>−</mo><msub><mi>σ</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta\sigma=\sigma_{max}-\sigma_{min}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>a</mi></msub><mo>=</mo><mi mathvariant="normal">Δ</mi><mi>σ</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\sigma_a=\Delta\sigma/2</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">\sigma_m</annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo stretchy="false">(</mo><msub><mi>σ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>+</mo><msub><mi>σ</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">=(\sigma_{max}+\sigma_{min})/2</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><msub><mi>σ</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub><mi mathvariant="normal">/</mi><msub><mi>σ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub></mrow><annotation encoding="application/x-tex">R=\sigma_{min}/\sigma_{max}</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td>Stress concentrations</td>
+<td>keyways, holes, grooves and undercuts start cracks</td>
+</tr>
+<tr>
+<td>Corrosion</td>
+<td>weakens the metal; surface damage forms stress raisers; some corrosion spreads along grain boundaries</td>
+</tr>
+<tr>
+<td>Other</td>
+<td>residual stresses, surface finish, high temperature</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Aluminium is non-ferrous.</strong> Aluminium has no endurance limit in the course sense, so life must be read from the S-N curve at a chosen stress and not from a flat part.</p>
+<p><strong>Model as a procedure (from the course).</strong></p>
+<ol>
+<li>Find the stress parameters of the service loading: range, amplitude, mean and R (formulas above).</li>
+<li>Read the fatigue life N from the S-N curve of the alloy at that stress amplitude.</li>
+<li>Account for the shortening factors: stress concentrations at keyways and holes, the surface finish, corrosion, residual stress and temperature.</li>
+<li>Check the design by the rotating bending test, which gives the S-N curve.</li>
+</ol>
+<p><strong>Limit of the course material.</strong> The course gives no stress concentration factor, no formula combining the factors, no corrosion data and no S-N data for aluminium. A numerical predictive model therefore cannot be built from the course material; only the procedure and the factors above are course content. This is logged under Flagged. Same as assignment item 6 and Q&amp;A-style questions on fatigue; see <a href="Unit-4_Notes.html#i">Notes I</a>, <a href="Unit-4_Question-Bank-Solved.html#U4-Q93">Q93</a>, <a href="Unit-4_Question-Bank-Solved.html#U4-Q83">Q83</a> and <a href="Unit-4_Question-Bank-Solved.html#U4-Q101">Q101</a>.</p></div></details>
+</section>
+
+<section class="q" id="PYQ-P29-2c">
+<div class="qhead"><span class="id">PYQ-P29-2c</span><span class="mk">6 marks</span><span class="src">Similar question of U4-AS6. Asked once: Dec 2019 UE18ME201 Q2.c (6m)</span><span class="tag pv">Similar past paper question</span></div>
+<div class="qtext"><p><img src="pyq-img/P29-2c.png" width="590" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 2.c as printed in the Dec 2019 paper"></p></div>
+<details open><summary>Solution</summary><div class="ans"><figure class="fig"><img src="fig-img/s4-111-sn-curve.png" alt="S-N curves: fatigue limit (slide)" loading="lazy" style="max-width:100%;max-height:460px;width:auto;height:auto;background:#fff;border-radius:6px"><figcaption>S-N curves: fatigue limit (slide)</figcaption></figure>
+<figure class="fig"><img src="fig-img/s4-087-creep-curve.png" alt="Creep curve (slide)" loading="lazy" style="max-width:100%;max-height:460px;width:auto;height:auto;background:#fff;border-radius:6px"><figcaption>Creep curve (slide)</figcaption></figure>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Term</th>
+<th>Fatigue (course definition)</th>
+<th>Creep</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Term">Life</td><td data-l="Fatigue (course definition)">number of cycles to cause failure at a specified stress, read from the S-N curve</td><td data-l="Creep">not defined in the course; by analogy, the time to rupture at a given stress and temperature</td></tr>
+<tr><td data-l="Term">Strength</td><td data-l="Fatigue (course definition)">stress at which failure occurs after a specified number of cycles</td><td data-l="Creep">not defined in the course; by analogy, the stress that gives rupture (or a stated strain) in a stated time at a temperature</td></tr>
+<tr><td data-l="Term">Limit</td><td data-l="Fatigue (course definition)">endurance limit: stress below which fatigue failure does not occur; non-ferrous materials have none</td><td data-l="Creep">not defined in the course</td></tr>
+</tbody>
+</table></div>
+<p>The fatigue column is from the course; the creep column is an analogy and should be checked with faculty.</p>
+<p>Read more: <a href="Unit-4_Notes.html#i">Unit 4 notes, topic I</a>.</p></div></details>
+</section></section></main><a class="fab" href="#top">Top &uarr;</a></body></html>

@@ -151,6 +151,14 @@ math{line-height:1.4;font-size:1.1em}
 math[display=block]{margin:8px 0;padding:2px 0;white-space:nowrap}
 .q{padding:14px 18px;margin:20px 0}
 .qhead{margin-bottom:8px}
+.tag{display:inline-block;border-radius:999px;padding:1px 9px;font-weight:700;font-size:12px;color:#fff;text-decoration:none;line-height:1.5}
+a.tag:hover{filter:brightness(1.12)}
+.tag.ex{background:#b3261e}.tag.va{background:#9a5800}.tag.pv{background:#6a3fb5}
+.q:has(.qhead .tag.ex){border-left:6px solid #b3261e;background:color-mix(in srgb,#b3261e 6%,var(--card))}
+.q:has(.qhead .tag.va):not(:has(.qhead .tag.ex)){border-left:6px solid #9a5800;background:color-mix(in srgb,#9a5800 7%,var(--card))}
+.q:has(.qhead .tag.pv){border-left:6px solid #6a3fb5;background:color-mix(in srgb,#6a3fb5 7%,var(--card));margin-left:22px}
+.pyqkey{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card);line-height:2}
+@media (max-width:640px){.q:has(.qhead .tag.pv){margin-left:10px}}
 .box{margin:14px 0}
 table{margin:10px 0;line-height:1.45}
 th,td{padding:6px 10px}
