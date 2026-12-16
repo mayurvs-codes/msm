@@ -128,6 +128,11 @@ details.idxm>summary::before,details.idxm[open]>summary::before{width:auto;heigh
 }
 @media (max-width:700px){:root{--navh:92px}.top{height:var(--navh)}.top .row1,.top .row2{padding:6px 8px;gap:4px}.top .row1 a,.top .row1 .off{padding:6px 8px}.top .idxm>summary{padding:6px 9px;font-size:13px}}
 @media print{body.has-idx{padding-left:0}.idx{display:none!important}}
+details.show>summary{border:1px solid var(--u);border-radius:8px;padding:7px 16px;margin:6px 0;min-height:36px;cursor:pointer;user-select:none}
+details.show>summary::before{display:none}
+details.show>summary .h,details.show[open]>summary .s{display:none}
+details.show[open]>summary .h{display:inline}
+@media print{details.show::details-content{content-visibility:visible;display:block}}
 @media print{.top,.jump,.fab{display:none}body{font-size:12pt;background:#fff;color:#000}.q,.box{break-inside:avoid;box-shadow:none}details>summary{display:none}}
 .sbars{margin:10px 0 16px}
 .sbar{display:grid;grid-template-columns:minmax(0,17em) minmax(60px,1fr) 3.6em;gap:10px;align-items:center;margin:6px 0}
@@ -224,33 +229,33 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q1">
 <div class="qhead"><span class="id">U4-Q1</span><span class="src">Q1 | Easy | Strength</span></div>
 <div class="qtext"><p>Define what strength means as a material property prior to failure.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Strength is the greatest stress that a material can withstand before failure. It can be given as yield strength, tensile strength or fracture strength.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Strength is the greatest stress that a material can withstand before failure. It can be given as yield strength, tensile strength or fracture strength.</p>
 <p>Also Q&amp;A answer 1 (the Q&amp;A item is the same question). See <a href="Unit-4_Notes.html#a4">Notes A4</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q2">
 <div class="qhead"><span class="id">U4-Q2</span><span class="src">Q2 | Easy | Ductility</span></div>
 <div class="qtext"><p>State the definition of ductility in terms of plastic deformation before failure.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Ductility is the property that lets a material undergo considerable plastic deformation under a load before failure. It is measured by percentage elongation and percentage reduction in area.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Ductility is the property that lets a material undergo considerable plastic deformation under a load before failure. It is measured by percentage elongation and percentage reduction in area.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q3">
 <div class="qhead"><span class="id">U4-Q3</span><span class="src">Q3 | Easy | Elasticity</span></div>
 <div class="qtext"><p>Explain the property of elasticity that allows a material to retain original dimensions.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Elasticity is the property that allows a material to retain its original dimensions after the deforming load is removed. The deformation is temporary and recoverable, and it occurs within the elastic range.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Elasticity is the property that allows a material to retain its original dimensions after the deforming load is removed. The deformation is temporary and recoverable, and it occurs within the elastic range.</p>
 <p>Example: a spring stretched a little returns to its length.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q4">
 <div class="qhead"><span class="id">U4-Q4</span><span class="src">Q4 | Easy | Stiffness</span></div>
 <div class="qtext"><p>Describe stiffness as the material property that withstands high stress without great strain.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Stiffness is the property that lets a material withstand high stress without great strain. It is the resistance to elastic deformation. Young's modulus is its measure in the linear elastic region.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Stiffness is the property that lets a material withstand high stress without great strain. It is the resistance to elastic deformation. Young's modulus is its measure in the linear elastic region.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q5">
 <div class="qhead"><span class="id">U4-Q5</span><span class="src">Q5 | Easy | Properties from tensile testing</span></div>
 <div class="qtext"><p>List the four main material properties evaluated or determined through tensile testing.</p></div>
-<details open><summary>Solution</summary><div class="ans"><ol>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><ol>
 <li>Strength</li>
 <li>Ductility</li>
 <li>Elasticity</li>
@@ -261,19 +266,19 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q6">
 <div class="qhead"><span class="id">U4-Q6</span><span class="src">Q6 | Easy | Load</span></div>
 <div class="qtext"><p>Define load as the force applied to a material during mechanical testing.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Load is the force applied to a material during testing. In the tensile test it is the P in sigma = P / A0.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Load is the force applied to a material during testing. In the tensile test it is the P in sigma = P / A0.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q7">
 <div class="qhead"><span class="id">U4-Q7</span><span class="src">Q7 | Easy | Strain measuring device</span></div>
 <div class="qtext"><p>Identify the device used for measuring change in length or strain during testing.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>A strain gauge or extensometer measures the change in length (the strain) during the test.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>A strain gauge or extensometer measures the change in length (the strain) during the test.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q8">
 <div class="qhead"><span class="id">U4-Q8</span><span class="src">Q8 | Easy | Engineering stress</span></div>
 <div class="qtext"><p>State the formula and definition for engineering stress in a tensile test.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Engineering stress is the applied load divided by the original cross-sectional area:</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Engineering stress is the applied load divided by the original cross-sectional area:</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>σ</mi><mo>=</mo><mfrac><mi>P</mi><msub><mi>A</mi><mn>0</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">\sigma=\dfrac{P}{A_0}</annotation></semantics></math></span></p>
 <p>P is the load in N and A0 the original area in mm2. The unit is N/mm2 = MPa. See <a href="Unit-4_Formulas-and-Methods.html#m1">Method 1</a>.</p></div></details>
 </section>
@@ -281,7 +286,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q9">
 <div class="qhead"><span class="id">U4-Q9</span><span class="src">Q9 | Easy | Engineering strain</span></div>
 <div class="qtext"><p>Define engineering strain as the amount a material deforms per unit length.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Engineering strain is how much the material deforms per unit original length. It uses the original gauge length:</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Engineering strain is how much the material deforms per unit original length. It uses the original gauge length:</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ε</mi><mo>=</mo><mfrac><mrow><mi>L</mi><mo>−</mo><msub><mi>L</mi><mn>0</mn></msub></mrow><msub><mi>L</mi><mn>0</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">\varepsilon=\dfrac{L-L_0}{L_0}</annotation></semantics></math></span></p>
 <p>L0 is the original length and L the loaded length.</p></div></details>
 </section>
@@ -289,26 +294,26 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q10">
 <div class="qhead"><span class="id">U4-Q10</span><span class="src">Q10 | Easy | Specimen standard</span></div>
 <div class="qtext"><p>State the standard specification designation followed for preparing uniform circular cross-section MS specimens.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>For mild steel the specimen has a uniform circular cross-section and follows IS 1608:2005, which is identical to ISO 6892:1998.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>For mild steel the specimen has a uniform circular cross-section and follows IS 1608:2005, which is identical to ISO 6892:1998.</p></div></details>
 </section>
 
 </section><section class="sec"><h2 id="easy2">Group Part 1 Easy: Q11 to Q20</h2>
 <section class="q" id="U4-Q11">
 <div class="qhead"><span class="id">U4-Q11</span><span class="src">Q11 | Easy | Gauge length</span></div>
 <div class="qtext"><p>Specify the standard gauge length selected in the middle part of the tensile test specimen.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>A length of at most 4 inch or 100 mm is generally selected in the middle part of the specimen. It is the gauge length, over which the elongation is studied.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>A length of at most 4 inch or 100 mm is generally selected in the middle part of the specimen. It is the gauge length, over which the elongation is studied.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q12">
 <div class="qhead"><span class="id">U4-Q12</span><span class="src">Q12 | Easy | Proportional limit</span></div>
 <div class="qtext"><p>Define the proportional limit on a stress-strain curve.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>The proportional limit is the point up to which the stress-strain plot is a straight line and stress is proportional to strain. Up to it the material is elastic and follows Hooke's law strictly. The notes call it the highest stress for which stress is directly proportional to strain.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>The proportional limit is the point up to which the stress-strain plot is a straight line and stress is proportional to strain. Up to it the material is elastic and follows Hooke's law strictly. The notes call it the highest stress for which stress is directly proportional to strain.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q13">
 <div class="qhead"><span class="id">U4-Q13</span><span class="src">Q13 | Easy | Hooke&#x27;s law</span></div>
 <div class="qtext"><p>Explain what Hooke's Law states regarding stress and strain up to the proportional limit.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Up to the proportional limit, stress is directly proportional to strain, and the material is elastic:</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Up to the proportional limit, stress is directly proportional to strain, and the material is elastic:</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>σ</mi><mo>=</mo><mi>E</mi><mtext> </mtext><mi>ε</mi></mrow><annotation encoding="application/x-tex">\sigma=E\,\varepsilon</annotation></semantics></math></span></p>
 <p>The constant of proportionality is Young's modulus E, the slope of the straight line.</p>
 <p>This is also assignment item 1. See <a href="Unit-4_Notes.html#c2">Notes C2</a>.</p></div></details>
@@ -317,13 +322,13 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q14">
 <div class="qhead"><span class="id">U4-Q14</span><span class="src">Q14 | Easy | Elastic limit</span></div>
 <div class="qtext"><p>Describe the elastic limit as the point just beyond the proportional limit.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>The elastic limit is the point just beyond the proportional limit. From the proportional limit to the elastic limit the material is still elastic, but stress and strain are not proportional. The notes define it as the highest stress from which the specimen recovers fully on unloading.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>The elastic limit is the point just beyond the proportional limit. From the proportional limit to the elastic limit the material is still elastic, but stress and strain are not proportional. The notes define it as the highest stress from which the specimen recovers fully on unloading.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q15">
 <div class="qhead"><span class="id">U4-Q15</span><span class="src">Q15 | Easy | Properties of the linear elastic region</span></div>
 <div class="qtext"><p>List the three mechanical properties identified within the linear elastic region.</p></div>
-<details open><summary>Solution</summary><div class="ans"><ol>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><ol>
 <li>Stiffness</li>
 <li>Elastic strength</li>
 <li>Resilience</li>
@@ -333,13 +338,13 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q16">
 <div class="qhead"><span class="id">U4-Q16</span><span class="src">Q16 | Easy | Stiffness</span></div>
 <div class="qtext"><p>Define stiffness as the ability of a material to resist elastic deformation under load.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Stiffness is the ability of a material to resist elastic deformation under load. Young's modulus E is the measure of stiffness.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Stiffness is the ability of a material to resist elastic deformation under load. Young's modulus E is the measure of stiffness.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q17">
 <div class="qhead"><span class="id">U4-Q17</span><span class="src">Q17 | Easy | Young&#x27;s modulus</span></div>
 <div class="qtext"><p>State how Young's modulus or modulus of elasticity acts as a measure of material stiffness.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>The modulus of elasticity, or Young's modulus E, is itself the measure of stiffness. It is the slope of the linear elastic part of the stress-strain curve:</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>The modulus of elasticity, or Young's modulus E, is itself the measure of stiffness. It is the slope of the linear elastic part of the stress-strain curve:</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo>=</mo><mfrac><mi>σ</mi><mi>ε</mi></mfrac></mrow><annotation encoding="application/x-tex">E=\dfrac{\sigma}{\varepsilon}</annotation></semantics></math></span></p>
 <p>A steeper line means a larger E: the material shows less strain for the same stress, so it is stiffer.</p></div></details>
 </section>
@@ -347,20 +352,20 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q18">
 <div class="qhead"><span class="id">U4-Q18</span><span class="src">Q18 | Easy | Elastic strength</span></div>
 <div class="qtext"><p>Define elastic strength as the stress representing the transition from elastic to plastic range.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Elastic strength is the stress that represents the transition from the elastic range, where strains are small and recoverable, to the plastic range, where strains are larger and partly non-recoverable.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Elastic strength is the stress that represents the transition from the elastic range, where strains are small and recoverable, to the plastic range, where strains are larger and partly non-recoverable.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q19">
 <div class="qhead"><span class="id">U4-Q19</span><span class="src">Q19 | Easy | Resilience</span></div>
 <div class="qtext"><p>State the definition of resilience and its associated modulus property.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Resilience is the property of a material to absorb energy when it is elastically loaded and to recover the energy on removal of the load. The associated property is the modulus of resilience.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Resilience is the property of a material to absorb energy when it is elastically loaded and to recover the energy on removal of the load. The associated property is the modulus of resilience.</p>
 <p>It gives the capacity to withstand shock and vibration, for example in springs.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q20">
 <div class="qhead"><span class="id">U4-Q20</span><span class="src">Q20 | Easy | Modulus of resilience</span></div>
 <div class="qtext"><p>Define the modulus of resilience as the strain energy stored per unit volume at the elastic limit.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>The modulus of resilience is the strain energy stored per unit volume at the elastic limit.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>The modulus of resilience is the strain energy stored per unit volume at the elastic limit.</p>
 <p>For a linear elastic material:</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>U</mi><mi>r</mi></msub><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>E</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">U_r=\dfrac{\sigma^2}{2E}</annotation></semantics></math></span></p>
 <p>sigma is the stress at the elastic limit and E is Young's modulus. See <a href="Unit-4_Formulas-and-Methods.html#m4">Method 4</a>.</p></div></details>
@@ -370,7 +375,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q21">
 <div class="qhead"><span class="id">U4-Q21</span><span class="src">Q21 | Easy | Modulus of resilience expression</span></div>
 <div class="qtext"><p>Write the mathematical expression for the modulus of resilience in terms of stress and Young's modulus.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>U</mi><mi>r</mi></msub><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>E</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">U_r=\dfrac{\sigma^2}{2E}</annotation></semantics></math></span></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>U</mi><mi>r</mi></msub><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>E</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">U_r=\dfrac{\sigma^2}{2E}</annotation></semantics></math></span></p>
 <p>sigma is the stress at the elastic limit (point A on the slide) and E is Young's modulus.</p>
 <p>Same as <a href="#U4-Q20">Q20</a>; also assignment item 2. See <a href="Unit-4_Formulas-and-Methods.html#m4">Method 4</a>.</p></div></details>
 </section>
@@ -378,13 +383,13 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q22">
 <div class="qhead"><span class="id">U4-Q22</span><span class="src">Q22 | Easy | Non-linear elastic materials</span></div>
 <div class="qtext"><p>Give three examples of non-linear elastic materials exhibiting non-proportional stress-strain behavior.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Rubber, polymers and grey cast iron.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Rubber, polymers and grey cast iron.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q23">
 <div class="qhead"><span class="id">U4-Q23</span><span class="src">Q23 | Easy | Non-linear elastic properties</span></div>
 <div class="qtext"><p>List the three properties included in the non-linear elastic region of a material.</p></div>
-<details open><summary>Solution</summary><div class="ans"><ol>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><ol>
 <li>Secant modulus</li>
 <li>Tangent modulus</li>
 <li>Resilience</li>
@@ -394,20 +399,20 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q24">
 <div class="qhead"><span class="id">U4-Q24</span><span class="src">Q24 | Easy | Secant modulus</span></div>
 <div class="qtext"><p>Define the secant modulus for non-linear elastic materials.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>The elastic part of the curve is non-linear, so Young's modulus cannot be found. The secant modulus is used instead. It is the slope of a secant drawn from the origin to a given point on the stress-strain curve.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>The elastic part of the curve is non-linear, so Young's modulus cannot be found. The secant modulus is used instead. It is the slope of a secant drawn from the origin to a given point on the stress-strain curve.</p>
 <p>It is the average stiffness between the origin and that stress.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q25">
 <div class="qhead"><span class="id">U4-Q25</span><span class="src">Q25 | Easy | Tangent modulus</span></div>
 <div class="qtext"><p>Describe the tangent modulus as the slope of the tangent drawn at any point on a non-linear curve.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>The tangent modulus is the slope of the tangent drawn at any point on the non-linear stress-strain curve. It gives the instantaneous stiffness of the material at that stress.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>The tangent modulus is the slope of the tangent drawn at any point on the non-linear stress-strain curve. It gives the instantaneous stiffness of the material at that stress.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q26">
 <div class="qhead"><span class="id">U4-Q26</span><span class="src">Q26 | Easy | Resilience of a non-linear material</span></div>
 <div class="qtext"><p>State how resilience is defined for non-linear elastic materials using loading and unloading curves.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>The modulus of resilience does not apply, because there is no proportional limit. Instead, resilience is the ratio of the recoverable energy to the energy put in during deformation, as a percentage:</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>The modulus of resilience does not apply, because there is no proportional limit. Instead, resilience is the ratio of the recoverable energy to the energy put in during deformation, as a percentage:</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Resilience</mtext><mo>=</mo><mfrac><mtext>area under the unloading curve</mtext><mtext>area under the loading curve</mtext></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\text{Resilience}=\dfrac{\text{area under the unloading curve}}{\text{area under the loading curve}}\times100</annotation></semantics></math></span></p>
 <p>The area under the loading curve is the energy put in. The area under the unloading curve is the energy recovered. The difference is lost as internal friction. See <a href="Unit-4_Formulas-and-Methods.html#m5">Method 5</a>.</p></div></details>
 </section>
@@ -415,21 +420,21 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q27">
 <div class="qhead"><span class="id">U4-Q27</span><span class="src">Q27 | Easy | Yield point</span></div>
 <div class="qtext"><p>Define the yield point where elongation occurs considerably without an increase in load.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>When the specimen is loaded beyond the elastic limit it enters the elasto-plastic zone. The specimen lengthens by a considerable amount without a perceptible rise in load. This is the yield point.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>When the specimen is loaded beyond the elastic limit it enters the elasto-plastic zone. The specimen lengthens by a considerable amount without a perceptible rise in load. This is the yield point.</p>
 <p>Sometimes yielding comes with a sudden drop of load and stress. The two stress values are the upper yield point and the lower yield point.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q28">
 <div class="qhead"><span class="id">U4-Q28</span><span class="src">Q28 | Easy | Lower yield stress</span></div>
 <div class="qtext"><p>Explain why the lower yield stress is normally considered the yield stress of a material.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>The upper yield stress is affected by the speed of testing, the form of the specimen and the shape of the cross-section. So the lower yield stress is normally taken as the yield stress of the material.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>The upper yield stress is affected by the speed of testing, the form of the specimen and the shape of the cross-section. So the lower yield stress is normally taken as the yield stress of the material.</p>
 <p>For design, the lower yield point is used as the yield strength for a material with a sharp yield point.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q29">
 <div class="qhead"><span class="id">U4-Q29</span><span class="src">Q29 | Easy | Offset method</span></div>
 <div class="qtext"><p>Describe the offset method used for materials that do not exhibit a sharp yield point.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>For a material with no sharp yield point, the offset method is used. For the 0.2 % offset:</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>For a material with no sharp yield point, the offset method is used. For the 0.2 % offset:</p>
 <ol>
 <li>Mark a strain of 0.2 % (0.002) on the strain axis.</li>
 <li>Draw a line from that point parallel to the initial straight part of the curve.</li>
@@ -441,14 +446,14 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q30">
 <div class="qhead"><span class="id">U4-Q30</span><span class="src">Q30 | Easy | Ultimate tensile stress</span></div>
 <div class="qtext"><p>Define ultimate tensile stress (UTS) as the maximum stress withstandable in the plastic region without necking.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>The ultimate tensile stress (UTS), also called the tensile strength, is the maximum stress the material can withstand in the plastic region without necking or failure. It is the highest engineering stress on the curve. In a brittle material it is also the breaking stress.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>The ultimate tensile stress (UTS), also called the tensile strength, is the maximum stress the material can withstand in the plastic region without necking or failure. It is the highest engineering stress on the curve. In a brittle material it is also the breaking stress.</p></div></details>
 </section>
 
 </section><section class="sec"><h2 id="easy4">Group Part 1 Easy: Q31 to Q40</h2>
 <section class="q" id="U4-Q31">
 <div class="qhead"><span class="id">U4-Q31</span><span class="src">Q31 | Easy | Elongation and reduction in area</span></div>
 <div class="qtext"><p>State the formulas used to calculate percentage elongation and percentage reduction in cross-sectional area.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Percentage elongation and percentage reduction in cross-sectional area measure ductility:</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Percentage elongation and percentage reduction in cross-sectional area measure ductility:</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mtext> elongation</mtext><mo>=</mo><mfrac><mrow><msub><mi>L</mi><mi>f</mi></msub><mo>−</mo><msub><mi>L</mi><mn>0</mn></msub></mrow><msub><mi>L</mi><mn>0</mn></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\ \text{elongation}=\dfrac{L_f-L_0}{L_0}\times100</annotation></semantics></math></span></p>
 <p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mtext> reduction in area</mtext><mo>=</mo><mfrac><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>−</mo><msub><mi>A</mi><mi>f</mi></msub></mrow><msub><mi>A</mi><mn>0</mn></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\ \text{reduction in area}=\dfrac{A_0-A_f}{A_0}\times100</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mi mathvariant="normal">%</mi><mtext> </mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mtext>reduction in area</mtext></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>−</mo><msub><mi>A</mi><mi>f</mi></msub></mrow><msub><mi>A</mi><mn>0</mn></msub></mfrac><mo>×</mo><mn>100</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}&amp;\%\  \\  \text{reduction in area}&amp;=\dfrac{A_0-A_f}{A_0}\times100\end{aligned}</annotation></semantics></math></span></span></p>
 <p>L0 and A0 are the original gauge length and area. L_f and A_f are the final gauge length and the final minimum area. See <a href="Unit-4_Formulas-and-Methods.html#m2">Method 2</a>.</p></div></details>
@@ -457,46 +462,46 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q32">
 <div class="qhead"><span class="id">U4-Q32</span><span class="src">Q32 | Easy | Fracture strength</span></div>
 <div class="qtext"><p>Define fracture strength as the stress corresponding to the load where actual fracture takes place.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>After the ultimate load, the load drops, and at a particular load the specimen fractures. The stress at that load is the fracture strength, or breaking stress, of the material.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>After the ultimate load, the load drops, and at a particular load the specimen fractures. The stress at that load is the fracture strength, or breaking stress, of the material.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q33">
 <div class="qhead"><span class="id">U4-Q33</span><span class="src">Q33 | Easy | Fracture strength formula</span></div>
 <div class="qtext"><p>Write the formula for calculating fracture strength using fracture load and original cross-sectional area.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>σ</mi><mi>f</mi></msub><mo>=</mo><mfrac><msub><mi>P</mi><mi>f</mi></msub><msub><mi>A</mi><mn>0</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">\sigma_f=\dfrac{P_f}{A_0}</annotation></semantics></math></span></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>σ</mi><mi>f</mi></msub><mo>=</mo><mfrac><msub><mi>P</mi><mi>f</mi></msub><msub><mi>A</mi><mn>0</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">\sigma_f=\dfrac{P_f}{A_0}</annotation></semantics></math></span></p>
 <p>P_f is the fracture load and A0 the original cross-sectional area. The unit is N/mm2.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q34">
 <div class="qhead"><span class="id">U4-Q34</span><span class="src">Q34 | Easy | Toughness</span></div>
 <div class="qtext"><p>Define toughness as the ability of a material to absorb energy up to fracture or in the plastic range.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Toughness is the ability of a material to absorb energy up to fracture, that is, in the plastic range. It is related to the total area under the stress-strain curve up to fracture.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Toughness is the ability of a material to absorb energy up to fracture, that is, in the plastic range. It is related to the total area under the stress-strain curve up to fracture.</p>
 <p>Fracture toughness is a different property: the resistance to fracture when a crack is present.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q35">
 <div class="qhead"><span class="id">U4-Q35</span><span class="src">Q35 | Easy | Malleability</span></div>
 <div class="qtext"><p>Define malleability as the ability to undergo large plastic deformations under compressive stress.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Malleability is the ability of a material to undergo large plastic deformation under compressive stress.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Malleability is the ability of a material to undergo large plastic deformation under compressive stress.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q36">
 <div class="qhead"><span class="id">U4-Q36</span><span class="src">Q36 | Easy | Strain hardening</span></div>
 <div class="qtext"><p>Describe strain hardening or work hardening as a phenomenon where ductile materials become harder when deformed.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Strain hardening, also called work hardening, is the phenomenon in which a ductile material becomes harder and stronger as it is deformed plastically, at a temperature well below its melting point.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Strain hardening, also called work hardening, is the phenomenon in which a ductile material becomes harder and stronger as it is deformed plastically, at a temperature well below its melting point.</p>
 <p>Example: sheet metal passed through rollers to reduce thickness becomes harder and stronger. The cause is the interaction of dislocations, which blocks further dislocation motion. See <a href="Unit-4_Notes.html#e">Notes E</a>.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q37">
 <div class="qhead"><span class="id">U4-Q37</span><span class="src">Q37 | Easy | Luder&#x27;s bands</span></div>
 <div class="qtext"><p>State the alternative name given to Luder's bands formed at approximately 45 degrees to the tensile axis.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Luder's bands are also called Hartmann lines.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Luder's bands are also called Hartmann lines.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q38">
 <div class="qhead"><span class="id">U4-Q38</span><span class="src">Q38 | Easy | Single crystal and polycrystal</span></div>
 <div class="qtext"><p>Distinguish between a single crystal and a polycrystalline material structure.</p></div>
-<details open><summary>Solution</summary><div class="ans"><div class="tsc"><table class="stk">
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><div class="tsc"><table class="stk">
 <thead>
 <tr>
 <th></th>
@@ -514,20 +519,20 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q39">
 <div class="qhead"><span class="id">U4-Q39</span><span class="src">Q39 | Easy | Mechanisms of plastic deformation</span></div>
 <div class="qtext"><p>State the two primary mechanisms by which plastic deformation takes place in a single crystal.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Slip and twinning.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Slip and twinning.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q40">
 <div class="qhead"><span class="id">U4-Q40</span><span class="src">Q40 | Easy | Slip system</span></div>
 <div class="qtext"><p>Define a slip system as the combination of a preferred slip plane and a specific slip direction.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Dislocations move more easily on some planes and in some directions than on others. The preferred plane is the slip plane. The direction along which the dislocation moves in that plane is the slip direction. The combination of the two is a slip system.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Dislocations move more easily on some planes and in some directions than on others. The preferred plane is the slip plane. The direction along which the dislocation moves in that plane is the slip direction. The combination of the two is a slip system.</p></div></details>
 </section>
 
 </section><section class="sec"><h2 id="easy5">Group Part 1 Easy: Q41 to Q50</h2>
 <section class="q" id="U4-Q41">
 <div class="qhead"><span class="id">U4-Q41</span><span class="src">Q41 | Easy | Rules of slip</span></div>
 <div class="qtext"><p>State the rules governing slip regarding closely packed atomic directions and maximum shear stress.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Slip is governed by these rules:</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Slip is governed by these rules:</p>
 <ol>
 <li>Slip occurs along certain crystallographic planes and directions.</li>
 <li>The slip direction is the direction in which the atoms are most closely packed.</li>
@@ -538,19 +543,19 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q42">
 <div class="qhead"><span class="id">U4-Q42</span><span class="src">Q42 | Easy | Twinning</span></div>
 <div class="qtext"><p>Define twinning as a surface imperfection where the atomic arrangement on one side is a mirror reflection.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Twinning is a surface imperfection in which the atomic arrangement on one side of the twin boundary is a mirror reflection of the arrangement on the other side. A shear force acting along the twin boundary makes the atoms shift out of position. Twinning occurs during deformation or heat treatment of some metals.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Twinning is a surface imperfection in which the atomic arrangement on one side of the twin boundary is a mirror reflection of the arrangement on the other side. A shear force acting along the twin boundary makes the atoms shift out of position. Twinning occurs during deformation or heat treatment of some metals.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q43">
 <div class="qhead"><span class="id">U4-Q43</span><span class="src">Q43 | Easy | Annealing and mechanical twins</span></div>
 <div class="qtext"><p>Identify the crystal structures where annealing twins and mechanical twins are predominantly found.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Annealing twins are found in metals with the FCC crystal structure. Mechanical twins are found in BCC and HCP metals.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Annealing twins are found in metals with the FCC crystal structure. Mechanical twins are found in BCC and HCP metals.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q44">
 <div class="qhead"><span class="id">U4-Q44</span><span class="src">Q44 | Easy | Nominal and true breaking stress</span></div>
 <div class="qtext"><p>Define nominal breaking stress versus true breaking stress during tensile specimen failure.</p></div>
-<details open><summary>Solution</summary><div class="ans"><div class="tsc"><table class="stk">
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><div class="tsc"><table class="stk">
 <thead>
 <tr>
 <th></th>
@@ -570,7 +575,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q45">
 <div class="qhead"><span class="id">U4-Q45</span><span class="src">Q45 | Easy | Stages of fracture</span></div>
 <div class="qtext"><p>List the three primary stages associated with the fracture process in a metal.</p></div>
-<details open><summary>Solution</summary><div class="ans"><ol>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><ol>
 <li>Crack initiation</li>
 <li>Crack propagation</li>
 <li>Failure</li>
@@ -580,7 +585,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q46">
 <div class="qhead"><span class="id">U4-Q46</span><span class="src">Q46 | Easy | Types of fracture</span></div>
 <div class="qtext"><p>Classify the three general types of material fracture (Type I, Type II, and Type III).</p></div>
-<details open><summary>Solution</summary><div class="ans"><div class="tsc"><table>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><div class="tsc"><table>
 <thead>
 <tr>
 <th>Type</th>
@@ -607,40 +612,40 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q47">
 <div class="qhead"><span class="id">U4-Q47</span><span class="src">Q47 | Easy | Completely ductile fracture</span></div>
 <div class="qtext"><p>Describe completely ductile fracture as seen in soft metals like pure gold and lead.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>In completely ductile fracture the material necks down to a point and fractures, showing a 100 % reduction in cross-sectional area. It takes place in soft metals such as pure gold (Au) and lead (Pb). It is one of the two kinds of ductile fracture: slow crack growth after extensive plastic deformation, with a dull fracture surface.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>In completely ductile fracture the material necks down to a point and fractures, showing a 100 % reduction in cross-sectional area. It takes place in soft metals such as pure gold (Au) and lead (Pb). It is one of the two kinds of ductile fracture: slow crack growth after extensive plastic deformation, with a dull fracture surface.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q48">
 <div class="qhead"><span class="id">U4-Q48</span><span class="src">Q48 | Easy | Cup and cone</span></div>
 <div class="qtext"><p>Explain why moderately ductile fracture is commonly referred to as a cup and cone fracture.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>The fracture surface has a cup-like part on one piece and a cone-like part on the other. That is why moderately ductile fracture is called cup and cone fracture.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>The fracture surface has a cup-like part on one piece and a cone-like part on the other. That is why moderately ductile fracture is called cup and cone fracture.</p>
 <p>Stages: necking, microvoids form, the voids join into a crack, and the crack spreads to final fracture. The outer rim is a shear lip at about 45 degrees to the load.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q49">
 <div class="qhead"><span class="id">U4-Q49</span><span class="src">Q49 | Easy | Brittle fracture</span></div>
 <div class="qtext"><p>Define brittle fracture and state how crack propagation occurs along specific cleavage planes.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Brittle fracture takes place with no appreciable deformation and with fast crack propagation, little energy absorbed, and no prior warning.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Brittle fracture takes place with no appreciable deformation and with fast crack propagation, little energy absorbed, and no prior warning.</p>
 <p>In most brittle materials the crack moves by breaking atomic bonds along specific crystallographic planes called cleavage planes. If the crack goes through the grains it is transgranular, giving a grainy texture. If it goes along grain boundaries it is intergranular.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q50">
 <div class="qhead"><span class="id">U4-Q50</span><span class="src">Q50 | Easy | Ductile-to-brittle transition</span></div>
 <div class="qtext"><p>State the condition of ductile-to-brittle transition when material temperature drops below a transition threshold.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>The ductile-to-brittle transition occurs when the temperature falls below a transition temperature. Below it the material fractures in a brittle way, with little plastic deformation. Alloying usually raises the transition temperature, and an alloy changes over a range of temperature. Such alloys should be used above the transition temperature.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>The ductile-to-brittle transition occurs when the temperature falls below a transition temperature. Below it the material fractures in a brittle way, with little plastic deformation. Alloying usually raises the transition temperature, and an alloy changes over a range of temperature. Such alloys should be used above the transition temperature.</p></div></details>
 </section>
 
 </section><section class="sec"><h2 id="easy6">Group Part 1 Easy: Q51 to Q60</h2>
 <section class="q" id="U4-Q51">
 <div class="qhead"><span class="id">U4-Q51</span><span class="src">Q51 | Easy | Creep</span></div>
 <div class="qtext"><p>Define creep as a time-dependent, high-temperature slow and progressive deformation at a constant stress.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Creep is a time-dependent deformation. It is a slow, progressive deformation at constant stress, at high temperature. It occurs under load at high temperature in boilers, gas turbines and ovens. It becomes noticeable at about 30 % of the melting point.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Creep is a time-dependent deformation. It is a slow, progressive deformation at constant stress, at high temperature. It occurs under load at high temperature in boilers, gas turbines and ovens. It becomes noticeable at about 30 % of the melting point.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q52">
 <div class="qhead"><span class="id">U4-Q52</span><span class="src">Q52 | Easy | Stages of creep</span></div>
 <div class="qtext"><p>State the three distinct stages of creep observed in a typical creep curve.</p></div>
-<details open><summary>Solution</summary><div class="ans"><div class="tsc"><table>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><div class="tsc"><table>
 <thead>
 <tr>
 <th>Stage</th>
@@ -668,7 +673,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q53">
 <div class="qhead"><span class="id">U4-Q53</span><span class="src">Q53 | Easy | Logarithmic creep</span></div>
 <div class="qtext"><p>Define logarithmic creep occurring at lower temperatures and state its governing equation.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Creep that occurs at lower temperature is called logarithmic creep. Its equation is</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Creep that occurs at lower temperature is called logarithmic creep. Its equation is</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ε</mi><mo>=</mo><mi>α</mi><mi>ln</mi><mo rspace="0.17em">⁡</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">\varepsilon=\alpha\ln t</annotation></semantics></math></span></p>
 <p>epsilon is the strain, alpha is a constant and t is time. At low temperature the strain rate at a given time depends only on the instantaneous stress and strain, not on the previous strain history. See <a href="Unit-4_Formulas-and-Methods.html#m10">Method 10</a>.</p></div></details>
 </section>
@@ -676,13 +681,13 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q54">
 <div class="qhead"><span class="id">U4-Q54</span><span class="src">Q54 | Easy | Fatigue</span></div>
 <div class="qtext"><p>Define fatigue as the failure of a component subjected to cyclic loading at a stress considerably lower than static yield stress.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Fatigue is the failure of a component subjected to cyclic loading at a stress considerably lower than the yield stress for a static load. It is progressive, localized structural damage that occurs under repeated loading and unloading.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Fatigue is the failure of a component subjected to cyclic loading at a stress considerably lower than the yield stress for a static load. It is progressive, localized structural damage that occurs under repeated loading and unloading.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q55">
 <div class="qhead"><span class="id">U4-Q55</span><span class="src">Q55 | Easy | Steps of fatigue failure</span></div>
 <div class="qtext"><p>List the three chronological steps involved in fatigue failure.</p></div>
-<details open><summary>Solution</summary><div class="ans"><ol>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><ol>
 <li>Crack initiation (nucleation): a small crack forms on the surface.</li>
 <li>Crack growth: the crack grows slowly, each stress cycle lengthening it a little.</li>
 <li>Final fracture: at the critical size the crack propagates and the part fractures.</li>
@@ -692,19 +697,19 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q56">
 <div class="qhead"><span class="id">U4-Q56</span><span class="src">Q56 | Easy | Fatigue limit</span></div>
 <div class="qtext"><p>Define fatigue limit or endurance limit as the stress level below which fatigue failure will not occur.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>The fatigue limit, also called the endurance limit, is the limiting stress level below which fatigue failure does not occur. On the S-N curve it appears as a horizontal part at large N for some Fe and Ti alloys. Non-ferrous materials have no endurance limit.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>The fatigue limit, also called the endurance limit, is the limiting stress level below which fatigue failure does not occur. On the S-N curve it appears as a horizontal part at large N for some Fe and Ti alloys. Non-ferrous materials have no endurance limit.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q57">
 <div class="qhead"><span class="id">U4-Q57</span><span class="src">Q57 | Easy | Hardness</span></div>
 <div class="qtext"><p>Define hardness as the ability of a material to withstand indentation or scratches.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Hardness is the ability of a material to withstand indentation or scratches.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Hardness is the ability of a material to withstand indentation or scratches.</p></div></details>
 </section>
 
 <section class="q" id="U4-Q58">
 <div class="qhead"><span class="id">U4-Q58</span><span class="src">Q58 | Easy | Macro and micro hardness</span></div>
 <div class="qtext"><p>Differentiate between macro hardness and micro hardness in terms of applied load limits.</p></div>
-<details open><summary>Solution</summary><div class="ans"><div class="tsc"><table class="stk">
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><div class="tsc"><table class="stk">
 <thead>
 <tr>
 <th></th>
@@ -723,7 +728,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q59">
 <div class="qhead"><span class="id">U4-Q59</span><span class="src">Q59 | Easy | Brinell hardness number</span></div>
 <div class="qtext"><p>State the standard formula used to calculate Brinell Hardness Number (BHN).</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>BHN is the load divided by the surface area of the indentation:</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>BHN is the load divided by the surface area of the indentation:</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mi>H</mi><mi>N</mi><mo>=</mo><mfrac><mi>P</mi><mrow><mfrac><mrow><mi>π</mi><mi>D</mi></mrow><mn>2</mn></mfrac><mrow><mo fence="true">[</mo><mi>D</mi><mo>−</mo><msqrt><mrow><msup><mi>D</mi><mn>2</mn></msup><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup></mrow></msqrt><mo fence="true">]</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">BHN=\dfrac{P}{\dfrac{\pi D}{2}\left[D-\sqrt{D^2-d^2}\right]}</annotation></semantics></math></span></p>
 <p>P is the test load (kg), D the ball diameter (mm) and d the average impression diameter (mm). See <a href="Unit-4_Formulas-and-Methods.html#m8">Method 8</a>.</p></div></details>
 </section>
@@ -731,14 +736,14 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q60">
 <div class="qhead"><span class="id">U4-Q60</span><span class="src">Q60 | Easy | Vickers pyramid angle</span></div>
 <div class="qtext"><p>State the apex angle of the square-based diamond pyramid used in Vickers hardness testing.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>The Vickers indenter is a square-based diamond pyramid with an angle of 136 degrees between opposite faces.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>The Vickers indenter is a square-based diamond pyramid with an angle of 136 degrees between opposite faces.</p></div></details>
 </section>
 
 </section><section class="sec"><h2 id="med1">Group Part 2 Medium: Q61 to Q66</h2>
 <section class="q" id="U4-Q61">
 <div class="qhead"><span class="id">U4-Q61</span><span class="src">Q61 | Medium | Permanent and temporary deformation</span></div>
 <div class="qtext"><p>Analyze how permanent deformation differs from temporary deformation in terms of time dependency and load removal.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Definition.</strong> Temporary (elastic) deformation is recoverable after unloading. Permanent (plastic) deformation stays after unloading.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Definition.</strong> Temporary (elastic) deformation is recoverable after unloading. Permanent (plastic) deformation stays after unloading.</p>
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -777,7 +782,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q62">
 <div class="qhead"><span class="id">U4-Q62</span><span class="src">Q62 | Medium | Extensometer and strain gage</span></div>
 <div class="qtext"><p>Explain how an extensometer or strain gage functions to capture real-time elongation during a tensile test.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Purpose.</strong> Both measure the change in the gauge length of the specimen, which gives the strain at each load. Stress comes from the load cell, strain from this device, and together they give the stress-strain curve.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Purpose.</strong> Both measure the change in the gauge length of the specimen, which gives the strain at each load. Stress comes from the load cell, strain from this device, and together they give the stress-strain curve.</p>
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -807,7 +812,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q63">
 <div class="qhead"><span class="id">U4-Q63</span><span class="src">Q63 | Medium | Linear portion and Hooke&#x27;s law</span></div>
 <div class="qtext"><p>Examine why the initial linear portion of a stress-strain curve adheres strictly to Hooke's Law.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>What the course says.</strong> The initial straight part runs up to the proportional limit. Up to it the plot is a straight line, stress is proportional to strain, the material is elastic, and it follows Hooke's law:</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>What the course says.</strong> The initial straight part runs up to the proportional limit. Up to it the plot is a straight line, stress is proportional to strain, the material is elastic, and it follows Hooke's law:</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>σ</mi><mo>=</mo><mi>E</mi><mtext> </mtext><mi>ε</mi></mrow><annotation encoding="application/x-tex">\sigma=E\,\varepsilon</annotation></semantics></math></span></p>
 <p>The constant of proportionality E, the slope of the line, is Young's modulus, the measure of stiffness.</p>
 <p><strong>Explanation from the course.</strong></p>
@@ -852,7 +857,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q64">
 <div class="qhead"><span class="id">U4-Q64</span><span class="src">Q64 | Medium | Linear and non-linear elastic</span></div>
 <div class="qtext"><p>Compare linear elastic behavior with non-linear elastic behavior by citing specific material examples.</p></div>
-<details open><summary>Solution</summary><div class="ans"><div class="tsc"><table class="stk">
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><div class="tsc"><table class="stk">
 <thead>
 <tr>
 <th></th>
@@ -889,7 +894,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q65">
 <div class="qhead"><span class="id">U4-Q65</span><span class="src">Q65 | Medium | Secant modulus</span></div>
 <div class="qtext"><p>Calculate or explain how secant modulus provides a measure of average stiffness for non-linear elastic materials.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Definition.</strong> For a non-linear elastic material the elastic part of the curve is curved, so Young's modulus cannot be found. The secant modulus is used instead: the slope of the secant drawn from the origin to a given point on the stress-strain curve.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Definition.</strong> For a non-linear elastic material the elastic part of the curve is curved, so Young's modulus cannot be found. The secant modulus is used instead: the slope of the secant drawn from the origin to a given point on the stress-strain curve.</p>
 <p><strong>Formula.</strong> For the chosen point with stress and strain:</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>E</mi><mtext>secant</mtext></msub><mo>=</mo><mfrac><msub><mi>σ</mi><mn>1</mn></msub><msub><mi>ε</mi><mn>1</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">E_{\text{secant}}=\dfrac{\sigma_1}{\varepsilon_1}</annotation></semantics></math></span></p>
 <p>sigma_1 and epsilon_1 are the stress and strain at the chosen point. It is the slope of the line from the origin to that point.</p>
@@ -916,7 +921,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q66">
 <div class="qhead"><span class="id">U4-Q66</span><span class="src">Q66 | Medium | Resilience of rubber</span></div>
 <div class="qtext"><p>Analyze why the traditional modulus of resilience is inapplicable to non-linear elastic materials like rubber.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Traditional modulus of resilience.</strong> It is the strain energy per unit volume at the elastic limit:</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Traditional modulus of resilience.</strong> It is the strain energy per unit volume at the elastic limit:</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>U</mi><mi>r</mi></msub><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>E</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">U_r=\dfrac{\sigma^2}{2E}</annotation></semantics></math></span></p>
 <p>It needs a single Young's modulus E and a proportional limit, because the energy is the triangular area under a straight line.</p>
 <p><strong>Why it fails for rubber.</strong></p>
@@ -956,7 +961,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q67">
 <div class="qhead"><span class="id">U4-Q67</span><span class="src">Q67 | Medium | Internal friction in rubber</span></div>
 <div class="qtext"><p>Explain how internal friction in rubber during loading and unloading cycles results in energy loss and low resilience.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Principle.</strong> The area under a stress-strain curve is strain energy per unit volume. For rubber the loading curve and the unloading curve do not coincide, so the two areas differ.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Principle.</strong> The area under a stress-strain curve is strain energy per unit volume. For rubber the loading curve and the unloading curve do not coincide, so the two areas differ.</p>
 <div class="tsc"><table>
 <thead>
 <tr>
@@ -995,7 +1000,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q68">
 <div class="qhead"><span class="id">U4-Q68</span><span class="src">Q68 | Medium | Upper and lower yield points</span></div>
 <div class="qtext"><p>Compare upper and lower yield points in low-carbon steel stress-strain curves and identify which serves as the true yield stress.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Definition.</strong> Beyond the elastic limit the specimen lengthens by a considerable amount without a perceptible rise in load. Sometimes yielding comes with a sudden drop of load and stress. The two stress values are the upper yield point and the lower yield point.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Definition.</strong> Beyond the elastic limit the specimen lengthens by a considerable amount without a perceptible rise in load. Sometimes yielding comes with a sudden drop of load and stress. The two stress values are the upper yield point and the lower yield point.</p>
 <figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" role="img" aria-label="Left: the 0.2 percent offset method for proof stress. Right: upper and lower yield points of a low-carbon steel" font-family="sans-serif" font-size="12" fill="none" stroke="currentColor" stroke-width="1.6">
 <line x1="40" y1="250" x2="290" y2="250"/><line x1="40" y1="250" x2="40" y2="30"/>
 <path d="M40,250 C70,190 100,120 150,95 C200,75 250,62 285,58" stroke="#2f855a" stroke-width="2.4"/>
@@ -1035,7 +1040,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q69">
 <div class="qhead"><span class="id">U4-Q69</span><span class="src">Q69 | Medium | 0.2 percent offset method</span></div>
 <div class="qtext"><p>Demonstrate how the 0.2% offset method is applied graphically to determine proof stress in gray cast iron.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>When it is used.</strong> Grey cast iron has no sharp yield point (its curve is non-linear), so the offset method is used. The slide shows the method on grey cast iron.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>When it is used.</strong> Grey cast iron has no sharp yield point (its curve is non-linear), so the offset method is used. The slide shows the method on grey cast iron.</p>
 <figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" role="img" aria-label="Left: the 0.2 percent offset method for proof stress. Right: upper and lower yield points of a low-carbon steel" font-family="sans-serif" font-size="12" fill="none" stroke="currentColor" stroke-width="1.6">
 <line x1="40" y1="250" x2="290" y2="250"/><line x1="40" y1="250" x2="40" y2="30"/>
 <path d="M40,250 C70,190 100,120 150,95 C200,75 250,62 285,58" stroke="#2f855a" stroke-width="2.4"/>
@@ -1069,7 +1074,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q70">
 <div class="qhead"><span class="id">U4-Q70</span><span class="src">Q70 | Medium | Strain hardening and dislocations</span></div>
 <div class="qtext"><p>Analyze the microstructural role of dislocation interactions and increased dislocation density during strain hardening.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Definition.</strong> Strain hardening (work hardening) is the phenomenon in which a ductile material becomes harder and stronger as it is deformed plastically, at a temperature well below its melting point.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Definition.</strong> Strain hardening (work hardening) is the phenomenon in which a ductile material becomes harder and stronger as it is deformed plastically, at a temperature well below its melting point.</p>
 <p><strong>The puzzle.</strong></p>
 <ol>
 <li>Plastic deformation raises the dislocation density.</li>
@@ -1097,7 +1102,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q71">
 <div class="qhead"><span class="id">U4-Q71</span><span class="src">Q71 | Medium | Luder&#x27;s bands</span></div>
 <div class="qtext"><p>Explain the physical formation and visual propagation mechanism of Luder's bands during the yield point phenomenon.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Definition.</strong> Luder's bands, also called Hartmann lines, are small bands of deformed metal that form at the yield point.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Definition.</strong> Luder's bands, also called Hartmann lines, are small bands of deformed metal that form at the yield point.</p>
 <p><strong>Formation and propagation.</strong></p>
 <ol>
 <li>Loading reaches the upper yield point.</li>
@@ -1145,7 +1150,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q72">
 <div class="qhead"><span class="id">U4-Q72</span><span class="src">Q72 | Medium | Slip and twinning</span></div>
 <div class="qtext"><p>Contrast slip and twinning mechanisms in terms of atomic movement distance, microscope appearance, and required shear stress.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Slip is plastic deformation by the movement of dislocations along preferred planes and directions. Twinning is a deformation in which the atoms on one side of the twin boundary form a mirror image of those on the other side.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Slip is plastic deformation by the movement of dislocations along preferred planes and directions. Twinning is a deformation in which the atoms on one side of the twin boundary form a mirror image of those on the other side.</p>
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -1171,7 +1176,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q73">
 <div class="qhead"><span class="id">U4-Q73</span><span class="src">Q73 | Medium | Nominal breaking stress below UTS</span></div>
 <div class="qtext"><p>Explain why nominal breaking stress appears lower than ultimate tensile stress on a standard experimental tensile diagram.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Statement.</strong> On the curve of a ductile metal the breaking stress is lower than the UTS. This is misleading.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Statement.</strong> On the curve of a ductile metal the breaking stress is lower than the UTS. This is misleading.</p>
 <p><strong>Explanation.</strong></p>
 <ol>
 <li>Beyond the UTS the cross-section shrinks near the middle of the gauge length. This is necking, or forming a waist.</li>
@@ -1199,7 +1204,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q74">
 <div class="qhead"><span class="id">U4-Q74</span><span class="src">Q74 | Medium | Moderately ductile fracture</span></div>
 <div class="qtext"><p>Trace the microstructural evolution of moderately ductile fracture from microvoid formation to final shear lip creation.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Name.</strong> Moderately ductile fracture is called cup-and-cone fracture, because the surface has a cup on one piece and a cone on the other.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Name.</strong> Moderately ductile fracture is called cup-and-cone fracture, because the surface has a cup on one piece and a cone on the other.</p>
 <p><strong>Stages.</strong></p>
 <div class="tsc"><table>
 <thead>
@@ -1242,7 +1247,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q75">
 <div class="qhead"><span class="id">U4-Q75</span><span class="src">Q75 | Medium | Brittle fracture</span></div>
 <div class="qtext"><p>Analyze the characteristics of brittle fracture, including trans-granular cleavage paths and susceptibility under low temperatures.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Definition.</strong> Brittle fracture takes place with no appreciable deformation and with fast crack propagation, little energy absorbed, and no prior warning.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Definition.</strong> Brittle fracture takes place with no appreciable deformation and with fast crack propagation, little energy absorbed, and no prior warning.</p>
 <p><strong>Crack path.</strong> In most brittle materials the crack moves by breaking atomic bonds along particular crystal planes called cleavage planes.</p>
 <div class="tsc"><table class="stk">
 <thead>
@@ -1292,7 +1297,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q76">
 <div class="qhead"><span class="id">U4-Q76</span><span class="src">Q76 | Medium | Griffith criterion</span></div>
 <div class="qtext"><p>Explain Griffith's criteria of brittle fracture regarding elastic strain energy release and micro-crack surface energy creation.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Principle.</strong> A brittle material has many micro-cracks. They raise the stress locally, so fracture happens at a nominal stress well below the theoretical value.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Principle.</strong> A brittle material has many micro-cracks. They raise the stress locally, so fracture happens at a nominal stress well below the theoretical value.</p>
 <p><strong>Energy balance.</strong></p>
 <ol>
 <li>When a crack spreads, its sides gain surface energy. Creating new crack surface needs energy.</li>
@@ -1326,7 +1331,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q77">
 <div class="qhead"><span class="id">U4-Q77</span><span class="src">Q77 | Medium | Three creep stages</span></div>
 <div class="qtext"><p>Analyze the physical significance of the three creep stages (primary, secondary, and tertiary) under constant high-temperature loading.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Test.</strong> A constant tensile load below the yield point acts on a specimen at constant temperature. Strain is recorded against time. At loading there is an instantaneous strain; only the deformation after it is creep.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Test.</strong> A constant tensile load below the yield point acts on a specimen at constant temperature. Strain is recorded against time. At loading there is an instantaneous strain; only the deformation after it is creep.</p>
 <figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" width="560" role="img" aria-label="Schematic creep curve with instantaneous strain, primary, secondary and tertiary creep and rupture" font-family="sans-serif" font-size="12" fill="none" stroke="currentColor" stroke-width="1.6">
 <line x1="60" y1="280" x2="520" y2="280"/><line x1="60" y1="280" x2="60" y2="30"/>
 <path d="M60,235 C80,185 105,170 150,160 L330,125 C400,108 450,85 490,40" stroke="#b5652a" stroke-width="2.4"/>
@@ -1363,7 +1368,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q78">
 <div class="qhead"><span class="id">U4-Q78</span><span class="src">Q78 | Medium | Constant creep rate</span></div>
 <div class="qtext"><p>Explain how a balance between work hardening and recovery effects establishes a constant creep rate during secondary steady-state creep.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Statement.</strong> In secondary creep the creep rate is constant because work hardening and recovery balance each other.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Statement.</strong> In secondary creep the creep rate is constant because work hardening and recovery balance each other.</p>
 <figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" width="560" role="img" aria-label="Schematic creep curve with instantaneous strain, primary, secondary and tertiary creep and rupture" font-family="sans-serif" font-size="12" fill="none" stroke="currentColor" stroke-width="1.6">
 <line x1="60" y1="280" x2="520" y2="280"/><line x1="60" y1="280" x2="60" y2="30"/>
 <path d="M60,235 C80,185 105,170 150,160 L330,125 C400,108 450,85 490,40" stroke="#b5652a" stroke-width="2.4"/>
@@ -1416,7 +1421,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q79">
 <div class="qhead"><span class="id">U4-Q79</span><span class="src">Q79 | Medium | Temperature effects in creep</span></div>
 <div class="qtext"><p>Analyze the impact of elevated temperatures on atomic mobility, vacancy concentration, and dislocation climb mechanisms during creep.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Principle.</strong> Creep is a slow, progressive deformation at constant stress, at high temperature. It becomes noticeable at about 30 % of the melting point. At higher temperature the creep rate increases and structural changes take place.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Principle.</strong> Creep is a slow, progressive deformation at constant stress, at high temperature. It becomes noticeable at about 30 % of the melting point. At higher temperature the creep rate increases and structural changes take place.</p>
 <div class="tsc"><table>
 <thead>
 <tr>
@@ -1460,7 +1465,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q80">
 <div class="qhead"><span class="id">U4-Q80</span><span class="src">Q80 | Medium | Fatigue stress parameters</span></div>
 <div class="qtext"><p>Calculate or interpret stress parameters like stress range, stress amplitude, and mean stress in completely reversed fatigue loading.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Formulas.</strong></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Formulas.</strong></p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi mathvariant="normal">Δ</mi><mi>σ</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>σ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>−</mo><msub><mi>σ</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>σ</mi><mi>a</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>σ</mi></mrow><mn>2</mn></mfrac></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>σ</mi><mi>m</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><msub><mi>σ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>+</mo><msub><mi>σ</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub></mrow><mn>2</mn></mfrac></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>R</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><msub><mi>σ</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub><msub><mi>σ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub></mfrac></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}\Delta\sigma&amp;=\sigma_{max}-\sigma_{min}  \\  \sigma_a&amp;=\dfrac{\Delta\sigma}{2}  \\  \sigma_m&amp;=\dfrac{\sigma_{max}+\sigma_{min}}{2}  \\  R&amp;=\dfrac{\sigma_{min}}{\sigma_{max}}\end{aligned}</annotation></semantics></math></span></p>
 <p><strong>Completely reversed loading.</strong> The load swings from some magnitude in one direction to the same magnitude in the opposite direction. It is periodic and symmetrical, for example a rotating car axle. So sigma_min = -sigma_max.</p>
 <p><strong>Interpretation.</strong></p>
@@ -1503,7 +1508,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q81">
 <div class="qhead"><span class="id">U4-Q81</span><span class="src">Q81 | Medium | Low cycle and high cycle fatigue</span></div>
 <div class="qtext"><p>Compare low cycle fatigue and high cycle fatigue regarding cycle counts, applied load magnitudes, and deformation types.</p></div>
-<details open><summary>Solution</summary><div class="ans"><div class="tsc"><table class="stk">
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><div class="tsc"><table class="stk">
 <thead>
 <tr>
 <th></th>
@@ -1524,7 +1529,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q82">
 <div class="qhead"><span class="id">U4-Q82</span><span class="src">Q82 | Medium | Rotating bending fatigue machine</span></div>
 <div class="qtext"><p>Explain the operational mechanics of a rotating bending fatigue testing machine.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Purpose.</strong> To find how many cycles a specimen survives at a given stress, for the S-N curve.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Purpose.</strong> To find how many cycles a specimen survives at a given stress, for the S-N curve.</p>
 <p><strong>Working in steps.</strong></p>
 <ol>
 <li>A specimen of circular cross-section is held in a chuck with a weight pan hanging from the free end.</li>
@@ -1567,7 +1572,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q83">
 <div class="qhead"><span class="id">U4-Q83</span><span class="src">Q83 | Medium | Factors affecting fatigue life</span></div>
 <div class="qtext"><p>Analyze how surface finish, stress concentrations (keyways/holes), and residual stresses affect the overall fatigue life of a component.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Fatigue cracks start at the surface, often at a stress concentration, so anything that gives a point for a crack to start shortens life.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Fatigue cracks start at the surface, often at a stress concentration, so anything that gives a point for a crack to start shortens life.</p>
 <div class="tsc"><table>
 <thead>
 <tr>
@@ -1598,7 +1603,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q84">
 <div class="qhead"><span class="id">U4-Q84</span><span class="src">Q84 | Medium | Brinell, Rockwell and Vickers</span></div>
 <div class="qtext"><p>Compare the indentation techniques, indenter geometries, and load applications of Brinell, Rockwell, and Vickers hardness tests.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Hardness is the ability of a material to withstand indentation or scratches. Brinell and Rockwell are macro hardness tests; the load is more than 1 kg. Vickers is also a standard indentation test.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Hardness is the ability of a material to withstand indentation or scratches. Brinell and Rockwell are macro hardness tests; the load is more than 1 kg. Vickers is also a standard indentation test.</p>
 <p>The full details of each test are in <a href="Unit-4_Notes.html#j">Notes J</a> and <a href="Unit-4_Formulas-and-Methods.html#m8">Method 8</a>. The comparison table below is built from those sections.</p>
 <div class="tsc"><table class="stk">
 <thead>
@@ -1626,7 +1631,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q85">
 <div class="qhead"><span class="id">U4-Q85</span><span class="src">Q85 | Medium | Charpy and Izod impact tests</span></div>
 <div class="qtext"><p>Explain the purpose of Charpy and Izod impact testing in determining material toughness and notch behavior under shock loading.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Purpose.</strong> An impact test shows how a material behaves under shock loading, which makes the specimen deform, fracture or break at once. Most engineering parts have notches and stress raisers, so the behaviour of a notched material under impact matters. The test finds the ability of the material to absorb energy in a collision, and the energy is used to judge toughness, impact strength and fracture resistance.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Purpose.</strong> An impact test shows how a material behaves under shock loading, which makes the specimen deform, fracture or break at once. Most engineering parts have notches and stress raisers, so the behaviour of a notched material under impact matters. The test finds the ability of the material to absorb energy in a collision, and the energy is used to judge toughness, impact strength and fracture resistance.</p>
 <p><strong>Principle.</strong></p>
 <ol>
 <li>The specimen is placed in a holding fixture.</li>
@@ -1657,7 +1662,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q86">
 <div class="qhead"><span class="id">U4-Q86</span><span class="src">Q86 | Medium | SEM components</span></div>
 <div class="qtext"><p>Analyze the functions of major SEM components including the electron gun, electromagnetic lenses, and scan coils.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Use.</strong> SEM makes high-magnification images by scanning a focused electron beam over the specimen and detecting the signals made by the interaction.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Use.</strong> SEM makes high-magnification images by scanning a focused electron beam over the specimen and detecting the signals made by the interaction.</p>
 <div class="tsc"><table>
 <thead>
 <tr>
@@ -1705,7 +1710,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q87">
 <div class="qhead"><span class="id">U4-Q87</span><span class="src">Q87 | Medium | SEM signals</span></div>
 <div class="qtext"><p>Differentiate between secondary electrons, backscattered electrons, and characteristic X-rays generated during electron-sample interactions in SEM.</p></div>
-<details open><summary>Solution</summary><div class="ans"><div class="tsc"><table class="stk">
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><div class="tsc"><table class="stk">
 <thead>
 <tr>
 <th>Signal</th>
@@ -1726,7 +1731,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q88">
 <div class="qhead"><span class="id">U4-Q88</span><span class="src">Q88 | Medium | XRD set-up</span></div>
 <div class="qtext"><p>Explain the roles of the X-ray source, sample holder, goniometer, and detector in an X-Ray Diffraction (XRD) setup.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Use.</strong> XRD studies crystalline materials by measuring the angles and intensities of diffracted X-rays.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Use.</strong> XRD studies crystalline materials by measuring the angles and intensities of diffracted X-rays.</p>
 <p><strong>Principle: Bragg's law.</strong></p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>n</mi><mi>λ</mi><mo>=</mo><mn>2</mn><mi>d</mi><mi>sin</mi><mo rspace="0.17em">⁡</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">n\lambda=2d\sin\theta</annotation></semantics></math></span></p>
 <p>n is the order of diffraction, lambda the wavelength, d the spacing between crystal planes and theta the Bragg angle. X-rays are scattered by the electrons of the crystal. At particular angles the scattered waves reinforce each other and give intense diffracted beams. Measuring these angles gives the interplanar spacings.</p>
@@ -1762,7 +1767,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q89">
 <div class="qhead"><span class="id">U4-Q89</span><span class="src">Q89 | Medium | Coating material families</span></div>
 <div class="qtext"><p>Categorize surface coating materials into metallic, ceramic, polymeric, cermet, and composite groups based on functional benefits.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>A coating is a protective or functional layer put on the surface of a material to improve its performance, giving wear resistance, corrosion protection, lower friction, better appearance, or resistance to high temperature or chemicals.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>A coating is a protective or functional layer put on the surface of a material to improve its performance, giving wear resistance, corrosion protection, lower friction, better appearance, or resistance to high temperature or chemicals.</p>
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -1785,7 +1790,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q90">
 <div class="qhead"><span class="id">U4-Q90</span><span class="src">Q90 | Medium | Chemical vapour deposition</span></div>
 <div class="qtext"><p>Explain the operational principles and industrial applications of Chemical Vapor Deposition (CVD) coatings.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Principle.</strong> Gaseous precursors enter a hot chamber and react on or near the heated substrate. They decompose and leave a thin solid coating. Temperature, pressure and the gases used decide the quality, thickness and uniformity.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Principle.</strong> Gaseous precursors enter a hot chamber and react on or near the heated substrate. They decompose and leave a thin solid coating. Temperature, pressure and the gases used decide the quality, thickness and uniformity.</p>
 <p><strong>Construction.</strong></p>
 <div class="tsc"><table>
 <thead>
@@ -1857,7 +1862,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q91">
 <div class="qhead"><span class="id">U4-Q91</span><span class="src">Q91 | Medium | Physical vapour deposition</span></div>
 <div class="qtext"><p>Analyze the deposition mechanism and applications of Physical Vapor Deposition (PVD) technologies.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Principle.</strong> In PVD the vapour of a solid target condenses on the substrate under vacuum or low pressure to form a thin film.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Principle.</strong> In PVD the vapour of a solid target condenses on the substrate under vacuum or low pressure to form a thin film.</p>
 <p><strong>Construction.</strong></p>
 <div class="tsc"><table>
 <thead>
@@ -1928,7 +1933,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q92">
 <div class="qhead"><span class="id">U4-Q92</span><span class="src">Q92 | Medium | HVOF coating</span></div>
 <div class="qtext"><p>Explain how High Velocity Oxy-Fuel (HVOF) coating technology achieves superior wear and corrosion resistance.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Principle.</strong> HVOF is a thermal-spray process. Fuel and oxygen burn and make a high-speed gas stream that drives powder particles at supersonic speed (the slide says up to 1000 m/s) toward the surface. The particles partly melt, and on impact they flatten and form a dense, hard coating.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Principle.</strong> HVOF is a thermal-spray process. Fuel and oxygen burn and make a high-speed gas stream that drives powder particles at supersonic speed (the slide says up to 1000 m/s) toward the surface. The particles partly melt, and on impact they flatten and form a dense, hard coating.</p>
 <p><strong>Construction.</strong></p>
 <div class="tsc"><table>
 <thead>
@@ -1999,7 +2004,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q93">
 <div class="qhead"><span class="id">U4-Q93</span><span class="src">Q93 | Medium | Fatigue limit of non-ferrous materials</span></div>
 <div class="qtext"><p>Analyze why non-ferrous materials fail to exhibit a distinct horizontal fatigue limit on S-N diagrams compared to ferrous alloys.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>What the course says.</strong></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>What the course says.</strong></p>
 <ul>
 <li>The fatigue limit (endurance limit) is the limiting stress level below which fatigue failure does not occur.</li>
 <li>Some Fe and Ti alloys show it: the S-N curve becomes horizontal at large N. Below that stress amplitude the material never fails, however many cycles.</li>
@@ -2026,7 +2031,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q94">
 <div class="qhead"><span class="id">U4-Q94</span><span class="src">Q94 | Medium | Grain boundary sliding in creep</span></div>
 <div class="qtext"><p>Explain the significance of grain boundary sliding and intergranular cracking during high-temperature creep deformation.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Statement.</strong> At high temperature the grains of a polycrystal move relative to each other. This is grain-boundary sliding, a shear process along the boundary. It leads to intergranular cracks.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Statement.</strong> At high temperature the grains of a polycrystal move relative to each other. This is grain-boundary sliding, a shear process along the boundary. It leads to intergranular cracks.</p>
 <div class="tsc"><table>
 <thead>
 <tr>
@@ -2060,7 +2065,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q95">
 <div class="qhead"><span class="id">U4-Q95</span><span class="src">Q95 | Medium | Strain aging effects</span></div>
 <div class="qtext"><p>Analyze the microstructural consequences of strain aging on yield stress, ultimate tensile strength, and total elongation.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Source.</strong> The slide shows the curve of a pre-strained steel with the effects of strain aging marked. The effects below are read from that figure.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Source.</strong> The slide shows the curve of a pre-strained steel with the effects of strain aging marked. The effects below are read from that figure.</p>
 <div class="tsc"><table>
 <thead>
 <tr>
@@ -2094,7 +2099,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q96">
 <div class="qhead"><span class="id">U4-Q96</span><span class="src">Q96 | Medium | SEM advantages and limitations</span></div>
 <div class="qtext"><p>Compare the advantages and limitations of Scanning Electron Microscopy (SEM) regarding vacuum requirements, sample conductivity, and depth of field.</p></div>
-<details open><summary>Solution</summary><div class="ans"><div class="tsc"><table class="stk">
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><div class="tsc"><table class="stk">
 <thead>
 <tr>
 <th>Aspect</th>
@@ -2118,7 +2123,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q97">
 <div class="qhead"><span class="id">U4-Q97</span><span class="src">Q97 | Tough | Boiler tube selection protocol</span></div>
 <div class="qtext"><p>Design a comprehensive material selection protocol for a high-pressure boiler tube operating above 0.5 Tm, integrating creep stage analysis and elevated temperature microstructural stability criteria.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Approach.</strong> The course answer (Q&amp;A 5) is a four-step protocol. The reasons for each step are tied here to the creep notes.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Approach.</strong> The course answer (Q&amp;A 5) is a four-step protocol. The reasons for each step are tied here to the creep notes.</p>
 <figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" width="560" role="img" aria-label="Schematic creep curve with instantaneous strain, primary, secondary and tertiary creep and rupture" font-family="sans-serif" font-size="12" fill="none" stroke="currentColor" stroke-width="1.6">
 <line x1="60" y1="280" x2="520" y2="280"/><line x1="60" y1="280" x2="60" y2="30"/>
 <path d="M60,235 C80,185 105,170 150,160 L330,125 C400,108 450,85 490,40" stroke="#b5652a" stroke-width="2.4"/>
@@ -2186,7 +2191,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q98">
 <div class="qhead"><span class="id">U4-Q98</span><span class="src">Q98 | Tough | Engineering versus true stress-strain in necking</span></div>
 <div class="qtext"><p>Formulate an analytical critique of why engineering stress-strain curves become misleading in the necking region, and derive the conceptual necessity for true stress-strain conversions.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Critique of the engineering curve (Q&amp;A 6).</strong></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Critique of the engineering curve (Q&amp;A 6).</strong></p>
 <ol>
 <li>Engineering stress is the load divided by the original cross-sectional area, and engineering strain uses the original length.</li>
 <li>After the UTS, localized plastic instability causes severe local thinning, necking.</li>
@@ -2218,7 +2223,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q99">
 <div class="qhead"><span class="id">U4-Q99</span><span class="src">Q99 | Tough | Griffith theory and theoretical fracture strength</span></div>
 <div class="qtext"><p>Synthesize the thermodynamic and mechanical principles of Griffith's theory to evaluate how internal micro-cracks drastically reduce the theoretical fracture strength of brittle ceramics.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Observation.</strong> A brittle material fractures at a nominal stress well below its theoretical value. Griffith explained this by the many micro-cracks such a material contains.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Observation.</strong> A brittle material fractures at a nominal stress well below its theoretical value. Griffith explained this by the many micro-cracks such a material contains.</p>
 <p><strong>Mechanical principle: stress raising.</strong> Micro-cracks raise the stress locally, so the stress at a crack can reach the level needed to break bonds while the nominal stress is still low.</p>
 <p><strong>Thermodynamic (energy) principle.</strong></p>
 <div class="tsc"><table>
@@ -2274,7 +2279,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q100">
 <div class="qhead"><span class="id">U4-Q100</span><span class="src">Q100 | Tough | FCC slip versus HCP twinning for cryogenic use</span></div>
 <div class="qtext"><p>Evaluate the metallurgical trade-offs involved when selecting between FCC metals undergoing slip and HCP metals undergoing twinning for cryogenic structural applications.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>What the course gives.</strong></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>What the course gives.</strong></p>
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -2307,7 +2312,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q101">
 <div class="qhead"><span class="id">U4-Q101</span><span class="src">Q101 | Tough | Marine propeller shaft failure prevention</span></div>
 <div class="qtext"><p>Design a multi-stage failure prevention strategy for marine propeller shafts subjected to asymmetric cyclic bending and corrosive environments, integrating stress concentration mitigation and surface coating technologies.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Problem.</strong> The shaft sees cyclic bending, so the failure mode is fatigue: a crack starts at the surface, grows with each cycle, and the part fractures when the crack reaches critical size. Asymmetric loading means the mean stress is not zero (repeated loading,; mean stress <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">\sigma_m</annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo stretchy="false">(</mo><msub><mi>σ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>+</mo><msub><mi>σ</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">=(\sigma_{max}+\sigma_{min})/2</annotation></semantics></math></span>). Corrosion shortens the fatigue life.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Problem.</strong> The shaft sees cyclic bending, so the failure mode is fatigue: a crack starts at the surface, grows with each cycle, and the part fractures when the crack reaches critical size. Asymmetric loading means the mean stress is not zero (repeated loading,; mean stress <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">\sigma_m</annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo stretchy="false">(</mo><msub><mi>σ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>+</mo><msub><mi>σ</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">=(\sigma_{max}+\sigma_{min})/2</annotation></semantics></math></span>). Corrosion shortens the fatigue life.</p>
 <p><strong>Strategy built from the course.</strong></p>
 <div class="tsc"><table class="stk">
 <thead>
@@ -2332,7 +2337,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q102">
 <div class="qhead"><span class="id">U4-Q102</span><span class="src">Q102 | Tough | Creep: climb, diffusion and grain boundary sliding</span></div>
 <div class="qtext"><p>Analyze the interplay between dislocation climb, atomic diffusion, and grain boundary sliding during the transition from secondary steady-state creep to tertiary void-induced rupture.</p></div>
-<details open><summary>Solution</summary><div class="ans"><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" width="560" role="img" aria-label="Schematic creep curve with instantaneous strain, primary, secondary and tertiary creep and rupture" font-family="sans-serif" font-size="12" fill="none" stroke="currentColor" stroke-width="1.6">
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" width="560" role="img" aria-label="Schematic creep curve with instantaneous strain, primary, secondary and tertiary creep and rupture" font-family="sans-serif" font-size="12" fill="none" stroke="currentColor" stroke-width="1.6">
 <line x1="60" y1="280" x2="520" y2="280"/><line x1="60" y1="280" x2="60" y2="30"/>
 <path d="M60,235 C80,185 105,170 150,160 L330,125 C400,108 450,85 490,40" stroke="#b5652a" stroke-width="2.4"/>
 <line x1="150" y1="280" x2="150" y2="60" stroke-dasharray="3 3" stroke-opacity=".6"/>
@@ -2378,7 +2383,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q103">
 <div class="qhead"><span class="id">U4-Q103</span><span class="src">Q103 | Tough | SEM diagnostic framework for turbine blade failure</span></div>
 <div class="qtext"><p>Formulate an advanced diagnostic framework using SEM (SED, BSE, and EDS detectors) to investigate the root cause of a premature turbine blade failure caused by high-temperature oxidation and fatigue.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Course basis.</strong> SEM scans a focused electron beam over the specimen and detects the signals made. High temperature causes surface oxidation and degradation, so fatigue life is shorter. Fatigue fails in three steps: crack initiation at the surface, growth, and final fracture.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Course basis.</strong> SEM scans a focused electron beam over the specimen and detects the signals made. High temperature causes surface oxidation and degradation, so fatigue life is shorter. Fatigue fails in three steps: crack initiation at the surface, growth, and final fracture.</p>
 <p><strong>Framework.</strong></p>
 <div class="tsc"><table class="stk">
 <thead>
@@ -2405,7 +2410,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q104">
 <div class="qhead"><span class="id">U4-Q104</span><span class="src">Q104 | Tough | Hardness testing limits and microhardness protocol</span></div>
 <div class="qtext"><p>Critically assess the limitations of conventional hardness testing (Brinell and Rockwell) when characterizing surface-plated or thin-gauge microelectronic components, and propose an optimized microhardness testing protocol.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Course basis.</strong> Hardness tests are grouped by load. Macro hardness (Brinell, Rockwell) uses more than 1 kg on the indenter, for tools, dies and heavier sheet. Micro hardness (Knoop) uses less than 1 kg and suits thin material, small parts, thin hardened surface layers and plated surfaces.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Course basis.</strong> Hardness tests are grouped by load. Macro hardness (Brinell, Rockwell) uses more than 1 kg on the indenter, for tools, dies and heavier sheet. Micro hardness (Knoop) uses less than 1 kg and suits thin material, small parts, thin hardened surface layers and plated surfaces.</p>
 <p><strong>Limitations of Brinell and Rockwell for thin or plated parts.</strong></p>
 <div class="tsc"><table>
 <thead>
@@ -2447,7 +2452,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q105">
 <div class="qhead"><span class="id">U4-Q105</span><span class="src">Q105 | Tough | XRD for residual stress and phases</span></div>
 <div class="qtext"><p>Synthesize the principles of crystal lattice plane orientation and X-ray diffraction (XRD) to evaluate residual stress profiles and phase compositions in heat-treated alloy steels.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Principle.</strong> A crystal has sets of atomic planes with spacing d. X-rays are scattered by the electrons. At particular angles the scattered waves reinforce each other and give intense diffracted beams, according to Bragg's law:</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Principle.</strong> A crystal has sets of atomic planes with spacing d. X-rays are scattered by the electrons. At particular angles the scattered waves reinforce each other and give intense diffracted beams, according to Bragg's law:</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>n</mi><mi>λ</mi><mo>=</mo><mn>2</mn><mi>d</mi><mi>sin</mi><mo rspace="0.17em">⁡</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">n\lambda=2d\sin\theta</annotation></semantics></math></span></p>
 <p>n is the order, lambda the wavelength, d the spacing between planes and theta the Bragg angle. The goniometer sets the angles of beam, sample and detector, the sample stage can rotate so different planes diffract, and the detector records the intensity.</p>
 <div class="tsc"><table>
@@ -2506,7 +2511,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q106">
 <div class="qhead"><span class="id">U4-Q106</span><span class="src">Q106 | Tough | PVD and CVD for cutting tools</span></div>
 <div class="qtext"><p>Design an advanced surface engineering solution combining PVD and CVD coating technologies to maximize the wear and oxidation resistance of high-speed cutting tools operating under extreme thermal stress.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>What each process offers.</strong></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>What each process offers.</strong></p>
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -2563,7 +2568,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q107">
 <div class="qhead"><span class="id">U4-Q107</span><span class="src">Q107 | Tough | Ductile-to-brittle transition and Charpy</span></div>
 <div class="qtext"><p>Evaluate the microstructural mechanics of ductile-to-brittle transition in structural steels used for bridge construction, and formulate a temperature-monitoring safety standard based on Charpy impact energy curves.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Course facts.</strong></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Course facts.</strong></p>
 <div class="tsc"><table>
 <thead>
 <tr>
@@ -2640,7 +2645,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q108">
 <div class="qhead"><span class="id">U4-Q108</span><span class="src">Q108 | Tough | Resilience matrix for non-linear elastic polymers</span></div>
 <div class="qtext"><p>Formulate a comparative analytical matrix evaluating the energy storage and dissipation efficiencies of high-resilience versus low-resilience non-linear elastic polymers used in shock absorption systems.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Basis.</strong> For a non-linear elastic material the modulus of resilience does not apply. Resilience is the ratio of recoverable energy to the energy put in:</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Basis.</strong> For a non-linear elastic material the modulus of resilience does not apply. Resilience is the ratio of recoverable energy to the energy put in:</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Resilience</mtext><mo>=</mo><mfrac><mtext>area under the unloading curve</mtext><mtext>area under the loading curve</mtext></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\text{Resilience}=\dfrac{\text{area under the unloading curve}}{\text{area under the loading curve}}\times100</annotation></semantics></math></span></p>
 <p>The area under the loading curve is energy stored, the area under the unloading curve is energy returned, and the difference is lost as internal friction.</p>
 <figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" width="560" role="img" aria-label="Schematic engineering stress-strain curve of a ductile steel with yield points, tensile strength and fracture" font-family="sans-serif" font-size="12" fill="none" stroke="currentColor" stroke-width="1.6">
@@ -2683,7 +2688,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q109">
 <div class="qhead"><span class="id">U4-Q109</span><span class="src">Q109 | Tough | Procedure for the 0.2 percent offset yield strength</span></div>
 <div class="qtext"><p>Design an experimental testing procedure using an extensometer and universal testing machine to accurately capture the 0.2% offset yield strength of non-yielding engineering alloys.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Why the offset method.</strong> A material with no sharp yield point has no clear yield stress on its curve, so the offset method is used.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Why the offset method.</strong> A material with no sharp yield point has no clear yield stress on its curve, so the offset method is used.</p>
 <p><strong>Equipment.</strong> A universal testing machine applies the load and measures it. An extensometer or strain gauge measures the change in the gauge length. The specimen is a standard shape with a gauge length in the middle where elongation is measured.</p>
 <p><strong>Procedure.</strong></p>
 <div class="tsc"><table class="stk">
@@ -2716,7 +2721,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q110">
 <div class="qhead"><span class="id">U4-Q110</span><span class="src">Q110 | Tough | Orowan, Cottrell and Hull nucleation theories</span></div>
 <div class="qtext"><p>Critically analyze the Orowan, Cottrell, and Hull nucleation theories in explaining how localized surface micro-cracks initiate during the primary stage of fatigue failure.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>What the course gives.</strong> Fatigue failure has three steps: crack initiation (nucleation), crack growth and final fracture. In the first step a small crack forms on the surface, often at a stress concentration. Several theories explain it, and the slide names Orowan's theory and Cottrell and Hull's theory.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>What the course gives.</strong> Fatigue failure has three steps: crack initiation (nucleation), crack growth and final fracture. In the first step a small crack forms on the surface, often at a stress concentration. Several theories explain it, and the slide names Orowan's theory and Cottrell and Hull's theory.</p>
 <div class="tsc"><table>
 <thead>
 <tr>
@@ -2750,7 +2755,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q111">
 <div class="qhead"><span class="id">U4-Q111</span><span class="src">Q111 | Tough | HVOF WC-Co coating for landing gear</span></div>
 <div class="qtext"><p>Synthesize the operational parameters of High Velocity Oxy-Fuel (HVOF) coating with cermet materials (like Tungsten Carbide-Cobalt) to design wear-resistant coatings for aerospace landing gear components.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Course basis.</strong> HVOF is a thermal-spray process. Fuel and oxygen burn and drive powder particles at supersonic speed (up to 1000 m/s on the slide). The particles partly melt, flatten on impact and form a dense, hard coating with low oxidation and porosity and strong bonding. Cermets such as WC-Co give wear resistance with hardness plus toughness, and WC-Co gives extreme hardness in cutting tools. HVOF is used for wear-resistant metallic, carbide and cermet coatings, including WC-Co and chromium carbide.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Course basis.</strong> HVOF is a thermal-spray process. Fuel and oxygen burn and drive powder particles at supersonic speed (up to 1000 m/s on the slide). The particles partly melt, flatten on impact and form a dense, hard coating with low oxidation and porosity and strong bonding. Cermets such as WC-Co give wear resistance with hardness plus toughness, and WC-Co gives extreme hardness in cutting tools. HVOF is used for wear-resistant metallic, carbide and cermet coatings, including WC-Co and chromium carbide.</p>
 <p><strong>Operational parameters.</strong></p>
 <div class="tsc"><table>
 <thead>
@@ -2818,7 +2823,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q112">
 <div class="qhead"><span class="id">U4-Q112</span><span class="src">Q112 | Tough | Root-cause analysis of brittle fracture</span></div>
 <div class="qtext"><p>Formulate a root-cause failure analysis protocol for structures experiencing catastrophic brittle fracture without prior warning, correlating grain boundary sliding and cleavage plane propagation.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Course facts used.</strong></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Course facts used.</strong></p>
 <div class="tsc"><table>
 <thead>
 <tr>
@@ -2889,7 +2894,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q113">
 <div class="qhead"><span class="id">U4-Q113</span><span class="src">Q113 | Tough | Quality control for sheet metal</span></div>
 <div class="qtext"><p>Design an advanced quality control framework for manufacturing sheet metals, controlling strain hardening behavior, Luder's band formation, and residual ductility.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Course basis.</strong></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Course basis.</strong></p>
 <div class="tsc"><table>
 <thead>
 <tr>
@@ -2945,7 +2950,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q114">
 <div class="qhead"><span class="id">U4-Q114</span><span class="src">Q114 | Tough | Alloying and the transition temperature</span></div>
 <div class="qtext"><p>Critically evaluate how alloying elements shift the ductile-to-brittle transition temperature range in engineering components, proposing safe operational limits for pressure vessels.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Course facts.</strong></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Course facts.</strong></p>
 <div class="tsc"><table>
 <thead>
 <tr>
@@ -3019,7 +3024,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q115">
 <div class="qhead"><span class="id">U4-Q115</span><span class="src">Q115 | Tough | BHN and VHN relationships</span></div>
 <div class="qtext"><p>Synthesize the mathematical relationship between test load, ball/pyramid indentor geometry, and indentation diagonal/diameter in establishing universal hardness scales (BHN vs. VHN).</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Common idea.</strong> Both numbers use the load and the size of the impression the indenter leaves. BHN is the load divided by the surface area of the indentation. The hardness is larger when the impression is smaller for the same load.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Common idea.</strong> Both numbers use the load and the size of the impression the indenter leaves. BHN is the load divided by the surface area of the indentation. The hardness is larger when the impression is smaller for the same load.</p>
 <p><strong>Brinell: ball indenter, impression diameter d.</strong></p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mi>H</mi><mi>N</mi><mo>=</mo><mfrac><mi>P</mi><mrow><mfrac><mrow><mi>π</mi><mi>D</mi></mrow><mn>2</mn></mfrac><mrow><mo fence="true">[</mo><mi>D</mi><mo>−</mo><msqrt><mrow><msup><mi>D</mi><mn>2</mn></msup><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup></mrow></msqrt><mo fence="true">]</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">BHN=\dfrac{P}{\dfrac{\pi D}{2}\left[D-\sqrt{D^2-d^2}\right]}</annotation></semantics></math></span></p>
 <p>P is the load in kgf, D the ball diameter in mm and d the impression diameter in mm. The ball geometry enters through D, and the spherical cap area is written in terms of D and d.</p>
@@ -3053,7 +3058,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q116">
 <div class="qhead"><span class="id">U4-Q116</span><span class="src">Q116 | Tough | Fatigue life of aluminium aerospace alloys</span></div>
 <div class="qtext"><p>Formulate a comprehensive predictive model for estimating fatigue life (N) of aluminum aerospace alloys using S-N curves, stress concentration factors, and environmental corrosion data.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>What the course gives.</strong></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>What the course gives.</strong></p>
 <div class="tsc"><table>
 <thead>
 <tr>
@@ -3107,7 +3112,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q117">
 <div class="qhead"><span class="id">U4-Q117</span><span class="src">Q117 | Tough | Characterization pipeline for nuclear pressure vessel alloys</span></div>
 <div class="qtext"><p>Design an integrated material characterization pipeline combining tensile testing, impact testing, and electron microscopy to certify new metallic alloys for nuclear reactor pressure vessel applications.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Course basis.</strong></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Course basis.</strong></p>
 <div class="tsc"><table>
 <thead>
 <tr>
@@ -3158,7 +3163,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q118">
 <div class="qhead"><span class="id">U4-Q118</span><span class="src">Q118 | Tough | Primary to secondary creep transition</span></div>
 <div class="qtext"><p>Analyze the thermodynamic stability and kinetic mechanisms of atomic mobility and dislocation barrier-crossing during the primary-to-secondary creep transition phase.</p></div>
-<details open><summary>Solution</summary><div class="ans"><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" width="560" role="img" aria-label="Schematic creep curve with instantaneous strain, primary, secondary and tertiary creep and rupture" font-family="sans-serif" font-size="12" fill="none" stroke="currentColor" stroke-width="1.6">
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" width="560" role="img" aria-label="Schematic creep curve with instantaneous strain, primary, secondary and tertiary creep and rupture" font-family="sans-serif" font-size="12" fill="none" stroke="currentColor" stroke-width="1.6">
 <line x1="60" y1="280" x2="520" y2="280"/><line x1="60" y1="280" x2="60" y2="30"/>
 <path d="M60,235 C80,185 105,170 150,160 L330,125 C400,108 450,85 490,40" stroke="#b5652a" stroke-width="2.4"/>
 <line x1="150" y1="280" x2="150" y2="60" stroke-dasharray="3 3" stroke-opacity=".6"/>
@@ -3231,7 +3236,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q119">
 <div class="qhead"><span class="id">U4-Q119</span><span class="src">Q119 | Tough | DLC or TiAlN coating for valvetrains</span></div>
 <div class="qtext"><p>Formulate a creative engineering solution utilizing Diamond-Like Carbon (DLC) or TiAlN composite coatings to solve severe friction and galling problems in high-performance automotive valvetrains.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Course facts.</strong></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Course facts.</strong></p>
 <div class="tsc"><table>
 <thead>
 <tr>
@@ -3285,7 +3290,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-Q120">
 <div class="qhead"><span class="id">U4-Q120</span><span class="src">Q120 | Tough | Cup and cone fracture and toughness</span></div>
 <div class="qtext"><p>Critically analyze the microstructural evolution of cup and cone fractures, synthesizing how microvoid coalescence and final shear lip formation dictate the fracture toughness of structural metals.</p></div>
-<details open><summary>Solution</summary><div class="ans"><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" width="560" role="img" aria-label="Schematic engineering stress-strain curve of a ductile steel with yield points, tensile strength and fracture" font-family="sans-serif" font-size="12" fill="none" stroke="currentColor" stroke-width="1.6">
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" width="560" role="img" aria-label="Schematic engineering stress-strain curve of a ductile steel with yield points, tensile strength and fracture" font-family="sans-serif" font-size="12" fill="none" stroke="currentColor" stroke-width="1.6">
 <line x1="60" y1="290" x2="520" y2="290"/><line x1="60" y1="290" x2="60" y2="30"/>
 <polyline points="60,290 140,120 150,112 170,150 190,138 330,70 400,60 440,90 470,150" stroke="#2f855a" stroke-width="2.4"/>
 <circle cx="140" cy="120" r="4" fill="#c0392b" stroke="none"/><text x="70" y="108" fill="currentColor" stroke="none" font-size="11">proportional limit</text>
@@ -3362,37 +3367,37 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-QA1">
 <div class="qhead"><span class="id">U4-QA1</span><span class="src">Q&amp;A 1 | Strength (same as QB 1)</span></div>
 <div class="qtext"><p>Define what strength means as a material property prior to failure.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Same question as <a href="#U4-Q1">QB 1</a>. Strength is the stress a material can support before it passes into permanent plastic deformation or fracture; it has thresholds such as yield strength and ultimate tensile strength.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Same question as <a href="#U4-Q1">QB 1</a>. Strength is the stress a material can support before it passes into permanent plastic deformation or fracture; it has thresholds such as yield strength and ultimate tensile strength.</p></div></details>
 </section>
 
 <section class="q" id="U4-QA2">
 <div class="qhead"><span class="id">U4-QA2</span><span class="src">Q&amp;A 2 | Ductility (same as QB 2)</span></div>
 <div class="qtext"><p>State the definition of ductility in terms of plastic deformation before failure.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Same question as <a href="#U4-Q2">QB 2</a>. Ductility is the ability of a material to undergo extensive plastic (permanent) deformation under tensile stress before it fractures. It is measured by percentage elongation and percentage reduction in area (<a href="#U4-Q31">QB 31</a>).</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Same question as <a href="#U4-Q2">QB 2</a>. Ductility is the ability of a material to undergo extensive plastic (permanent) deformation under tensile stress before it fractures. It is measured by percentage elongation and percentage reduction in area (<a href="#U4-Q31">QB 31</a>).</p></div></details>
 </section>
 
 <section class="q" id="U4-QA3">
 <div class="qhead"><span class="id">U4-QA3</span><span class="src">Q&amp;A 3 | Permanent and temporary deformation (same as QB 61)</span></div>
 <div class="qtext"><p>Analyze how permanent deformation differs from temporary deformation in terms of time dependency and load removal.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Same question as <a href="#U4-Q61">QB 61</a>: temporary (elastic) deformation is fully recovered on unloading and is generally instantaneous; permanent (plastic) deformation stays after unloading, and some forms such as creep progress slowly with time.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Same question as <a href="#U4-Q61">QB 61</a>: temporary (elastic) deformation is fully recovered on unloading and is generally instantaneous; permanent (plastic) deformation stays after unloading, and some forms such as creep progress slowly with time.</p></div></details>
 </section>
 
 <section class="q" id="U4-QA4">
 <div class="qhead"><span class="id">U4-QA4</span><span class="src">Q&amp;A 4 | Extensometer and strain gage (same as QB 62)</span></div>
 <div class="qtext"><p>Explain how an extensometer or strain gage functions to capture real-time elongation during a tensile test.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Same question as <a href="#U4-Q62">QB 62</a>: the strain gage changes its electrical resistance as it stretches (read in a Wheatstone bridge); the extensometer's knife-edges clamp the gauge length and a transducer turns their movement into a signal.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Same question as <a href="#U4-Q62">QB 62</a>: the strain gage changes its electrical resistance as it stretches (read in a Wheatstone bridge); the extensometer's knife-edges clamp the gauge length and a transducer turns their movement into a signal.</p></div></details>
 </section>
 
 <section class="q" id="U4-QA5">
 <div class="qhead"><span class="id">U4-QA5</span><span class="src">Q&amp;A 5 | Boiler tube selection protocol (same as QB 97)</span></div>
 <div class="qtext"><p>Design a comprehensive material selection protocol for a high-pressure boiler tube operating above 0.5 Tm, integrating creep stage analysis and elevated temperature microstructural stability criteria.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Same question as <a href="#U4-Q97">QB 97</a>: four steps, which are the operating boundary and homologous temperature, creep stage optimization (long secondary stage, low minimum creep rate), microstructural stability by refractory carbide formers, and creep rupture qualification.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Same question as <a href="#U4-Q97">QB 97</a>: four steps, which are the operating boundary and homologous temperature, creep stage optimization (long secondary stage, low minimum creep rate), microstructural stability by refractory carbide formers, and creep rupture qualification.</p></div></details>
 </section>
 
 <section class="q" id="U4-QA6">
 <div class="qhead"><span class="id">U4-QA6</span><span class="src">Q&amp;A 6 | Engineering and true stress-strain (same as QB 98)</span></div>
 <div class="qtext"><p>Formulate an analytical critique of why engineering stress-strain curves become misleading in the necking region, and derive the conceptual necessity for true stress-strain conversions.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Same question as <a href="#U4-Q98">QB 98</a>: the engineering curve divides by the original area, so after necking the stress seems to fall; true stress P/A and true strain ln(L/L0) use the instantaneous values and show that the metal keeps strain hardening to fracture. See also <a href="#U4-Q73">QB 73</a>.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Same question as <a href="#U4-Q98">QB 98</a>: the engineering curve divides by the original area, so after necking the stress seems to fall; true stress P/A and true strain ln(L/L0) use the instantaneous values and show that the metal keeps strain hardening to fracture. See also <a href="#U4-Q73">QB 73</a>.</p></div></details>
 </section>
 
 </section><section class="sec"><h2 id="assign">Assignment questions</h2>

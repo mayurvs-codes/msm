@@ -128,6 +128,11 @@ details.idxm>summary::before,details.idxm[open]>summary::before{width:auto;heigh
 }
 @media (max-width:700px){:root{--navh:92px}.top{height:var(--navh)}.top .row1,.top .row2{padding:6px 8px;gap:4px}.top .row1 a,.top .row1 .off{padding:6px 8px}.top .idxm>summary{padding:6px 9px;font-size:13px}}
 @media print{body.has-idx{padding-left:0}.idx{display:none!important}}
+details.show>summary{border:1px solid var(--u);border-radius:8px;padding:7px 16px;margin:6px 0;min-height:36px;cursor:pointer;user-select:none}
+details.show>summary::before{display:none}
+details.show>summary .h,details.show[open]>summary .s{display:none}
+details.show[open]>summary .h{display:inline}
+@media print{details.show::details-content{content-visibility:visible;display:block}}
 @media print{.top,.jump,.fab{display:none}body{font-size:12pt;background:#fff;color:#000}.q,.box{break-inside:avoid;box-shadow:none}details>summary{display:none}}
 .sbars{margin:10px 0 16px}
 .sbar{display:grid;grid-template-columns:minmax(0,17em) minmax(60px,1fr) 3.6em;gap:10px;align-items:center;margin:6px 0}
@@ -224,7 +229,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q1">
 <div class="qhead"><span class="id">U3-Q1</span><span class="src">Q1 | Easy | Solid solution</span></div>
 <div class="qtext"><p>Define a solid solution and explain the basic concept of solute and solvent atoms with suitable examples.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Definition.</strong> A solid solution is an alloy of two or more elements mixed uniformly in the solid state, so that it forms a single phase.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Definition.</strong> A solid solution is an alloy of two or more elements mixed uniformly in the solid state, so that it forms a single phase.</p>
 <p><strong>Solvent and solute.</strong></p>
 <ul>
 <li>Solvent: the base metal, whose lattice is the host.</li>
@@ -236,7 +241,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q2">
 <div class="qhead"><span class="id">U3-Q2</span><span class="src">Q2 | Easy | Types of solid solution</span></div>
 <div class="qtext"><p>Explain the different types of solid solutions and distinguish between substitutional and interstitial solid solutions.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Definition.</strong> Solid solutions are grouped by where the solute atoms sit.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Definition.</strong> Solid solutions are grouped by where the solute atoms sit.</p>
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -273,21 +278,21 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q3">
 <div class="qhead"><span class="id">U3-Q3</span><span class="src">Q3 | Easy | Disordered substitutional</span></div>
 <div class="qtext"><p>Explain the concept of disordered substitutional solid solution and state where it is normally observed.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>In a disordered (random) substitutional solid solution, solute atoms replace solvent atoms on lattice sites with no pattern.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>In a disordered (random) substitutional solid solution, solute atoms replace solvent atoms on lattice sites with no pattern.</p>
 <p>It is normally observed at high temperature, where thermal motion mixes the atoms. Example: Cu-Ni, atoms on random sites.</p></div></details>
 </section>
 
 <section class="q" id="U3-Q4">
 <div class="qhead"><span class="id">U3-Q4</span><span class="src">Q4 | Easy | Ordered substitutional</span></div>
 <div class="qtext"><p>Explain the concept of ordered substitutional solid solution and describe how solute atoms are arranged in the lattice.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>In an ordered substitutional solid solution the solute atoms take definite, regular positions in the lattice instead of random ones.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>In an ordered substitutional solid solution the solute atoms take definite, regular positions in the lattice instead of random ones.</p>
 <p>It is seen at lower temperature or at fixed atom ratios. Examples quoted in the notes: Monel and brass.</p></div></details>
 </section>
 
 <section class="q" id="U3-Q5">
 <div class="qhead"><span class="id">U3-Q5</span><span class="src">Q5 | Easy | Interstitial solid solution</span></div>
 <div class="qtext"><p>Explain the formation mechanism of an interstitial solid solution with a suitable example.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Mechanism.</strong> The solute atoms do not replace solvent atoms. They enter the empty spaces (interstices) of the lattice. These spaces are small, so the solute atom must be small: radius below about 1 A. Transition elements such as Fe, Ti, V and Zr dissolve interstitial atoms easily.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Mechanism.</strong> The solute atoms do not replace solvent atoms. They enter the empty spaces (interstices) of the lattice. These spaces are small, so the solute atom must be small: radius below about 1 A. Transition elements such as Fe, Ti, V and Zr dissolve interstitial atoms easily.</p>
 <p><strong>Examples.</strong></p>
 <ul>
 <li>Carbon and nitrogen in ferrite, which harden and strengthen steel.</li>
@@ -298,7 +303,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q6">
 <div class="qhead"><span class="id">U3-Q6</span><span class="src">Q6 | Easy | Hume-Rothery rules</span></div>
 <div class="qtext"><p>Explain the four Hume-Rothery rules governing the formation of substitutional solid solutions.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Statement.</strong> Extensive substitutional solubility needs four conditions:</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Statement.</strong> Extensive substitutional solubility needs four conditions:</p>
 <ol>
 <li><strong>Size factor:</strong> atomic radii differ by no more than about 15 %.</li>
 <li><strong>Crystal structure:</strong> the same crystal structure (both FCC, both BCC or both HCP).</li>
@@ -319,7 +324,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q7">
 <div class="qhead"><span class="id">U3-Q7</span><span class="src">Q7 | Easy | Size factor</span></div>
 <div class="qtext"><p>Explain the size-factor criterion of the Hume-Rothery rules and its importance in solid-solution formation.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Rule.</strong> The atomic radii of solute and solvent should differ by no more than about 15 % for extensive substitutional solubility (Q&amp;A).</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Rule.</strong> The atomic radii of solute and solvent should differ by no more than about 15 % for extensive substitutional solubility (Q&amp;A).</p>
 <p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mtext> size difference</mtext><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>u</mi><mi>t</mi><mi>e</mi></mrow></msub><mo>−</mo><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\ \text{size difference}=\dfrac{r_{solute}-r_{solvent}}{r_{solvent}}\times100</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mi mathvariant="normal">%</mi><mtext> </mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mtext>size difference</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>u</mi><mi>t</mi><mi>e</mi></mrow></msub><mo>−</mo><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><msub><mi>r</mi><mrow><mi>s</mi><mi>o</mi><mi>l</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mfrac><mo>×</mo><mn>100</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}&amp;\%\  \\ &amp; \text{size difference} \\ &amp;=\dfrac{r_{solute}-r_{solvent}}{r_{solvent}}\times100\end{aligned}</annotation></semantics></math></span></span></p>
 <p><strong>Importance.</strong> A larger difference distorts the lattice, so the strain energy becomes too high and solubility is limited.</p></div></details>
 </section>
@@ -327,14 +332,14 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q8">
 <div class="qhead"><span class="id">U3-Q8</span><span class="src">Q8 | Easy | Crystal structure and solubility</span></div>
 <div class="qtext"><p>Explain the significance of crystal structure in determining solid solubility between two metals.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>For complete solid solubility the two metals must have the same crystal structure.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>For complete solid solubility the two metals must have the same crystal structure.</p>
 <p>If the structures differ, solubility must stop at some composition, where the structure changes. Cu and Ni are both FCC and dissolve completely.</p></div></details>
 </section>
 
 <section class="q" id="U3-Q9">
 <div class="qhead"><span class="id">U3-Q9</span><span class="src">Q9 | Easy | Valence and electronegativity</span></div>
 <div class="qtext"><p>Explain the effect of valence and electronegativity on the formation of solid solutions.</p></div>
-<details open><summary>Solution</summary><div class="ans"><ul>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><ul>
 <li><strong>Valence:</strong> the metals should have the same valence. A different valence favours compounds over solutions.</li>
 <li><strong>Electronegativity:</strong> the values should be nearly equal. A large difference makes electrons transfer, which forms compounds. Example from the notes: Na and Cl forming NaCl.</li>
 </ul>
@@ -344,7 +349,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q10">
 <div class="qhead"><span class="id">U3-Q10</span><span class="src">Q10 | Easy | Solubility limit</span></div>
 <div class="qtext"><p>Define solubility limit and explain its significance in phase equilibrium.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Definition.</strong> The solubility limit is the largest solute concentration that still gives a single-phase solution at a given temperature.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Definition.</strong> The solubility limit is the largest solute concentration that still gives a single-phase solution at a given temperature.</p>
 <p><strong>Significance.</strong> Beyond the limit a second phase appears, so the phases present change.</p>
 <p><strong>Example.</strong> Sugar in water at 20 deg C: limit 64 wt% sugar. Below it, one phase (syrup). Above it, two phases: saturated syrup and solid sugar.</p>
 <p>This is also Q&amp;A answer 2. See <a href="Unit-3_Notes.html#c2">Notes C2</a>.</p></div></details>
@@ -354,7 +359,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q11">
 <div class="qhead"><span class="id">U3-Q11</span><span class="src">Q11 | Easy | Phase</span></div>
 <div class="qtext"><p>Define a phase and explain the difference between a single-phase system and a multiphase mixture.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Definition.</strong> A phase is a homogeneous portion of a system with uniform physical and chemical properties.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Definition.</strong> A phase is a homogeneous portion of a system with uniform physical and chemical properties.</p>
 <ul>
 <li><strong>Single-phase system (solution):</strong> only one phase, for example a syrup (sugar fully dissolved) or a solid solution.</li>
 <li><strong>Multiphase mixture:</strong> more than one phase, for example saturated syrup with solid sugar.</li>
@@ -365,14 +370,14 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q12">
 <div class="qhead"><span class="id">U3-Q12</span><span class="src">Q12 | Easy | Equilibrium</span></div>
 <div class="qtext"><p>Explain the concept of equilibrium in a material system in terms of temperature, pressure, composition, and free energy.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>A system is at equilibrium when its free energy is at a minimum for the given temperature, pressure and composition.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>A system is at equilibrium when its free energy is at a minimum for the given temperature, pressure and composition.</p>
 <p>If temperature, pressure or composition changes, the free energy rises. The system then moves to a new state of lower free energy. Equilibrium is the state that does not change with time at those conditions.</p></div></details>
 </section>
 
 <section class="q" id="U3-Q13">
 <div class="qhead"><span class="id">U3-Q13</span><span class="src">Q13 | Easy | Equilibrium phase diagram</span></div>
 <div class="qtext"><p>Define an equilibrium phase diagram and explain the information that can be obtained from it.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Definition.</strong> An equilibrium (constitutional) phase diagram shows which phases exist at a given temperature and composition under slow cooling. It is a collection of solubility-limit curves.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Definition.</strong> An equilibrium (constitutional) phase diagram shows which phases exist at a given temperature and composition under slow cooling. It is a collection of solubility-limit curves.</p>
 <p><strong>Information:</strong></p>
 <ol>
 <li>phases present at each composition and temperature</li>
@@ -385,14 +390,14 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q14">
 <div class="qhead"><span class="id">U3-Q14</span><span class="src">Q14 | Easy | No rate information</span></div>
 <div class="qtext"><p>Explain why an equilibrium phase diagram does not provide information about the rate of phase transformation.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>An equilibrium diagram describes the state reached after very slow cooling, when the system has had unlimited time. It gives which phases are stable, not how long they take to form.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>An equilibrium diagram describes the state reached after very slow cooling, when the system has had unlimited time. It gives which phases are stable, not how long they take to form.</p>
 <p>Time does not appear on the diagram. With fast cooling, phases appear that the diagram does not show. That gap is filled by TTT diagrams (see <a href="Unit-3_Notes.html#k">Notes K</a>).</p></div></details>
 </section>
 
 <section class="q" id="U3-Q15">
 <div class="qhead"><span class="id">U3-Q15</span><span class="src">Q15 | Easy | Unary diagram of water</span></div>
 <div class="qtext"><p>Explain the concept of a unary phase diagram using the pressure-temperature diagram of water.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Definition.</strong> A unary diagram is for a system of one component, here water. The variables are pressure and temperature.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Definition.</strong> A unary diagram is for a system of one component, here water. The variables are pressure and temperature.</p>
 <figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" width="520" role="img" aria-label="Schematic pressure-temperature phase diagram of water: solid, liquid and vapour regions" font-family="sans-serif" font-size="12" fill="none" stroke="currentColor" stroke-width="1.8">
 <line x1="60" y1="260" x2="500" y2="260"/><line x1="60" y1="260" x2="60" y2="20"/>
 <text x="260" y="292" fill="currentColor" stroke="none">Temperature (deg C)</text>
@@ -417,14 +422,14 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q16">
 <div class="qhead"><span class="id">U3-Q16</span><span class="src">Q16 | Easy | Binary diagram</span></div>
 <div class="qtext"><p>Explain the meaning of a binary phase diagram and identify its independent variables.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>A binary phase diagram is for a system of two components, for example Cu-Ni.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>A binary phase diagram is for a system of two components, for example Cu-Ni.</p>
 <p>The independent variables are temperature and composition. Pressure is fixed, almost always at 1 atm.</p></div></details>
 </section>
 
 <section class="q" id="U3-Q17">
 <div class="qhead"><span class="id">U3-Q17</span><span class="src">Q17 | Easy | Liquidus and solidus</span></div>
 <div class="qtext"><p>Explain the terms liquidus and solidus lines with reference to a binary alloy phase diagram.</p></div>
-<details open><summary>Solution</summary><div class="ans"><ul>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><ul>
 <li><strong>Liquidus:</strong> above this line the alloy is fully liquid. Solidification begins when cooling reaches it.</li>
 <li><strong>Solidus:</strong> at and below this line the alloy is fully solid. Above it, melting has begun.</li>
 </ul>
@@ -435,7 +440,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q18">
 <div class="qhead"><span class="id">U3-Q18</span><span class="src">Q18 | Easy | Cu-Ni diagram</span></div>
 <div class="qtext"><p>Explain the important features of the copper-nickel binary isomorphous phase diagram.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Isomorphous</strong> means complete solubility in the liquid and in the solid.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Isomorphous</strong> means complete solubility in the liquid and in the solid.</p>
 <p><strong>Features:</strong></p>
 <ol>
 <li>Three regions: liquid (L) at high temperature, alpha + L (the two-phase zone between the lines), alpha (single-phase solid solution) at low temperature.</li>
@@ -471,7 +476,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q19">
 <div class="qhead"><span class="id">U3-Q19</span><span class="src">Q19 | Easy | Gibbs phase rule</span></div>
 <div class="qtext"><p>State Gibbs phase rule and explain the meaning of each term in the phase-rule equation.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo>+</mo><mi>F</mi><mo>=</mo><mi>C</mi><mo>+</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">P+F=C+N</annotation></semantics></math></span></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo>+</mo><mi>F</mi><mo>=</mo><mi>C</mi><mo>+</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">P+F=C+N</annotation></semantics></math></span></p>
 <ul>
 <li><strong>P:</strong> number of phases present.</li>
 <li><strong>F:</strong> degrees of freedom, the variables (temperature, pressure, composition) that can change without changing the phases present.</li>
@@ -484,7 +489,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q20">
 <div class="qhead"><span class="id">U3-Q20</span><span class="src">Q20 | Easy | Three rules for reading a diagram</span></div>
 <div class="qtext"><p>Explain the three basic rules used to determine phases, phase compositions, and phase amounts from a binary phase diagram.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>The slides give three rules:</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>The slides give three rules:</p>
 <ol>
 <li><strong>Phases present:</strong> if the temperature and the composition C0 are known, the diagram shows which phases are present.</li>
 <li><strong>Phase compositions:</strong> the composition of each phase is read from the tie line.</li>
@@ -497,7 +502,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q21">
 <div class="qhead"><span class="id">U3-Q21</span><span class="src">Q21 | Easy | Phases in a Cu-Ni alloy</span></div>
 <div class="qtext"><p>Explain how temperature and composition determine the phases present in a copper-nickel alloy.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Rule 1 of the slides: if the temperature and the composition C0 are known, the phases present follow from the region of the diagram in which the point falls.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Rule 1 of the slides: if the temperature and the composition C0 are known, the phases present follow from the region of the diagram in which the point falls.</p>
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -517,7 +522,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q22">
 <div class="qhead"><span class="id">U3-Q22</span><span class="src">Q22 | Easy | Tie line</span></div>
 <div class="qtext"><p>Explain how a tie line is constructed and used in a two-phase region of a binary phase diagram.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Construction:</strong></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Construction:</strong></p>
 <ol>
 <li>Draw a horizontal line (constant temperature) across the two-phase region at the alloy temperature.</li>
 <li>Mark the alloy composition C0 on it.</li>
@@ -552,7 +557,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q23">
 <div class="qhead"><span class="id">U3-Q23</span><span class="src">Q23 | Easy | Lever rule principle</span></div>
 <div class="qtext"><p>Explain the principle of the lever rule and its importance in determining phase fractions.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Principle.</strong> On the tie line, the fraction of one phase is the length of the arm from C0 to the boundary of the other phase, divided by the whole tie line. The amount of a phase is the lever arm on the opposite side.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Principle.</strong> On the tie line, the fraction of one phase is the length of the arm from C0 to the boundary of the other phase, divided by the whole tie line. The amount of a phase is the lever arm on the opposite side.</p>
 <p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mi>L</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mn>0</mn></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac><mspace width="2em"/><msub><mi>W</mi><mi>α</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">W_L=\dfrac{C_\alpha-C_0}{C_\alpha-C_L}\qquad W_\alpha=\dfrac{C_0-C_L}{C_\alpha-C_L}</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>W</mi><mi>L</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mn>0</mn></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>W</mi><mi>α</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}W_L&amp;=\dfrac{C_\alpha-C_0}{C_\alpha-C_L}  \\  W_\alpha&amp;=\dfrac{C_0-C_L}{C_\alpha-C_L}\end{aligned}</annotation></semantics></math></span></span></p>
 <p>The fractions add to 1. Multiply by 100 for percent, or by the total mass for the mass of each phase.</p>
 <p><strong>Importance.</strong> It is the only way the diagram gives the amount of each phase.</p>
@@ -562,7 +567,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q24">
 <div class="qhead"><span class="id">U3-Q24</span><span class="src">Q24 | Easy | Derive the lever rule</span></div>
 <div class="qtext"><p>Derive the expressions used in the lever rule for determining the fractions of two phases.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>The slides state the rule without a derivation; this uses mass balance (a step the slides skip).</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>The slides state the rule without a derivation; this uses mass balance (a step the slides skip).</p>
 <p>Given: a two-phase alloy of overall composition C0 with phases L and alpha of compositions C_L and C_alpha.</p>
 <p>Total mass balance:</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mi>L</mi></msub><mo>+</mo><msub><mi>W</mi><mi>α</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">W_L+W_\alpha=1</annotation></semantics></math></span></p>
@@ -580,7 +585,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q25">
 <div class="qhead"><span class="id">U3-Q25</span><span class="src">Q25 | Easy | Compositions from a tie line</span></div>
 <div class="qtext"><p>Explain how phase compositions are determined from the intersections of a tie line with phase boundaries.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>At the alloy temperature draw the tie line across the two-phase region.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>At the alloy temperature draw the tie line across the two-phase region.</p>
 <ul>
 <li>Where it meets the left boundary (the liquidus in Cu-Ni), read the composition of the liquid, C_L.</li>
 <li>Where it meets the right boundary (the solidus), read the composition of the alpha, C_alpha.</li>
@@ -592,7 +597,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q26">
 <div class="qhead"><span class="id">U3-Q26</span><span class="src">Q26 | Easy | Solidification by nucleation and growth</span></div>
 <div class="qtext"><p>Explain the process of solidification of metals through nucleation and growth.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Solidification happens in two stages:</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Solidification happens in two stages:</p>
 <ol>
 <li><strong>Nucleation:</strong> tiny stable solid particles (nuclei) form in the liquid.</li>
 <li><strong>Growth:</strong> each nucleus grows by adding atoms until neighbouring crystals meet.</li>
@@ -605,7 +610,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q27">
 <div class="qhead"><span class="id">U3-Q27</span><span class="src">Q27 | Easy | Nucleation and growth</span></div>
 <div class="qtext"><p>Define nucleation and growth and explain their roles during metal solidification.</p></div>
-<details open><summary>Solution</summary><div class="ans"><ul>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><ul>
 <li><strong>Nucleation:</strong> the formation of the first tiny stable solid particles (nuclei) in the liquid. It decides how many crystals there will be.</li>
 <li><strong>Growth:</strong> the increase in size of those nuclei as atoms join them. It decides how the crystals fill the space.</li>
 </ul>
@@ -615,7 +620,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q28">
 <div class="qhead"><span class="id">U3-Q28</span><span class="src">Q28 | Easy | Homogeneous and heterogeneous nucleation</span></div>
 <div class="qtext"><p>Differentiate between homogeneous and heterogeneous nucleation with suitable examples.</p></div>
-<details open><summary>Solution</summary><div class="ans"><div class="tsc"><table class="stk">
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><div class="tsc"><table class="stk">
 <thead>
 <tr>
 <th></th>
@@ -635,7 +640,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q29">
 <div class="qhead"><span class="id">U3-Q29</span><span class="src">Q29 | Easy | Embryo and nucleus</span></div>
 <div class="qtext"><p>Explain the difference between an embryo and a stable nucleus during solidification.</p></div>
-<details open><summary>Solution</summary><div class="ans"><ul>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><ul>
 <li><strong>Embryo:</strong> a tiny solid cluster smaller than the critical size. It is unstable: it may grow or dissolve again.</li>
 <li><strong>Nucleus:</strong> a cluster larger than the critical size. It is stable and keeps growing.</li>
 </ul>
@@ -645,7 +650,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q30">
 <div class="qhead"><span class="id">U3-Q30</span><span class="src">Q30 | Easy | Critical nucleus and undercooling</span></div>
 <div class="qtext"><p>Explain the concept of critical nucleus size and its relationship with undercooling.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>The free-energy change for a solid sphere of radius r in the liquid is</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>The free-energy change for a solid sphere of radius r in the liquid is</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>G</mi><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mi>π</mi><msup><mi>r</mi><mn>3</mn></msup><mtext> </mtext><mi mathvariant="normal">Δ</mi><msub><mi>G</mi><mi>v</mi></msub><mo>+</mo><mn>4</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mtext> </mtext><msub><mi>γ</mi><mrow><mi>s</mi><mi>l</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta G=\dfrac43\pi r^3\,\Delta G_v+4\pi r^2\,\gamma_{sl}</annotation></semantics></math></span></p>
 <p>Setting the slope to zero gives the critical radius:</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>r</mi><mo>∗</mo></msup><mo>=</mo><mfrac><mrow><mn>2</mn><msub><mi>γ</mi><mrow><mi>s</mi><mi>l</mi></mrow></msub><msub><mi>T</mi><mi>m</mi></msub></mrow><mrow><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mi>f</mi></msub><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">r^*=\dfrac{2\gamma_{sl}T_m}{\Delta H_f\,\Delta T}</annotation></semantics></math></span></p>
@@ -657,7 +662,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q31">
 <div class="qhead"><span class="id">U3-Q31</span><span class="src">Q31 | Easy | Heterogeneous nucleation needs less undercooling</span></div>
 <div class="qtext"><p>Explain why heterogeneous nucleation requires less undercooling than homogeneous nucleation.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>In homogeneous nucleation the nucleus forms inside the bulk liquid with no foreign surface. The solid-liquid surface energy is a large barrier, so a very high undercooling is needed.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>In homogeneous nucleation the nucleus forms inside the bulk liquid with no foreign surface. The solid-liquid surface energy is a large barrier, so a very high undercooling is needed.</p>
 <p>In heterogeneous nucleation the nucleus forms on a foreign surface: an impurity particle, the mould wall or an added inoculant. The foreign surface lowers the barrier, so the cluster becomes stable at a very small undercooling, a fraction of a degree.</p>
 <p>This is why inoculants are used for grain refinement.</p></div></details>
 </section>
@@ -665,7 +670,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q32">
 <div class="qhead"><span class="id">U3-Q32</span><span class="src">Q32 | Easy | Dendrites</span></div>
 <div class="qtext"><p>Explain the formation and characteristics of dendrites during metal solidification.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Formation.</strong> During alloy freezing, thermal and constitutional undercooling make parts of the solid-liquid surface push out into the liquid. Each protuberance grows as a branched, tree-like crystal: a dendrite.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Formation.</strong> During alloy freezing, thermal and constitutional undercooling make parts of the solid-liquid surface push out into the liquid. Each protuberance grows as a branched, tree-like crystal: a dendrite.</p>
 <p><strong>Characteristics.</strong></p>
 <ul>
 <li>a main branch with many side branches, like a pine tree</li>
@@ -677,7 +682,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q33">
 <div class="qhead"><span class="id">U3-Q33</span><span class="src">Q33 | Easy | Chill, columnar and equiaxed zones</span></div>
 <div class="qtext"><p>Explain the formation of chill, columnar, and equiaxed zones in a cast metal.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Liquid metal poured into a mould freezes from the cold wall inward. This gives three zones from the wall to the centre.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Liquid metal poured into a mould freezes from the cold wall inward. This gives three zones from the wall to the centre.</p>
 <figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 290" width="400" role="img" aria-label="Cross-section of a cast ingot: chill zone, columnar zone, equiaxed zone" font-family="sans-serif" font-size="12" fill="none" stroke="currentColor" stroke-width="1.6">
 <rect x="20" y="10" width="360" height="240"/>
 <rect x="36" y="26" width="328" height="208" stroke-opacity=".5"/>
@@ -819,7 +824,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q34">
 <div class="qhead"><span class="id">U3-Q34</span><span class="src">Q34 | Easy | Equiaxed and columnar grains</span></div>
 <div class="qtext"><p>Explain the difference between equiaxed grains and columnar grains in a solidified metal.</p></div>
-<details open><summary>Solution</summary><div class="ans"><div class="tsc"><table class="stk">
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><div class="tsc"><table class="stk">
 <thead>
 <tr>
 <th></th>
@@ -838,7 +843,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q35">
 <div class="qhead"><span class="id">U3-Q35</span><span class="src">Q35 | Easy | Grain refinement</span></div>
 <div class="qtext"><p>Explain the concept of grain refinement and its significance in engineering materials.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Definition.</strong> Grain refinement is the addition of heterogeneous nuclei, in a controlled way, to increase the number of grains in a casting. More grains mean smaller grains.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Definition.</strong> Grain refinement is the addition of heterogeneous nuclei, in a controlled way, to increase the number of grains in a casting. More grains mean smaller grains.</p>
 <p><strong>How.</strong> Add inoculants (grain refiners). They give nucleation sites at very small undercooling.</p>
 <p><strong>Significance.</strong> It is one of the applications of controlled nucleation, with dispersion strengthening, solid-state transformation and rapid solidification processing. The course files give no numbers on how grain size changes properties, so none are quoted.</p></div></details>
 </section>
@@ -846,7 +851,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q36">
 <div class="qhead"><span class="id">U3-Q36</span><span class="src">Q36 | Easy | Iron-carbon diagram</span></div>
 <div class="qtext"><p>Explain the basic concept of the iron-carbon equilibrium diagram and its engineering importance.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Concept.</strong> The Fe-Fe3C diagram is a map of the phases of iron and carbon under very slow cooling.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Concept.</strong> The Fe-Fe3C diagram is a map of the phases of iron and carbon under very slow cooling.</p>
 <figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" width="560" role="img" aria-label="Iron-iron carbide (Fe-Fe3C) diagram, simplified, with temperatures and compositions from the slides" font-family="sans-serif" font-size="11" fill="none" stroke="currentColor" stroke-width="1.5">
 <line x1="70" y1="300" x2="530" y2="300"/><line x1="70" y1="300" x2="70" y2="30"/>
 <polyline points="70,44 106,54 362,132" stroke="#c0392b" stroke-width="2.2"/>
@@ -889,7 +894,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q37">
 <div class="qhead"><span class="id">U3-Q37</span><span class="src">Q37 | Easy | Allotropy of iron</span></div>
 <div class="qtext"><p>Explain the allotropic transformations of pure iron with changes in temperature.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Pure iron changes its crystal structure twice before it melts:</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Pure iron changes its crystal structure twice before it melts:</p>
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -910,14 +915,14 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q38">
 <div class="qhead"><span class="id">U3-Q38</span><span class="src">Q38 | Easy | Why 6.67 wt% C</span></div>
 <div class="qtext"><p>Explain why the iron-carbon diagram generally considers the Fe-Fe3C system up to 6.67 wt% carbon.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>The right-hand axis is not 100 % carbon. It stops at 6.67 wt% C, where the compound iron carbide (Fe3C, cementite) forms. Carbon beyond this limit would not dissolve in iron.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>The right-hand axis is not 100 % carbon. It stops at 6.67 wt% C, where the compound iron carbide (Fe3C, cementite) forms. Carbon beyond this limit would not dissolve in iron.</p>
 <p>All real steels and cast irons have less than 6.67 wt% C, so only the Fe-Fe3C part of the diagram is used.</p></div></details>
 </section>
 
 <section class="q" id="U3-Q39">
 <div class="qhead"><span class="id">U3-Q39</span><span class="src">Q39 | Easy | Ferrite</span></div>
 <div class="qtext"><p>Explain the crystal structure, carbon solubility, and characteristics of ferrite.</p></div>
-<details open><summary>Solution</summary><div class="ans"><ul>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><ul>
 <li><strong>Structure:</strong> BCC (alpha iron).</li>
 <li><strong>Carbon solubility:</strong> very small, a maximum of 0.022 wt% at 727 deg C and 0.008 wt% at room temperature. It is an interstitial solid solution; BCC has small voids.</li>
 <li><strong>Characteristics:</strong> the softest phase, ductile and magnetic.</li>
@@ -927,7 +932,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q40">
 <div class="qhead"><span class="id">U3-Q40</span><span class="src">Q40 | Easy | Austenite</span></div>
 <div class="qtext"><p>Explain the crystal structure, carbon solubility, and characteristics of austenite.</p></div>
-<details open><summary>Solution</summary><div class="ans"><ul>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><ul>
 <li><strong>Structure:</strong> FCC (gamma iron).</li>
 <li><strong>Carbon solubility:</strong> up to 2.14 wt% at 1147 deg C. FCC has larger octahedral voids than BCC, so it holds more carbon than ferrite.</li>
 <li><strong>Characteristics:</strong> soft and formable, non-magnetic. Most heat treatments start in this phase. It is not stable below 727 deg C.</li>
@@ -938,7 +943,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q41">
 <div class="qhead"><span class="id">U3-Q41</span><span class="src">Q41 | Easy | Cementite</span></div>
 <div class="qtext"><p>Explain the structure and properties of cementite and discuss why it is considered a hard and brittle phase.</p></div>
-<details open><summary>Solution</summary><div class="ans"><ul>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><ul>
 <li><strong>Structure:</strong> cementite is iron carbide, Fe3C, with an orthorhombic structure.</li>
 <li><strong>Composition:</strong> exactly 6.67 wt% C. It is an intermetallic compound, not a solid solution.</li>
 <li><strong>Properties:</strong> very hard and brittle, the hardest structure on the Fe-Fe3C diagram.</li>
@@ -949,7 +954,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q42">
 <div class="qhead"><span class="id">U3-Q42</span><span class="src">Q42 | Easy | Pearlite</span></div>
 <div class="qtext"><p>Explain the formation, composition, and structure of pearlite in the iron-carbon system.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Formation.</strong> Pearlite forms at 727 deg C by the eutectoid decomposition of austenite. The austenite wants to become BCC ferrite, which holds only about 0.022 wt% C. The extra carbon forms cementite, and carbon diffuses between the two.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Formation.</strong> Pearlite forms at 727 deg C by the eutectoid decomposition of austenite. The austenite wants to become BCC ferrite, which holds only about 0.022 wt% C. The extra carbon forms cementite, and carbon diffuses between the two.</p>
 <p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>γ</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.76</mn><mo stretchy="false">)</mo><mtext> </mtext><mo>⟶</mo><mtext> </mtext><mi>α</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.022</mn><mo stretchy="false">)</mo><mo>+</mo><mrow><mi mathvariant="normal">F</mi><msub><mi mathvariant="normal">e</mi><mn>3</mn></msub><mi mathvariant="normal">C</mi></mrow><mtext> </mtext><mo stretchy="false">(</mo><mn>6.67</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\gamma\ (0.76)\ \longrightarrow\ \alpha\ (0.022)+\mathrm{Fe_3C}\ (6.67)</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>γ</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.76</mn><mo stretchy="false">)</mo><mtext> </mtext></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>⟶</mo><mtext> </mtext><mi>α</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.022</mn><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mspace width="1em"/><mo>+</mo><mrow><mi mathvariant="normal">F</mi><msub><mi mathvariant="normal">e</mi><mn>3</mn></msub><mi mathvariant="normal">C</mi></mrow><mtext> </mtext><mo stretchy="false">(</mo><mn>6.67</mn><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}\gamma\ (0.76)\ &amp;\longrightarrow\ \alpha\ (0.022)  \\  &amp;\quad +\mathrm{Fe_3C}\ (6.67)\end{aligned}</annotation></semantics></math></span></span></p>
 <p><strong>Composition.</strong> 0.76 wt% C overall.</p>
 <p><strong>Structure.</strong> A fine mixture of ferrite and cementite in alternate plates (lamellae). Under a microscope it looks like mother-of-pearl, hence the name. It grows from the grain boundary into the unreacted austenite grain.</p>
@@ -959,7 +964,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q43">
 <div class="qhead"><span class="id">U3-Q43</span><span class="src">Q43 | Easy | Ledeburite</span></div>
 <div class="qtext"><p>Explain the formation, composition, and characteristics of ledeburite.</p></div>
-<details open><summary>Solution</summary><div class="ans"><ul>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><ul>
 <li><strong>Formation:</strong> the eutectic reaction at 1147 deg C in cast irons: liquid of 4.3 wt% C gives austenite (2.14 wt% C) + cementite (6.67 wt% C).</li>
 <li><strong>Composition:</strong> 4.3 wt% C, the eutectic mixture of austenite and cementite.</li>
 <li><strong>Characteristics:</strong> the austenite in it is unstable below 727 deg C and changes to ferrite and cementite.</li>
@@ -969,7 +974,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q44">
 <div class="qhead"><span class="id">U3-Q44</span><span class="src">Q44 | Easy | Classification by carbon</span></div>
 <div class="qtext"><p>Explain the classification of iron, steel, and cast iron based on carbon content.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>From the slides:</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>From the slides:</p>
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -990,7 +995,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q45">
 <div class="qhead"><span class="id">U3-Q45</span><span class="src">Q45 | Easy | Invariant reactions</span></div>
 <div class="qtext"><p>Explain the peritectic, eutectic, and eutectoid reactions in the Fe-Fe3C equilibrium diagram.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>An invariant reaction happens at one fixed temperature and fixed compositions, a horizontal line on the diagram.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>An invariant reaction happens at one fixed temperature and fixed compositions, a horizontal line on the diagram.</p>
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -1014,7 +1019,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q46">
 <div class="qhead"><span class="id">U3-Q46</span><span class="src">Q46 | Easy | Eutectoid steel on slow cooling</span></div>
 <div class="qtext"><p>Explain the microstructural development of eutectoid steel during slow cooling.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Cool slowly along the vertical line at 0.76 wt% C:</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Cool slowly along the vertical line at 0.76 wt% C:</p>
 <ol>
 <li>At high temperature the steel is all austenite (FCC) with 0.76 wt% C.</li>
 <li>At 727 deg C all the austenite changes to pearlite, uniformly.</li>
@@ -1027,7 +1032,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q47">
 <div class="qhead"><span class="id">U3-Q47</span><span class="src">Q47 | Easy | Eutectoid transformation</span></div>
 <div class="qtext"><p>Explain the transformation of austenite into ferrite and cementite during eutectoid transformation.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>At 727 deg C iron wants to change from FCC austenite to BCC ferrite. BCC ferrite can hold only about 0.022 wt% C, so the extra carbon is pushed out and forms cementite, Fe3C, with 6.67 wt% C.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>At 727 deg C iron wants to change from FCC austenite to BCC ferrite. BCC ferrite can hold only about 0.022 wt% C, so the extra carbon is pushed out and forms cementite, Fe3C, with 6.67 wt% C.</p>
 <p>Carbon diffuses away from the 0.022 wt% ferrite regions to the 6.67 wt% cementite layers. The product is a layered mixture, pearlite.</p>
 <p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>γ</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.76</mn><mo stretchy="false">)</mo><mtext> </mtext><mo>⟶</mo><mtext> </mtext><mi>α</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.022</mn><mo stretchy="false">)</mo><mo>+</mo><mrow><mi mathvariant="normal">F</mi><msub><mi mathvariant="normal">e</mi><mn>3</mn></msub><mi mathvariant="normal">C</mi></mrow><mtext> </mtext><mo stretchy="false">(</mo><mn>6.67</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\gamma\ (0.76)\ \longrightarrow\ \alpha\ (0.022)+\mathrm{Fe_3C}\ (6.67)</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>γ</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.76</mn><mo stretchy="false">)</mo><mtext> </mtext></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>⟶</mo><mtext> </mtext><mi>α</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>0.022</mn><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mspace width="1em"/><mo>+</mo><mrow><mi mathvariant="normal">F</mi><msub><mi mathvariant="normal">e</mi><mn>3</mn></msub><mi mathvariant="normal">C</mi></mrow><mtext> </mtext><mo stretchy="false">(</mo><mn>6.67</mn><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}\gamma\ (0.76)\ &amp;\longrightarrow\ \alpha\ (0.022)  \\  &amp;\quad +\mathrm{Fe_3C}\ (6.67)\end{aligned}</annotation></semantics></math></span></span></p></div></details>
 </section>
@@ -1035,7 +1040,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q48">
 <div class="qhead"><span class="id">U3-Q48</span><span class="src">Q48 | Easy | Hypo-eutectoid steel on slow cooling</span></div>
 <div class="qtext"><p>Explain the microstructural development of hypo-eutectoid steel during slow cooling.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>For carbon below 0.76 wt% (the slide uses point C at 875 deg C and D at 775 deg C):</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>For carbon below 0.76 wt% (the slide uses point C at 875 deg C and D at 775 deg C):</p>
 <ol>
 <li>At point C: all austenite.</li>
 <li>On cooling to point D the steel enters the ferrite + austenite region. Low-carbon ferrite forms first and grows along the austenite grain boundaries.</li>
@@ -1048,7 +1053,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q49">
 <div class="qhead"><span class="id">U3-Q49</span><span class="src">Q49 | Easy | Hyper-eutectoid steel on slow cooling</span></div>
 <div class="qtext"><p>Explain the microstructural development of hyper-eutectoid steel during slow cooling.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>The path is the same as for hypo-eutectoid steel, but the first phase to form is cementite:</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>The path is the same as for hypo-eutectoid steel, but the first phase to form is cementite:</p>
 <ol>
 <li>At point G: all austenite.</li>
 <li>At point H: austenite + Fe3C. Pro-eutectoid cementite starts to form along the austenite grain boundaries.</li>
@@ -1061,7 +1066,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q50">
 <div class="qhead"><span class="id">U3-Q50</span><span class="src">Q50 | Easy | Carbon diffusion in pearlite</span></div>
 <div class="qtext"><p>Explain why carbon diffusion is important during the formation of pearlite from austenite.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Austenite holds up to 0.76 wt% C at this point, ferrite only about 0.022 wt% and cementite 6.67 wt%. To form them, carbon must move: away from the growing ferrite regions and into the cementite layers.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Austenite holds up to 0.76 wt% C at this point, ferrite only about 0.022 wt% and cementite 6.67 wt%. To form them, carbon must move: away from the growing ferrite regions and into the cementite layers.</p>
 <p>Because carbon must travel by diffusion, the product is layered. With thin layers carbon only needs to diffuse a very short distance.</p>
 <p>Temperature controls the result (topic K): just below 727 deg C diffusion is fast, so the layers are thick (coarse pearlite). At lower temperature diffusion is slow, so the layers are thin (fine pearlite).</p></div></details>
 </section>
@@ -1070,14 +1075,14 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q51">
 <div class="qhead"><span class="id">U3-Q51</span><span class="src">Q51 | Easy | TTT diagram</span></div>
 <div class="qtext"><p>Explain the concept of a Time-Temperature-Transformation diagram and state why it is required.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Concept.</strong> A TTT diagram plots temperature (vertical axis) against time on a log scale (horizontal axis) and shows how austenite transforms when it is cooled quickly to a temperature and held there. It is also called the isothermal transformation diagram, Bain's curve or C-curve.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Concept.</strong> A TTT diagram plots temperature (vertical axis) against time on a log scale (horizontal axis) and shows how austenite transforms when it is cooled quickly to a temperature and held there. It is also called the isothermal transformation diagram, Bain's curve or C-curve.</p>
 <p><strong>Why it is required.</strong> The Fe-Fe3C diagram is for very slow cooling only. With faster cooling other phases appear that are not on that diagram, which is its major drawback. TTT diagrams show these non-equilibrium products. One diagram is for one composition only.</p></div></details>
 </section>
 
 <section class="q" id="U3-Q52">
 <div class="qhead"><span class="id">U3-Q52</span><span class="src">Q52 | Easy | Constructing a TTT diagram</span></div>
 <div class="qtext"><p>Explain the basic procedure used for experimentally constructing a TTT diagram.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>The slides give these steps:</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>The slides give these steps:</p>
 <ol>
 <li>Cut many identical small samples from one bar. Small pieces react quickly to a temperature change.</li>
 <li>Heat all of them in a furnace until they are fully austenite.</li>
@@ -1092,7 +1097,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q53">
 <div class="qhead"><span class="id">U3-Q53</span><span class="src">Q53 | Easy | Start and finish curves</span></div>
 <div class="qtext"><p>Explain the significance of the transformation-start and transformation-finish curves in a TTT diagram.</p></div>
-<details open><summary>Solution</summary><div class="ans"><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" width="560" role="img" aria-label="Schematic TTT diagram of eutectoid steel" font-family="sans-serif" font-size="12" fill="none" stroke="currentColor" stroke-width="1.6">
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" width="560" role="img" aria-label="Schematic TTT diagram of eutectoid steel" font-family="sans-serif" font-size="12" fill="none" stroke="currentColor" stroke-width="1.6">
 <line x1="60" y1="300" x2="530" y2="300"/><line x1="60" y1="300" x2="60" y2="30"/>
 <line x1="60" y1="70" x2="530" y2="70" stroke-dasharray="6 3 2 3"/><text x="380" y="62" fill="currentColor" stroke="none" font-size="11">Eutectoid temperature 727 C</text>
 <path d="M 520,86 C 300,92 210,110 178,170 C 165,205 200,240 235,270" stroke="#c0392b" stroke-width="2.4"/>
@@ -1122,7 +1127,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q54">
 <div class="qhead"><span class="id">U3-Q54</span><span class="src">Q54 | Easy | Coarse and fine pearlite</span></div>
 <div class="qtext"><p>Explain the formation of coarse pearlite and fine pearlite with reference to transformation temperature.</p></div>
-<details open><summary>Solution</summary><div class="ans"><div class="tsc"><table class="stk">
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><div class="tsc"><table class="stk">
 <thead>
 <tr>
 <th></th>
@@ -1143,7 +1148,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q55">
 <div class="qhead"><span class="id">U3-Q55</span><span class="src">Q55 | Easy | Bainite</span></div>
 <div class="qtext"><p>Explain the formation, structure, and characteristics of bainite.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Formation.</strong> Bainite forms isothermally between 200 and 540 deg C, when the transformation temperature is low enough that fine pearlite does not form.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Formation.</strong> Bainite forms isothermally between 200 and 540 deg C, when the transformation temperature is low enough that fine pearlite does not form.</p>
 <p><strong>Structure.</strong> A mixture of ferrite and cementite that is not lamellar.</p>
 <div class="tsc"><table class="stk">
 <thead>
@@ -1164,7 +1169,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q56">
 <div class="qhead"><span class="id">U3-Q56</span><span class="src">Q56 | Easy | Spheroidite</span></div>
 <div class="qtext"><p>Explain the formation and characteristics of spheroidite in steel.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Formation.</strong> Hold a pearlitic or bainitic steel just below the eutectoid temperature for a long time, for example 24 hours at 700 deg C. The cementite lamellae coalesce into spherical globules.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Formation.</strong> Hold a pearlitic or bainitic steel just below the eutectoid temperature for a long time, for example 24 hours at 700 deg C. The cementite lamellae coalesce into spherical globules.</p>
 <p><strong>Structure.</strong> Spheres of cementite in a continuous ferrite matrix. The amounts of ferrite and cementite do not change; only the shape of the cementite does.</p>
 <p><strong>Characteristics.</strong> The softest condition: maximum softness, formability and machinability.</p></div></details>
 </section>
@@ -1172,7 +1177,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q57">
 <div class="qhead"><span class="id">U3-Q57</span><span class="src">Q57 | Easy | Martensite versus diffusional transformations</span></div>
 <div class="qtext"><p>Explain martensite formation and distinguish it from diffusion-controlled transformations.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Formation.</strong> Austenite is quenched rapidly past the critical cooling rate to room temperature. It changes by shear distortion of the lattice, almost instantly.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Formation.</strong> Austenite is quenched rapidly past the critical cooling rate to room temperature. It changes by shear distortion of the lattice, almost instantly.</p>
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -1193,7 +1198,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q58">
 <div class="qhead"><span class="id">U3-Q58</span><span class="src">Q58 | Easy | Ms and Mf</span></div>
 <div class="qtext"><p>Explain the significance of the Ms and Mf temperatures in martensitic transformation.</p></div>
-<details open><summary>Solution</summary><div class="ans"><ul>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><ul>
 <li><strong>Ms:</strong> the temperature at which austenite begins to transform into martensite.</li>
 <li><strong>Mf:</strong> the temperature at which martensite formation finishes.</li>
 </ul>
@@ -1204,7 +1209,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q59">
 <div class="qhead"><span class="id">U3-Q59</span><span class="src">Q59 | Easy | Hardness of martensite</span></div>
 <div class="qtext"><p>Explain why martensite is considered a very hard phase and describe its crystal structure.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Crystal structure.</strong> Body-centred tetragonal (BCT), with a needle-like (acicular) microstructure.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Crystal structure.</strong> Body-centred tetragonal (BCT), with a needle-like (acicular) microstructure.</p>
 <p><strong>Why hard.</strong> It is the hardest phase available among all equilibrium and non-equilibrium phases of iron and carbon, and its hardness rises with carbon content. The notes link its hardness and brittleness to the high internal lattice strain from the shear transformation.</p>
 <p>It is also metastable: it stays at room temperature but changes to equilibrium phases if heated.</p></div></details>
 </section>
@@ -1212,7 +1217,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q60">
 <div class="qhead"><span class="id">U3-Q60</span><span class="src">Q60 | Easy | Purpose and stages of heat treatment</span></div>
 <div class="qtext"><p>Explain the basic purpose of heat treatment and describe the three general stages of a heat-treatment process.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Purpose.</strong> Heat treatment is a combination of heating and cooling operations on a solid metal or alloy to produce a particular microstructure and so the wanted properties. Once the composition is fixed and the part has solidified, only heat treatment can change its properties. Objectives include more strength, toughness and ductility, stress relief, grain refinement, softening for machining, and surface hardness with a tough core.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Purpose.</strong> Heat treatment is a combination of heating and cooling operations on a solid metal or alloy to produce a particular microstructure and so the wanted properties. Once the composition is fixed and the part has solidified, only heat treatment can change its properties. Objectives include more strength, toughness and ductility, stress relief, grain refinement, softening for machining, and surface hardness with a tough core.</p>
 <p><strong>Three stages:</strong></p>
 <ol>
 <li>Heat the metal to the prescribed temperature.</li>
@@ -1225,7 +1230,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q61">
 <div class="qhead"><span class="id">U3-Q61</span><span class="src">Q61 | Medium | Applying the Hume-Rothery criteria</span></div>
 <div class="qtext"><p>A designer wants to select two metals for forming a substitutional solid solution; explain how the four Hume-Rothery criteria should be applied before selecting the metals.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Principle.</strong> Extensive substitutional solubility needs four conditions to hold together (Q&amp;A 1). Check them in order and stop at the first clear failure.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Principle.</strong> Extensive substitutional solubility needs four conditions to hold together (Q&amp;A 1). Check them in order and stop at the first clear failure.</p>
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -1252,7 +1257,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q62">
 <div class="qhead"><span class="id">U3-Q62</span><span class="src">Q62 | Medium | Atomic size mismatch and lattice strain</span></div>
 <div class="qtext"><p>Explain how atomic-size mismatch can produce lattice strain and influence the solid solubility of an alloying element.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Principle.</strong> A substitutional atom sits on a lattice site of the solvent. If its size differs from the solvent atom, the neighbouring atoms are pushed apart or squeezed together around it. The lattice is distorted (strained) around each solute atom (Q&amp;A 1).</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Principle.</strong> A substitutional atom sits on a lattice site of the solvent. If its size differs from the solvent atom, the neighbouring atoms are pushed apart or squeezed together around it. The lattice is distorted (strained) around each solute atom (Q&amp;A 1).</p>
 <p><strong>Effect on solubility.</strong></p>
 <ul>
 <li>Small mismatch (within about 15 %): little distortion, so the strain energy is low and the alloy can hold a lot of solute, even complete solubility (Cu-Ni).</li>
@@ -1265,7 +1270,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q63">
 <div class="qhead"><span class="id">U3-Q63</span><span class="src">Q63 | Medium | Phases present in Cu-Ni</span></div>
 <div class="qtext"><p>Using the copper-nickel phase diagram, explain how you would determine the phases present in an alloy at a specified temperature and composition.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Principle (rule 1).</strong> If the temperature and the composition C0 are known, the region of the diagram in which the point falls tells which phases are present.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Principle (rule 1).</strong> If the temperature and the composition C0 are known, the region of the diagram in which the point falls tells which phases are present.</p>
 <p><strong>Procedure.</strong></p>
 <ol>
 <li>Find the composition C0 (wt% Ni) on the horizontal axis.</li>
@@ -1317,7 +1322,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q64">
 <div class="qhead"><span class="id">U3-Q64</span><span class="src">Q64 | Medium | Procedure for phase compositions</span></div>
 <div class="qtext"><p>Describe the step-by-step procedure for determining the compositions of liquid and solid phases from a two-phase region of a binary phase diagram.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Principle (rule 2).</strong> In a two-phase region, the tie line at the alloy temperature gives the composition of each phase.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Principle (rule 2).</strong> In a two-phase region, the tie line at the alloy temperature gives the composition of each phase.</p>
 <p><strong>Steps.</strong></p>
 <ol>
 <li>Locate the point (alloy temperature, C0) and check that it is in a two-phase region.</li>
@@ -1355,7 +1360,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q65">
 <div class="qhead"><span class="id">U3-Q65</span><span class="src">Q65 | Medium | Lever rule for liquid and solid fractions</span></div>
 <div class="qtext"><p>Explain how the lever rule can be applied to determine the mass fractions of liquid and solid phases in a copper-nickel alloy.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Principle.</strong> On the tie line the fraction of one phase is the arm from C0 to the boundary of the other phase, divided by the whole tie line. It follows from mass balance: total mass W_L + W_alpha = 1, and nickel balance C0 = W_L C_L + W_alpha C_alpha.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Principle.</strong> On the tie line the fraction of one phase is the arm from C0 to the boundary of the other phase, divided by the whole tie line. It follows from mass balance: total mass W_L + W_alpha = 1, and nickel balance C0 = W_L C_L + W_alpha C_alpha.</p>
 <p><strong>Formulas.</strong></p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mi>L</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mn>0</mn></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">W_L=\dfrac{C_\alpha-C_0}{C_\alpha-C_L}</annotation></semantics></math></span></p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mi>α</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow><mrow><msub><mi>C</mi><mi>α</mi></msub><mo>−</mo><msub><mi>C</mi><mi>L</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">W_\alpha=\dfrac{C_0-C_L}{C_\alpha-C_L}</annotation></semantics></math></span></p>
@@ -1377,7 +1382,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q66">
 <div class="qhead"><span class="id">U3-Q66</span><span class="src">Q66 | Medium | Mass of each phase from total mass</span></div>
 <div class="qtext"><p>For a binary alloy located in a two-phase region, explain how you would determine the mass of each phase when the total alloy mass is known.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Principle.</strong> On a weight-percent axis the lever-rule fractions are mass fractions, so the mass of a phase is its fraction times the total mass.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Principle.</strong> On a weight-percent axis the lever-rule fractions are mass fractions, so the mass of a phase is its fraction times the total mass.</p>
 <p><strong>Procedure.</strong></p>
 <ol>
 <li>Draw the tie line at the alloy temperature and read C_L and C_alpha (or the two phase compositions).</li>
@@ -1400,7 +1405,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q67">
 <div class="qhead"><span class="id">U3-Q67</span><span class="src">Q67 | Medium | Composition moves the state</span></div>
 <div class="qtext"><p>Explain how changing the composition of an alloy can move its state from a single-phase region to a two-phase region.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Principle.</strong> On a binary diagram the state is a point (temperature, composition). Moving the point across a phase boundary changes which phases are present.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Principle.</strong> On a binary diagram the state is a point (temperature, composition). Moving the point across a phase boundary changes which phases are present.</p>
 <p><strong>Explanation (Cu-Ni, constant temperature).</strong> Take 1250 deg C. Draw the horizontal line across the diagram and move along it by changing the nickel content:</p>
 <ol>
 <li>Low nickel: the point is above the liquidus. One phase, liquid.</li>
@@ -1436,7 +1441,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q68">
 <div class="qhead"><span class="id">U3-Q68</span><span class="src">Q68 | Medium | Undercooling and critical nucleus size</span></div>
 <div class="qtext"><p>Explain how increasing undercooling influences critical nucleus size and the nucleation process during solidification.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Principle.</strong> The free-energy change of a solid sphere of radius r in the liquid is</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Principle.</strong> The free-energy change of a solid sphere of radius r in the liquid is</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>G</mi><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mi>π</mi><msup><mi>r</mi><mn>3</mn></msup><mtext> </mtext><mi mathvariant="normal">Δ</mi><msub><mi>G</mi><mi>v</mi></msub><mo>+</mo><mn>4</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mtext> </mtext><msub><mi>γ</mi><mrow><mi>s</mi><mi>l</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta G=\dfrac43\pi r^3\,\Delta G_v+4\pi r^2\,\gamma_{sl}</annotation></semantics></math></span></p>
 <p>The first term (volume, negative on freezing) favours the solid. The second (surface) opposes it. Setting the slope to zero gives the critical radius</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>r</mi><mo>∗</mo></msup><mo>=</mo><mfrac><mrow><mn>2</mn><msub><mi>γ</mi><mrow><mi>s</mi><mi>l</mi></mrow></msub><msub><mi>T</mi><mi>m</mi></msub></mrow><mrow><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mi>f</mi></msub><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">r^*=\dfrac{2\gamma_{sl}T_m}{\Delta H_f\,\Delta T}</annotation></semantics></math></span></p>
@@ -1454,7 +1459,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q69">
 <div class="qhead"><span class="id">U3-Q69</span><span class="src">Q69 | Medium | Heterogeneous nucleation for grain refinement</span></div>
 <div class="qtext"><p>Explain how controlling heterogeneous nucleation can be used to obtain grain refinement in a casting.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Principle.</strong> Heterogeneous nucleation occurs on foreign surfaces: impurity particles, mould walls or added inoculants. It needs only a very small undercooling, a fraction of a degree.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Principle.</strong> Heterogeneous nucleation occurs on foreign surfaces: impurity particles, mould walls or added inoculants. It needs only a very small undercooling, a fraction of a degree.</p>
 <p><strong>Method.</strong> Add heterogeneous nuclei in a controlled way. These additions are inoculants (grain refiners).</p>
 <ol>
 <li>The inoculant particles are mixed into the melt.</li>
@@ -1470,7 +1475,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q70">
 <div class="qhead"><span class="id">U3-Q70</span><span class="src">Q70 | Medium | Coarse columnar grains</span></div>
 <div class="qtext"><p>A casting develops coarse columnar grains; explain the solidification conditions responsible for this structure and suggest how grain refinement could be promoted.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Conditions that give columnar grains.</strong></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Conditions that give columnar grains.</strong></p>
 <ul>
 <li>Heat is removed through the cold mould wall, so freezing moves inward from the wall.</li>
 <li>Slow cooling with a steep temperature gradient.</li>
@@ -1609,7 +1614,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q71">
 <div class="qhead"><span class="id">U3-Q71</span><span class="src">Q71 | Medium | Cooling near the mould wall</span></div>
 <div class="qtext"><p>Explain how cooling conditions near the mould wall influence the formation of chill, columnar, and equiaxed zones.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Principle.</strong> Liquid metal freezes from the cold wall inward, so the cooling conditions change from the wall to the centre.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Principle.</strong> Liquid metal freezes from the cold wall inward, so the cooling conditions change from the wall to the centre.</p>
 <figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 290" width="400" role="img" aria-label="Cross-section of a cast ingot: chill zone, columnar zone, equiaxed zone" font-family="sans-serif" font-size="12" fill="none" stroke="currentColor" stroke-width="1.6">
 <rect x="20" y="10" width="360" height="240"/>
 <rect x="36" y="26" width="328" height="208" stroke-opacity=".5"/>
@@ -1751,7 +1756,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q72">
 <div class="qhead"><span class="id">U3-Q72</span><span class="src">Q72 | Medium | Phases in steel from the Fe-Fe3C diagram</span></div>
 <div class="qtext"><p>Explain how the Fe-C equilibrium diagram can be used to identify the phases present in a steel of known carbon composition at a selected temperature.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Principle.</strong> Under slow cooling the diagram shows which phases exist at each temperature and composition. The method is rule 1 of the slides: locate the point (carbon content, temperature) and read the region.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Principle.</strong> Under slow cooling the diagram shows which phases exist at each temperature and composition. The method is rule 1 of the slides: locate the point (carbon content, temperature) and read the region.</p>
 <p><strong>Procedure.</strong></p>
 <ol>
 <li>Find the carbon content on the horizontal axis, between 0 and 6.67 wt% C.</li>
@@ -1829,7 +1834,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q73">
 <div class="qhead"><span class="id">U3-Q73</span><span class="src">Q73 | Medium | Ferrite, austenite, cementite compared</span></div>
 <div class="qtext"><p>Compare ferrite, austenite, and cementite in terms of crystal structure, carbon solubility, hardness, ductility, and engineering significance.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Principle.</strong> Crystal structure plus carbon solubility decides the phase structure, and that decides the mechanical properties (Q&amp;A 4).</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Principle.</strong> Crystal structure plus carbon solubility decides the phase structure, and that decides the mechanical properties (Q&amp;A 4).</p>
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -1856,7 +1861,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q74">
 <div class="qhead"><span class="id">U3-Q74</span><span class="src">Q74 | Medium | Carbon solubility in austenite and ferrite</span></div>
 <div class="qtext"><p>Analyze why austenite can dissolve considerably more carbon than ferrite by relating carbon solubility to their crystal structures.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Facts.</strong> Austenite (FCC) dissolves up to 2.14 wt% C at 1147 deg C. Ferrite (BCC) dissolves at most 0.022 wt% C (0.008 wt% at room temperature).</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Facts.</strong> Austenite (FCC) dissolves up to 2.14 wt% C at 1147 deg C. Ferrite (BCC) dissolves at most 0.022 wt% C (0.008 wt% at room temperature).</p>
 <p><strong>Analysis.</strong></p>
 <ol>
 <li>Carbon is a small atom and sits in the gaps (interstices) of the iron lattice, forming an interstitial solid solution.</li>
@@ -1885,7 +1890,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q75">
 <div class="qhead"><span class="id">U3-Q75</span><span class="src">Q75 | Medium | Hypo-eutectoid and hyper-eutectoid steels</span></div>
 <div class="qtext"><p>Analyze the difference between hypo-eutectoid and hyper-eutectoid steels in terms of composition, pro-eutectoid phase, and final microstructure.</p></div>
-<details open><summary>Solution</summary><div class="ans"><div class="tsc"><table class="stk">
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><div class="tsc"><table class="stk">
 <thead>
 <tr>
 <th></th>
@@ -1909,7 +1914,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q76">
 <div class="qhead"><span class="id">U3-Q76</span><span class="src">Q76 | Medium | Phase transformation sequence in eutectoid steel</span></div>
 <div class="qtext"><p>Analyze the sequence of phase transformations occurring when eutectoid steel is slowly cooled from the austenitic region to room temperature.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Cool slowly along the vertical line at 0.76 wt% C.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Cool slowly along the vertical line at 0.76 wt% C.</p>
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -1934,7 +1939,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q77">
 <div class="qhead"><span class="id">U3-Q77</span><span class="src">Q77 | Medium | Cementite network makes steel brittle</span></div>
 <div class="qtext"><p>Analyze why a continuous network of pro-eutectoid cementite can make hyper-eutectoid steel highly brittle.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Formation of the network.</strong> In hyper-eutectoid steel cementite forms first, along the austenite grain boundaries, as the steel cools below the austenite region. At 727 deg C the remaining austenite becomes pearlite. The result is pearlite grains surrounded by a network of pro-eutectoid cementite.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Formation of the network.</strong> In hyper-eutectoid steel cementite forms first, along the austenite grain boundaries, as the steel cools below the austenite region. At 727 deg C the remaining austenite becomes pearlite. The result is pearlite grains surrounded by a network of pro-eutectoid cementite.</p>
 <p><strong>Why it is brittle.</strong></p>
 <ol>
 <li>Cementite is hard and brittle (very low ductility).</li>
@@ -1947,7 +1952,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q78">
 <div class="qhead"><span class="id">U3-Q78</span><span class="src">Q78 | Medium | Limits of the equilibrium diagram</span></div>
 <div class="qtext"><p>Analyze why the equilibrium Fe-Fe3C diagram cannot accurately predict microstructures obtained during very rapid cooling.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Principle.</strong> The diagram shows phases that are stable at equilibrium or near equilibrium. It gives no information about the rate of transformation (Q&amp;A 5).</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Principle.</strong> The diagram shows phases that are stable at equilibrium or near equilibrium. It gives no information about the rate of transformation (Q&amp;A 5).</p>
 <p><strong>Analysis.</strong></p>
 <ol>
 <li><strong>Equilibrium assumption.</strong> The diagram assumes enough time for diffusion, nucleation, growth and redistribution of carbon. In slow cooling, eutectoid steel gives pearlite.</li>
@@ -1977,7 +1982,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q79">
 <div class="qhead"><span class="id">U3-Q79</span><span class="src">Q79 | Medium | Pearlite, bainite and martensite compared</span></div>
 <div class="qtext"><p>Compare the transformation mechanisms of pearlite, bainite, and martensite with respect to temperature, diffusion, and microstructure.</p></div>
-<details open><summary>Solution</summary><div class="ans"><div class="tsc"><table class="stk">
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><div class="tsc"><table class="stk">
 <thead>
 <tr>
 <th></th>
@@ -2000,7 +2005,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q80">
 <div class="qhead"><span class="id">U3-Q80</span><span class="src">Q80 | Medium | Temperature and pearlite layer thickness</span></div>
 <div class="qtext"><p>Analyze how transformation temperature affects the thickness of ferrite-cementite layers in pearlite.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Principle.</strong> Pearlite forms by carbon diffusing from the ferrite regions (0.022 wt% C) to the cementite layers (6.67 wt% C). The layer thickness is set by how far carbon can diffuse.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Principle.</strong> Pearlite forms by carbon diffusing from the ferrite regions (0.022 wt% C) to the cementite layers (6.67 wt% C). The layer thickness is set by how far carbon can diffuse.</p>
 <p><strong>Analysis.</strong></p>
 <ol>
 <li><strong>Just below 727 deg C.</strong> Diffusion rates are relatively high, carbon travels long distances, and the layers are thick and widely spaced: coarse pearlite (about 650 to 727 deg C). It is softer and highly ductile.</li>
@@ -2027,7 +2032,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q81">
 <div class="qhead"><span class="id">U3-Q81</span><span class="src">Q81 | Medium | Cooling paths on a TTT diagram</span></div>
 <div class="qtext"><p>Analyze the cooling paths on a TTT diagram that can produce coarse pearlite, fine pearlite, bainite, and martensite.</p></div>
-<details open><summary>Solution</summary><div class="ans"><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" width="560" role="img" aria-label="Schematic TTT diagram of eutectoid steel" font-family="sans-serif" font-size="12" fill="none" stroke="currentColor" stroke-width="1.6">
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" width="560" role="img" aria-label="Schematic TTT diagram of eutectoid steel" font-family="sans-serif" font-size="12" fill="none" stroke="currentColor" stroke-width="1.6">
 <line x1="60" y1="300" x2="530" y2="300"/><line x1="60" y1="300" x2="60" y2="30"/>
 <line x1="60" y1="70" x2="530" y2="70" stroke-dasharray="6 3 2 3"/><text x="380" y="62" fill="currentColor" stroke="none" font-size="11">Eutectoid temperature 727 C</text>
 <path d="M 520,86 C 300,92 210,110 178,170 C 165,205 200,240 235,270" stroke="#c0392b" stroke-width="2.4"/>
@@ -2069,7 +2074,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q82">
 <div class="qhead"><span class="id">U3-Q82</span><span class="src">Q82 | Medium | Cooling curve on a TTT diagram predicts microstructure</span></div>
 <div class="qtext"><p>Explain how a cooling curve superimposed on a TTT diagram can be used to predict the final microstructure of eutectoid steel.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Principle.</strong> Draw the real cooling path (temperature against log time) over the TTT diagram. Where the path meets the start and finish curves tells which product forms, and where it leaves the diagram tells what remains.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Principle.</strong> Draw the real cooling path (temperature against log time) over the TTT diagram. Where the path meets the start and finish curves tells which product forms, and where it leaves the diagram tells what remains.</p>
 <p><strong>Procedure.</strong></p>
 <ol>
 <li>Plot the cooling curve from above 727 deg C.</li>
@@ -2103,7 +2108,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q83">
 <div class="qhead"><span class="id">U3-Q83</span><span class="src">Q83 | Medium | Quenching through the nose</span></div>
 <div class="qtext"><p>Analyze why rapid quenching through the nose region of a TTT diagram is important for obtaining martensite.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Analysis.</strong></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Analysis.</strong></p>
 <ol>
 <li>The nose is the place on the C-curves where transformation to pearlite starts earliest, at the shortest time (about 540 deg C for eutectoid steel).</li>
 <li>If the cooling path enters the start curve, austenite begins to change into pearlite or bainite by diffusion. This is a diffusional transformation that gives soft products.</li>
@@ -2135,7 +2140,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q84">
 <div class="qhead"><span class="id">U3-Q84</span><span class="src">Q84 | Medium | Isothermal holding for bainite</span></div>
 <div class="qtext"><p>Analyze why complete bainitic transformation requires isothermal holding rather than ordinary continuous cooling under many conditions.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Statement from the slides.</strong> Unlike pearlite and martensite, it is difficult to get 100 % bainite by continuous cooling.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Statement from the slides.</strong> Unlike pearlite and martensite, it is difficult to get 100 % bainite by continuous cooling.</p>
 <p><strong>Analysis.</strong></p>
 <ol>
 <li>A continuous cooling curve passes through the pearlite region before it reaches the bainite range, so pearlite forms first, and if the cooling is fast, some austenite may end as martensite.</li>
@@ -2163,7 +2168,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q85">
 <div class="qhead"><span class="id">U3-Q85</span><span class="src">Q85 | Medium | Annealing: microstructure, properties, purposes</span></div>
 <div class="qtext"><p>Explain how annealing changes the microstructure and mechanical properties of steel and discuss its major industrial purposes.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Definition.</strong> Annealing heats a metal to a high temperature, soaks it, and cools it slowly so that its structure settles into an ordered arrangement. It is the most widely used heat treatment of iron and steel.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Definition.</strong> Annealing heats a metal to a high temperature, soaks it, and cools it slowly so that its structure settles into an ordered arrangement. It is the most widely used heat treatment of iron and steel.</p>
 <p><strong>Stages.</strong> Heat to the desired temperature, hold (soak), cool slowly, usually to room temperature.</p>
 <p><strong>Microstructure.</strong> Full annealing of hypo-eutectoid steel: heat above A3 to single-phase austenite, then cool slowly in the furnace. The result is coarse pearlite with excess ferrite. Slow cooling follows curve 1 of the cooling diagram (topic L).</p>
 <p><strong>Properties.</strong> The steel is quite soft and more ductile; full annealing makes the metal as soft as possible. Hardness, strength and wear resistance fall.</p>
@@ -2205,7 +2210,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q86">
 <div class="qhead"><span class="id">U3-Q86</span><span class="src">Q86 | Medium | Types of annealing compared</span></div>
 <div class="qtext"><p>Compare full annealing, process annealing, stress-relief annealing, recrystallization annealing, and spheroidizing annealing based on their purposes and applications.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>The slides list five types. They describe three in detail: full, process and spheroidise annealing. Stress-relief and recrystallization annealing are named, but the course files give no separate description, so only what the course states is given for them.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>The slides list five types. They describe three in detail: full, process and spheroidise annealing. Stress-relief and recrystallization annealing are named, but the course files give no separate description, so only what the course states is given for them.</p>
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -2229,7 +2234,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q87">
 <div class="qhead"><span class="id">U3-Q87</span><span class="src">Q87 | Medium | Process annealing of cold-worked steel</span></div>
 <div class="qtext"><p>A cold-worked low-carbon steel has become hard and difficult to form; explain how process annealing can restore its ductility.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Problem.</strong> Cold working strain hardens low-carbon steel: it becomes hard and less ductile, so further forming is difficult.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Problem.</strong> Cold working strain hardens low-carbon steel: it becomes hard and less ductile, so further forming is difficult.</p>
 <p><strong>Process.</strong></p>
 <ol>
 <li>Heat the steel below the lower critical temperature A1 (notes: 550 to 650 deg C; slide: about 100 deg C below A1, and a general range of 260 to 760 deg C depending on the alloy).</li>
@@ -2244,7 +2249,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q88">
 <div class="qhead"><span class="id">U3-Q88</span><span class="src">Q88 | Medium | Normalizing versus annealing</span></div>
 <div class="qtext"><p>Explain how normalizing differs from annealing in terms of heating temperature, cooling method, microstructure, and resulting properties.</p></div>
-<details open><summary>Solution</summary><div class="ans"><div class="tsc"><table class="stk">
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><div class="tsc"><table class="stk">
 <thead>
 <tr>
 <th></th>
@@ -2267,7 +2272,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q89">
 <div class="qhead"><span class="id">U3-Q89</span><span class="src">Q89 | Medium | Designing a hardening treatment</span></div>
 <div class="qtext"><p>A steel component requires increased hardness through the formation of martensite; explain how the hardening treatment should be designed.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Principle.</strong> Hardening heats the steel to an austenitic structure, holds it, and quenches it fast enough to form martensite. Martensite is the hard phase (BCT).</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Principle.</strong> Hardening heats the steel to an austenitic structure, holds it, and quenches it fast enough to form martensite. Martensite is the hard phase (BCT).</p>
 <p><strong>Design steps.</strong></p>
 <ol>
 <li><strong>Heating temperature.</strong> Hypo-eutectoid steel: 30 to 50 deg C above A3, so the structure is completely austenite. Hyper-eutectoid steel: 30 to 50 deg C above A1, so only the pearlite becomes austenite and cementite is retained before quenching.</li>
@@ -2283,7 +2288,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q90">
 <div class="qhead"><span class="id">U3-Q90</span><span class="src">Q90 | Medium | Hardness versus hardenability; Jominy test</span></div>
 <div class="qtext"><p>Explain the difference between hardness and hardenability and discuss how the Jominy end-quench test is used to assess hardenability.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Difference.</strong></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Difference.</strong></p>
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -2331,7 +2336,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q91">
 <div class="qhead"><span class="id">U3-Q91</span><span class="src">Q91 | Medium | Why temper; effect on properties</span></div>
 <div class="qtext"><p>Explain why hardened steel is tempered and analyze how tempering changes hardness, toughness, and ductility.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Why.</strong> Hardening gives extreme hardness but the steel is very brittle, laden with internal stress, and unsuitable for most service conditions. Tempering is the secondary heat treatment: reheat the hardened steel to a subcritical temperature (below A1, 150 to 700 deg C) and cool at any rate.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Why.</strong> Hardening gives extreme hardness but the steel is very brittle, laden with internal stress, and unsuitable for most service conditions. Tempering is the secondary heat treatment: reheat the hardened steel to a subcritical temperature (below A1, 150 to 700 deg C) and cool at any rate.</p>
 <p><strong>Objectives:</strong></p>
 <ul>
 <li>relieve residual stresses</li>
@@ -2361,7 +2366,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q92">
 <div class="qhead"><span class="id">U3-Q92</span><span class="src">Q92 | Medium | Low, medium and high-temperature tempering</span></div>
 <div class="qtext"><p>Compare low-, medium-, and high-temperature tempering in terms of temperature range, microstructural changes, and resulting properties.</p></div>
-<details open><summary>Solution</summary><div class="ans"><div class="tsc"><table class="stk">
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><div class="tsc"><table class="stk">
 <thead>
 <tr>
 <th></th>
@@ -2383,7 +2388,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q93">
 <div class="qhead"><span class="id">U3-Q93</span><span class="src">Q93 | Medium | Hard surface, tough core for a gear</span></div>
 <div class="qtext"><p>A gear requires a hard surface and tough core; explain how surface or case-hardening methods can satisfy these requirements.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Need.</strong> Gears, crankshafts, cams and dies need a hard, wear-resistant surface for wear resistance and fatigue life, and a tough, ductile core to resist impact fracture. Only the surface should be hardened.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Need.</strong> Gears, crankshafts, cams and dies need a hard, wear-resistant surface for wear resistance and fatigue life, and a tough, ductile core to resist impact fracture. Only the surface should be hardened.</p>
 <p><strong>Methods.</strong></p>
 <div class="tsc"><table class="stk">
 <thead>
@@ -2407,7 +2412,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q94">
 <div class="qhead"><span class="id">U3-Q94</span><span class="src">Q94 | Medium | Carburizing, induction, flame hardening compared</span></div>
 <div class="qtext"><p>Compare carburizing, induction hardening, and flame hardening with respect to composition change, heating mechanism, and hardened-layer formation.</p></div>
-<details open><summary>Solution</summary><div class="ans"><div class="tsc"><table class="stk">
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><div class="tsc"><table class="stk">
 <thead>
 <tr>
 <th></th>
@@ -2430,7 +2435,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q95">
 <div class="qhead"><span class="id">U3-Q95</span><span class="src">Q95 | Medium | Induction frequency and case depth</span></div>
 <div class="qtext"><p>Explain how the frequency of induction heating can influence the depth of the hardened layer in induction hardening.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Principle.</strong> In induction hardening the coil carries high-frequency alternating current. It induces eddy currents in the part, which heat the surface very quickly. Water jets then quench it at once.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Principle.</strong> In induction hardening the coil carries high-frequency alternating current. It induces eddy currents in the part, which heat the surface very quickly. Water jets then quench it at once.</p>
 <p><strong>Influence of frequency.</strong> The slides state that the depth of the hardened layer is controlled by varying the frequency. The heated layer is the one that the eddy currents reach, so changing the frequency changes the depth of that layer, and so the depth that hardens after the quench.</p>
 <p>The course files do not state whether a higher frequency gives a shallower or deeper layer, so no direction is given here. Check this with the instructor if the exam asks for it.</p>
 <p><strong>Result.</strong> A hard outer layer on a soft core. Example on the slide: lathe slideways.</p>
@@ -2440,7 +2445,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q96">
 <div class="qhead"><span class="id">U3-Q96</span><span class="src">Q96 | Medium | How carburizing raises surface carbon</span></div>
 <div class="qtext"><p>Explain how carburizing increases the surface carbon concentration and subsequently improves the surface properties of a low-carbon steel.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Problem.</strong> Low-carbon steel has too little carbon to harden by heating and quenching alone.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Problem.</strong> Low-carbon steel has too little carbon to harden by heating and quenching alone.</p>
 <p><strong>How carbon is added.</strong></p>
 <ol>
 <li>The part is held at about 900 deg C in a carbon-rich medium (pack, liquid bath or gas).</li>
@@ -2468,7 +2473,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q97">
 <div class="qhead"><span class="id">U3-Q97</span><span class="src">Q97 | Tough | Complete solubility at high temperature, limited at low</span></div>
 <div class="qtext"><p>A binary alloy shows complete solid solubility at high temperature but limited solubility at lower temperature; analyze the possible structural reasons and predict the resulting phase behavior.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Course facts used.</strong></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Course facts used.</strong></p>
 <ul>
 <li>Solubility limit: the largest solute concentration that still gives a single-phase solution at a given temperature. Beyond it a second phase appears.</li>
 <li>Substitutional solutions can be disordered (random, common at high temperature where thermal motion mixes the atoms) or ordered (definite positions, lower temperature or fixed atom ratios).</li>
@@ -2502,7 +2507,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q98">
 <div class="qhead"><span class="id">U3-Q98</span><span class="src">Q98 | Tough | Selecting an alloying element using Hume-Rothery</span></div>
 <div class="qtext"><p>Design a procedure for selecting an alloying element for substitutional solid-solution strengthening using all four Hume-Rothery criteria and justify each selection step.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Aim.</strong> Choose a solute that dissolves substitutionally in the base metal over a wide range, so that the lattice is strengthened without forming a second phase or compound.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Aim.</strong> Choose a solute that dissolves substitutionally in the base metal over a wide range, so that the lattice is strengthened without forming a second phase or compound.</p>
 <p><strong>Procedure and justification.</strong></p>
 <div class="tsc"><table class="stk">
 <thead>
@@ -2533,7 +2538,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q99">
 <div class="qhead"><span class="id">U3-Q99</span><span class="src">Q99 | Tough | Complete lever-rule procedure</span></div>
 <div class="qtext"><p>Given a binary alloy composition and temperature within a two-phase region, develop a complete procedure to determine phase compositions, phase fractions, and actual mass of each phase using the lever rule.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Procedure.</strong></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Procedure.</strong></p>
 <ol>
 <li><strong>Check the region.</strong> Mark (temperature, C0) on the diagram. It must lie in a two-phase region (rule 1).</li>
 <li><strong>Tie line.</strong> Draw the horizontal tie line at that temperature across the region.</li>
@@ -2580,7 +2585,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q100">
 <div class="qhead"><span class="id">U3-Q100</span><span class="src">Q100 | Tough | Temperature, composition and cooling rate together</span></div>
 <div class="qtext"><p>Analyze how changes in temperature, composition, and cooling rate can independently alter the final microstructure of an alloy and explain their combined effect.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Principle.</strong> The equilibrium diagram fixes the structure from temperature and composition under slow cooling. The cooling rate decides whether the equilibrium path is followed at all.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Principle.</strong> The equilibrium diagram fixes the structure from temperature and composition under slow cooling. The cooling rate decides whether the equilibrium path is followed at all.</p>
 <p><strong>Each variable on its own.</strong></p>
 <div class="tsc"><table class="stk">
 <thead>
@@ -2640,7 +2645,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q101">
 <div class="qhead"><span class="id">U3-Q101</span><span class="src">Q101 | Tough | Very large grains in a casting</span></div>
 <div class="qtext"><p>A casting contains very large grains and poor mechanical properties; analyze the possible nucleation and growth conditions and propose a controlled solidification strategy.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Principle.</strong> Final grain size depends on the number of nucleation points. Few nuclei give a few large crystals; many nuclei give many small ones.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Principle.</strong> Final grain size depends on the number of nucleation points. Few nuclei give a few large crystals; many nuclei give many small ones.</p>
 <p><strong>Likely causes.</strong></p>
 <div class="tsc"><table class="stk">
 <thead>
@@ -2671,7 +2676,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q102">
 <div class="qhead"><span class="id">U3-Q102</span><span class="src">Q102 | Tough | Microstructure-control strategy for a casting</span></div>
 <div class="qtext"><p>Develop a microstructure-control strategy for a casting by manipulating nucleation density, temperature gradient, cooling rate, and grain growth.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Why it matters.</strong> The grain size, grain morphology and phase distribution decide the mechanical properties of the casting (Q&amp;A 6).</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Why it matters.</strong> The grain size, grain morphology and phase distribution decide the mechanical properties of the casting (Q&amp;A 6).</p>
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -2705,7 +2710,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q103">
 <div class="qhead"><span class="id">U3-Q103</span><span class="src">Q103 | Tough | Eutectoid steel: austenite to pearlite and carbon diffusion</span></div>
 <div class="qtext"><p>Analyze the complete transformation sequence of a 0.76 wt% carbon steel from austenite to pearlite and explain how carbon diffusion controls the resulting lamellar structure.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Sequence (slow cooling).</strong></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Sequence (slow cooling).</strong></p>
 <ol>
 <li>Above 727 deg C: all austenite (FCC), 0.76 wt% C in solid solution.</li>
 <li>At 727 deg C: the eutectoid reaction. Iron wants to change from FCC to BCC.</li>
@@ -2738,7 +2743,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q104">
 <div class="qhead"><span class="id">U3-Q104</span><span class="src">Q104 | Tough | Hypo-eutectoid, eutectoid, hyper-eutectoid compared</span></div>
 <div class="qtext"><p>Compare hypo-eutectoid, eutectoid, and hyper-eutectoid steels and predict their final microstructures after very slow cooling from the austenitic region.</p></div>
-<details open><summary>Solution</summary><div class="ans"><div class="tsc"><table class="stk">
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><div class="tsc"><table class="stk">
 <thead>
 <tr>
 <th></th>
@@ -2790,7 +2795,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q105">
 <div class="qhead"><span class="id">U3-Q105</span><span class="src">Q105 | Tough | Hyper-eutectoid steel; why cementite forms first</span></div>
 <div class="qtext"><p>A steel contains more than the eutectoid carbon concentration; analyze its transformation during slow cooling and explain why pro-eutectoid cementite forms before pearlite.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Transformation.</strong> Take a steel with carbon between 0.76 and 2.14 wt%.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Transformation.</strong> Take a steel with carbon between 0.76 and 2.14 wt%.</p>
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -2826,7 +2831,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q106">
 <div class="qhead"><span class="id">U3-Q106</span><span class="src">Q106 | Tough | Brittle after quenching; tempering strategy</span></div>
 <div class="qtext"><p>A steel component fails because of excessive brittleness after quenching; analyze the likely microstructural cause and develop a suitable tempering strategy to improve toughness.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Likely cause.</strong> Quenching faster than the critical cooling rate gives martensite (6.3). Martensite is BCT and the hardest phase, but it is severely brittle because of high internal lattice strain, and the quench leaves residual stress. Retained austenite may also remain. As-quenched martensite is unsuitable for structural service.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Likely cause.</strong> Quenching faster than the critical cooling rate gives martensite (6.3). Martensite is BCT and the hardest phase, but it is severely brittle because of high internal lattice strain, and the quench leaves residual stress. Retained austenite may also remain. As-quenched martensite is unsuitable for structural service.</p>
 <p><strong>Strategy: temper the hardened steel.</strong> Reheat to a subcritical temperature (below A1) and cool at any rate. Choose the range from the needed balance:</p>
 <div class="tsc"><table class="stk">
 <thead>
@@ -2857,7 +2862,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q107">
 <div class="qhead"><span class="id">U3-Q107</span><span class="src">Q107 | Tough | Heat-treatment route for hard surface, tough interior</span></div>
 <div class="qtext"><p>Design a heat-treatment route for a steel component that requires high surface hardness, improved wear resistance, and a relatively tough interior, explaining the microstructural changes at each stage.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Requirement.</strong> A hard, wear-resistant outer surface with a tough core: only the surface should be hardened.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Requirement.</strong> A hard, wear-resistant outer surface with a tough core: only the surface should be hardened.</p>
 <p><strong>Route 1: carburizing route (low-carbon steel).</strong></p>
 <div class="tsc"><table class="stk">
 <thead>
@@ -2896,7 +2901,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q108">
 <div class="qhead"><span class="id">U3-Q108</span><span class="src">Q108 | Tough | Why the equilibrium diagram is insufficient; how TTT helps</span></div>
 <div class="qtext"><p>Analyze why an equilibrium phase diagram alone is insufficient for designing rapid-cooling heat treatments and explain how TTT diagrams overcome this limitation.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Why the equilibrium diagram is insufficient (Q&amp;A 5).</strong></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Why the equilibrium diagram is insufficient (Q&amp;A 5).</strong></p>
 <ol>
 <li>It shows the phases stable under very slow (equilibrium) cooling. Time does not appear on it.</li>
 <li>Rapid cooling gives phases that are not on it: bainite and martensite. This is the major drawback stated on the slide.</li>
@@ -2949,7 +2954,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q109">
 <div class="qhead"><span class="id">U3-Q109</span><span class="src">Q109 | Tough | Cooling strategy for fully martensitic steel</span></div>
 <div class="qtext"><p>Using a TTT diagram conceptually, develop a cooling strategy to obtain fully martensitic steel while avoiding pearlite and bainite formation.</p></div>
-<details open><summary>Solution</summary><div class="ans"><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" width="560" role="img" aria-label="Schematic TTT diagram of eutectoid steel" font-family="sans-serif" font-size="12" fill="none" stroke="currentColor" stroke-width="1.6">
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" width="560" role="img" aria-label="Schematic TTT diagram of eutectoid steel" font-family="sans-serif" font-size="12" fill="none" stroke="currentColor" stroke-width="1.6">
 <line x1="60" y1="300" x2="530" y2="300"/><line x1="60" y1="300" x2="60" y2="30"/>
 <line x1="60" y1="70" x2="530" y2="70" stroke-dasharray="6 3 2 3"/><text x="380" y="62" fill="currentColor" stroke="none" font-size="11">Eutectoid temperature 727 C</text>
 <path d="M 520,86 C 300,92 210,110 178,170 C 165,205 200,240 235,270" stroke="#c0392b" stroke-width="2.4"/>
@@ -2999,7 +3004,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q110">
 <div class="qhead"><span class="id">U3-Q110</span><span class="src">Q110 | Tough | Two cooling paths: pearlitic and bainitic</span></div>
 <div class="qtext"><p>Develop and compare two different cooling paths for producing predominantly pearlitic and predominantly bainitic microstructures from the same austenitic steel.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Common start.</strong> Austenitize the steel fully (above A3 for hypo-eutectoid steel).</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Common start.</strong> Austenitize the steel fully (above A3 for hypo-eutectoid steel).</p>
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -3026,7 +3031,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q111">
 <div class="qhead"><span class="id">U3-Q111</span><span class="src">Q111 | Tough | Martensite is athermal; mechanism versus pearlite</span></div>
 <div class="qtext"><p>Analyze why martensitic transformation is described as athermal and explain how its mechanism differs fundamentally from pearlite formation.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Why athermal.</strong></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Why athermal.</strong></p>
 <ol>
 <li>Martensite forms only on cooling between Ms and Mf. It forms almost instantaneously when the required low temperature is reached.</li>
 <li>On the TTT diagram Ms and Mf are horizontal lines: the change is tied to temperature, not to time.</li>
@@ -3059,7 +3064,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q112">
 <div class="qhead"><span class="id">U3-Q112</span><span class="src">Q112 | Tough | Thick component: surface and core differ; martempering</span></div>
 <div class="qtext"><p>A thick steel component develops different microstructures from its surface to its core after quenching; analyze the reasons and explain how martempering can reduce this problem.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Cause.</strong></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Cause.</strong></p>
 <ol>
 <li>In a thick section the surface cools faster than the core.</li>
 <li>The surface may pass the nose quickly and become martensite. The core cools more slowly, and its path may enter the start curve, so it can form bainite and pearlite instead of pure martensite.</li>
@@ -3101,7 +3106,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q113">
 <div class="qhead"><span class="id">U3-Q113</span><span class="src">Q113 | Tough | Martempering and austempering evaluated</span></div>
 <div class="qtext"><p>Evaluate the suitability of martempering and austempering for reducing distortion, residual stresses, and cracking in hardened steel components, based on their transformation mechanisms.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Why ordinary quenching causes trouble.</strong> In thick sections the surface cools faster than the core, so there is a steep temperature gradient and thermal and structural stresses. In conventional hardening, alloying elements lower the Ms temperature, so more stress and distortion arise, especially in high-carbon steels.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Why ordinary quenching causes trouble.</strong> In thick sections the surface cools faster than the core, so there is a steep temperature gradient and thermal and structural stresses. In conventional hardening, alloying elements lower the Ms temperature, so more stress and distortion arise, especially in high-carbon steels.</p>
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -3134,7 +3139,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q114">
 <div class="qhead"><span class="id">U3-Q114</span><span class="src">Q114 | Tough | Sequence for high-carbon steel: impact resistance and hardness</span></div>
 <div class="qtext"><p>Design a heat-treatment sequence for a high-carbon steel requiring improved impact resistance while retaining substantial hardness, and justify the selected transformation stages.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Aim.</strong> Substantial hardness with better impact resistance. The two relevant microstructures are tempered martensite and lower bainite.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Aim.</strong> Substantial hardness with better impact resistance. The two relevant microstructures are tempered martensite and lower bainite.</p>
 <p><strong>Sequence A: quench and temper.</strong></p>
 <div class="tsc"><table class="stk">
 <thead>
@@ -3173,7 +3178,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q115">
 <div class="qhead"><span class="id">U3-Q115</span><span class="src">Q115 | Tough | Carbon content, martensite hardness, retained austenite, cooling</span></div>
 <div class="qtext"><p>Analyze the relationship between carbon content, martensite hardness, and retained austenite and explain how cooling conditions influence the final structure.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>What the course states.</strong></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>What the course states.</strong></p>
 <ul>
 <li>Martensite is BCT and the hardest phase of iron and carbon. Its hardness increases with increasing carbon content.</li>
 <li>Martensite forms between Ms (about 240 deg C) and Mf (about 25 deg C).</li>
@@ -3236,7 +3241,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q116">
 <div class="qhead"><span class="id">U3-Q116</span><span class="src">Q116 | Tough | Comparative processing plan: annealing, normalizing, hardening, tempering</span></div>
 <div class="qtext"><p>Develop a comparative material-processing plan showing how annealing, normalizing, hardening, and tempering can be selected to obtain different combinations of hardness, strength, ductility, and toughness.</p></div>
-<details open><summary>Solution</summary><div class="ans"><div class="tsc"><table class="stk">
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><div class="tsc"><table class="stk">
 <thead>
 <tr>
 <th></th>
@@ -3304,7 +3309,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q117">
 <div class="qhead"><span class="id">U3-Q117</span><span class="src">Q117 | Tough | Compare and select a surface-hardening process</span></div>
 <div class="qtext"><p>A low-carbon steel component requires a hard wear-resistant surface but its core must remain ductile; compare carburizing, induction hardening, and flame hardening and select a process based on the required mechanism.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Requirement.</strong> Hard, wear-resistant skin and a ductile core. The steel is low-carbon.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Requirement.</strong> Hard, wear-resistant skin and a ductile core. The steel is low-carbon.</p>
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -3336,7 +3341,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q118">
 <div class="qhead"><span class="id">U3-Q118</span><span class="src">Q118 | Tough | Experiment on carburizing time and temperature</span></div>
 <div class="qtext"><p>Design an experimental investigation to study the influence of carburizing time and temperature on case depth and surface hardness of low-carbon steel.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Aim.</strong> Find how carburizing time and temperature change case depth and surface hardness.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Aim.</strong> Find how carburizing time and temperature change case depth and surface hardness.</p>
 <p><strong>Course facts to build on.</strong></p>
 <ul>
 <li>Carburizing is done at about 900 deg C. The cyanide bath runs at 870 to 950 deg C.</li>
@@ -3395,7 +3400,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q119">
 <div class="qhead"><span class="id">U3-Q119</span><span class="src">Q119 | Tough | Complete structure-property correlation for a steel</span></div>
 <div class="qtext"><p>Develop a complete structure-property correlation for a steel component by connecting carbon content, phase transformations, microstructure, heat-treatment route, hardness, strength, ductility, and toughness.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Chain.</strong> Composition decides which transformations are possible. The heat-treatment route decides which are followed. The microstructure that results decides the properties.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Chain.</strong> Composition decides which transformations are possible. The heat-treatment route decides which are followed. The microstructure that results decides the properties.</p>
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -3435,7 +3440,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-Q120">
 <div class="qhead"><span class="id">U3-Q120</span><span class="src">Q120 | Tough | Integrated selection and heat treatment for surface and core</span></div>
 <div class="qtext"><p>Create an integrated material-selection and heat-treatment strategy for an engineering component in which the required surface and core properties must be achieved through controlled microstructure development.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Requirement.</strong> A hard, wear-resistant surface with good fatigue life and a tough core, for a component such as a gear, crankshaft, cam or die.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Requirement.</strong> A hard, wear-resistant surface with good fatigue life and a tough core, for a component such as a gear, crankshaft, cam or die.</p>
 <p><strong>Step 1: Material selection.</strong></p>
 <div class="tsc"><table class="stk">
 <thead>
@@ -3508,37 +3513,37 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U3-QA1">
 <div class="qhead"><span class="id">U3-QA1</span><span class="src">Q&amp;A 1 | Hume-Rothery rules (same as QB 6)</span></div>
 <div class="qtext"><p>Explain the four Hume-Rothery rules governing the formation of substitutional solid solutions.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Same question as <a href="#U3-Q6">QB 6</a>. Size factor (about 15 %), crystal structure, valence and electronegativity. The size-factor formula and the rule table are in <a href="#U3-Q7">QB 7</a> and <a href="#U3-Q61">QB 61</a>.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Same question as <a href="#U3-Q6">QB 6</a>. Size factor (about 15 %), crystal structure, valence and electronegativity. The size-factor formula and the rule table are in <a href="#U3-Q7">QB 7</a> and <a href="#U3-Q61">QB 61</a>.</p></div></details>
 </section>
 
 <section class="q" id="U3-QA2">
 <div class="qhead"><span class="id">U3-QA2</span><span class="src">Q&amp;A 2 | Solubility limit (same as QB 10)</span></div>
 <div class="qtext"><p>Define solubility limit and explain its significance in phase equilibrium.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Same question as <a href="#U3-Q10">QB 10</a>. The largest solute concentration that still gives a single phase at a given temperature; beyond it a second phase appears (sugar and water at 20 deg C: 64 wt% sugar).</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Same question as <a href="#U3-Q10">QB 10</a>. The largest solute concentration that still gives a single phase at a given temperature; beyond it a second phase appears (sugar and water at 20 deg C: 64 wt% sugar).</p></div></details>
 </section>
 
 <section class="q" id="U3-QA3">
 <div class="qhead"><span class="id">U3-QA3</span><span class="src">Q&amp;A 3 | Compositions from a two-phase region (same as QB 64)</span></div>
 <div class="qtext"><p>Describe the step-by-step procedure for determining the compositions of liquid and solid phases from a two-phase region of a binary phase diagram.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Same question as <a href="#U3-Q64">QB 64</a>: draw the tie line at the alloy temperature and read C_L and C_alpha where it meets the boundaries. Amounts follow from the lever rule (<a href="#U3-Q65">QB 65</a>, <a href="#U3-Q99">QB 99</a>).</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Same question as <a href="#U3-Q64">QB 64</a>: draw the tie line at the alloy temperature and read C_L and C_alpha where it meets the boundaries. Amounts follow from the lever rule (<a href="#U3-Q65">QB 65</a>, <a href="#U3-Q99">QB 99</a>).</p></div></details>
 </section>
 
 <section class="q" id="U3-QA4">
 <div class="qhead"><span class="id">U3-QA4</span><span class="src">Q&amp;A 4 | Ferrite, austenite, cementite (same as QB 73)</span></div>
 <div class="qtext"><p>Compare ferrite, austenite, and cementite in terms of crystal structure, carbon solubility, hardness, ductility, and engineering significance.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Same question as <a href="#U3-Q73">QB 73</a>: the comparison table is there. Ferrite BCC and soft, austenite FCC with more carbon, cementite Fe3C orthorhombic and very hard and brittle.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Same question as <a href="#U3-Q73">QB 73</a>: the comparison table is there. Ferrite BCC and soft, austenite FCC with more carbon, cementite Fe3C orthorhombic and very hard and brittle.</p></div></details>
 </section>
 
 <section class="q" id="U3-QA5">
 <div class="qhead"><span class="id">U3-QA5</span><span class="src">Q&amp;A 5 | Limits of the equilibrium diagram (same as QB 78)</span></div>
 <div class="qtext"><p>Analyze why the equilibrium Fe-Fe3C diagram cannot accurately predict microstructures obtained during very rapid cooling.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Same question as <a href="#U3-Q78">QB 78</a>. The diagram gives stable phases but no rate; rapid cooling gives martensite and other non-equilibrium phases, which TTT and CCT diagrams describe (<a href="#U3-Q108">QB 108</a>).</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Same question as <a href="#U3-Q78">QB 78</a>. The diagram gives stable phases but no rate; rapid cooling gives martensite and other non-equilibrium phases, which TTT and CCT diagrams describe (<a href="#U3-Q108">QB 108</a>).</p></div></details>
 </section>
 
 <section class="q" id="U3-QA6">
 <div class="qhead"><span class="id">U3-QA6</span><span class="src">Q&amp;A 6 | Casting microstructure-control strategy (same as QB 102)</span></div>
 <div class="qtext"><p>Develop a microstructure-control strategy for a casting by manipulating nucleation density, temperature gradient, cooling rate, and grain growth.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Same question as <a href="#U3-Q102">QB 102</a>: control nucleation density, temperature gradient, cooling rate and grain growth, in the six-step strategy given there. Related: <a href="#U3-Q101">QB 101</a>.</p></div></details>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Same question as <a href="#U3-Q102">QB 102</a>: control nucleation density, temperature gradient, cooling rate and grain growth, in the six-step strategy given there. Related: <a href="#U3-Q101">QB 101</a>.</p></div></details>
 </section>
 
 </section><section class="sec"><h2 id="assign">Assignment questions</h2>

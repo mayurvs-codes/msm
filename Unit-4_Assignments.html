@@ -128,6 +128,11 @@ details.idxm>summary::before,details.idxm[open]>summary::before{width:auto;heigh
 }
 @media (max-width:700px){:root{--navh:92px}.top{height:var(--navh)}.top .row1,.top .row2{padding:6px 8px;gap:4px}.top .row1 a,.top .row1 .off{padding:6px 8px}.top .idxm>summary{padding:6px 9px;font-size:13px}}
 @media print{body.has-idx{padding-left:0}.idx{display:none!important}}
+details.show>summary{border:1px solid var(--u);border-radius:8px;padding:7px 16px;margin:6px 0;min-height:36px;cursor:pointer;user-select:none}
+details.show>summary::before{display:none}
+details.show>summary .h,details.show[open]>summary .s{display:none}
+details.show[open]>summary .h{display:inline}
+@media print{details.show::details-content{content-visibility:visible;display:block}}
 @media print{.top,.jump,.fab{display:none}body{font-size:12pt;background:#fff;color:#000}.q,.box{break-inside:avoid;box-shadow:none}details>summary{display:none}}
 .sbars{margin:10px 0 16px}
 .sbar{display:grid;grid-template-columns:minmax(0,17em) minmax(60px,1fr) 3.6em;gap:10px;align-items:center;margin:6px 0}
@@ -226,7 +231,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-AS1">
 <div class="qhead"><span class="id">U4-AS1</span><span class="src">Assignment 1 | Hooke&#x27;s law (same as QB 13)</span></div>
 <div class="qtext"><p>Explain what Hooke's Law states regarding stress and strain up to the proportional limit.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Up to the proportional limit, stress is directly proportional to strain, and the material is elastic:</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Up to the proportional limit, stress is directly proportional to strain, and the material is elastic:</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>σ</mi><mo>=</mo><mi>E</mi><mtext> </mtext><mi>ε</mi></mrow><annotation encoding="application/x-tex">\sigma=E\,\varepsilon</annotation></semantics></math></span></p>
 <p>The constant of proportionality is Young's modulus E, the slope of the straight line.</p>
 <p>This is also assignment item 1. See <a href="Unit-4_Notes.html#c2">Notes C2</a>.</p></div></details>
@@ -235,7 +240,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-AS2">
 <div class="qhead"><span class="id">U4-AS2</span><span class="src">Assignment 2 | Modulus of resilience (same as QB 21)</span></div>
 <div class="qtext"><p>Write the mathematical expression for the modulus of resilience in terms of stress and Young's modulus.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>U</mi><mi>r</mi></msub><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>E</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">U_r=\dfrac{\sigma^2}{2E}</annotation></semantics></math></span></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>U</mi><mi>r</mi></msub><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>E</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">U_r=\dfrac{\sigma^2}{2E}</annotation></semantics></math></span></p>
 <p>sigma is the stress at the elastic limit (point A on the slide) and E is Young's modulus.</p>
 <p>Same as <a href="Unit-4_Question-Bank-Solved.html#U4-Q20">Q20</a>; also assignment item 2. See <a href="Unit-4_Formulas-and-Methods.html#m4">Method 4</a>.</p></div></details>
 </section>
@@ -243,7 +248,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-AS3">
 <div class="qhead"><span class="id">U4-AS3</span><span class="src">Assignment 3 | Constant creep rate (same as QB 78)</span><span class="tag va">1 similar question from past papers below</span></div>
 <div class="qtext"><p>Explain how a balance between work hardening and recovery effects establishes a constant creep rate during secondary steady-state creep.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Statement.</strong> In secondary creep the creep rate is constant because work hardening and recovery balance each other.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>Statement.</strong> In secondary creep the creep rate is constant because work hardening and recovery balance each other.</p>
 <figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" width="560" role="img" aria-label="Schematic creep curve with instantaneous strain, primary, secondary and tertiary creep and rupture" font-family="sans-serif" font-size="12" fill="none" stroke="currentColor" stroke-width="1.6">
 <line x1="60" y1="280" x2="520" y2="280"/><line x1="60" y1="280" x2="60" y2="30"/>
 <path d="M60,235 C80,185 105,170 150,160 L330,125 C400,108 450,85 490,40" stroke="#b5652a" stroke-width="2.4"/>
@@ -295,7 +300,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="PYQ-P13-5b">
 <div class="qhead"><span class="id">PYQ-P13-5b</span><span class="mk">10 marks</span><span class="src">Similar question of U4-AS3. Asked 4 times: May 2026 UE20ME201 Q5.b (10m); Dec 2024 UE23ME231A Q4.a (8m); Dec 2023 UE22ME231A Q4.b (8m); Jul 2016 UE14ME202 Q2.c (8m)</span><span class="tag pv">Similar past paper question</span></div>
 <div class="qtext"><p><img src="pyq-img/P13-5b.png" width="675" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.b as printed in the May 2026 paper"></p></div>
-<details open><summary>Solution</summary><div class="ans"><figure class="fig"><img src="fig-img/s4-087-creep-curve.png" alt="Creep curve with its three stages (slide)" loading="lazy" style="max-width:100%;max-height:460px;width:auto;height:auto;background:#fff;border-radius:6px"><figcaption>Creep curve with its three stages (slide)</figcaption></figure>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><figure class="fig"><img src="fig-img/s4-087-creep-curve.png" alt="Creep curve with its three stages (slide)" loading="lazy" style="max-width:100%;max-height:460px;width:auto;height:auto;background:#fff;border-radius:6px"><figcaption>Creep curve with its three stages (slide)</figcaption></figure>
 <figure class="fig"><img src="fig-img/s4-093-creep-temp.png" alt="Effect of temperature and stress on creep (slide)" loading="lazy" style="max-width:100%;max-height:460px;width:auto;height:auto;background:#fff;border-radius:6px"><figcaption>Effect of temperature and stress on creep (slide)</figcaption></figure>
 <h4>Definition</h4>
 <p>Creep is a time-dependent, slow, progressive deformation at constant stress, usually at high temperature. It becomes noticeable at about 30 % of the melting point (the slide also writes 0.5 Tm). Found in boilers, gas turbines and ovens.</p>
@@ -331,7 +336,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-AS4">
 <div class="qhead"><span class="id">U4-AS4</span><span class="src">Assignment 4 | Brinell, Rockwell and Vickers (same as QB 84)</span><span class="tag va">1 similar question from past papers below</span></div>
 <div class="qtext"><p>Compare the indentation techniques, indenter geometries, and load applications of Brinell, Rockwell, and Vickers hardness tests.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p>Hardness is the ability of a material to withstand indentation or scratches. Brinell and Rockwell are macro hardness tests; the load is more than 1 kg. Vickers is also a standard indentation test.</p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p>Hardness is the ability of a material to withstand indentation or scratches. Brinell and Rockwell are macro hardness tests; the load is more than 1 kg. Vickers is also a standard indentation test.</p>
 <p>The full details of each test are in <a href="Unit-4_Notes.html#j">Notes J</a> and <a href="Unit-4_Formulas-and-Methods.html#m8">Method 8</a>. The comparison table below is built from those sections.</p>
 <div class="tsc"><table class="stk">
 <thead>
@@ -358,7 +363,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="PYQ-P12-4b">
 <div class="qhead"><span class="id">PYQ-P12-4b</span><span class="mk">8 marks</span><span class="src">Similar question of U4-AS4. Asked 3 times: Dec 2025 UE24ME231A Q4.b (8m); Jul 2025 UE20ME201 Q5.b (10m); May 2024 UE20ME201 Q5.b (10m)</span><span class="tag pv">Similar past paper question</span></div>
 <div class="qtext"><p><img src="pyq-img/P12-4b.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 4.b as printed in the Dec 2025 paper"></p></div>
-<details open><summary>Solution</summary><div class="ans"><figure class="fig"><img src="fig-img/s4-118-brinell.png" alt="Brinell hardness tester (slide)" loading="lazy" style="max-width:100%;max-height:460px;width:auto;height:auto;background:#fff;border-radius:6px"><figcaption>Brinell hardness tester (slide)</figcaption></figure>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><figure class="fig"><img src="fig-img/s4-118-brinell.png" alt="Brinell hardness tester (slide)" loading="lazy" style="max-width:100%;max-height:460px;width:auto;height:auto;background:#fff;border-radius:6px"><figcaption>Brinell hardness tester (slide)</figcaption></figure>
 <figure class="fig"><img src="fig-img/s4-122-rockwell.png" alt="Rockwell hardness test (slide)" loading="lazy" style="max-width:100%;max-height:460px;width:auto;height:auto;background:#fff;border-radius:6px"><figcaption>Rockwell hardness test (slide)</figcaption></figure>
 <h4>Definition</h4>
 <p>Hardness is the ability of a material to withstand indentation or scratches. Macro hardness (Brinell, Rockwell) uses more than 1 kg; micro hardness (Knoop) uses less than 1 kg for thin parts and plated surfaces.</p>
@@ -411,7 +416,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-AS5">
 <div class="qhead"><span class="id">U4-AS5</span><span class="src">Assignment 5 | FCC slip and HCP twinning (same as QB 100)</span><span class="tag va">1 similar question from past papers below</span></div>
 <div class="qtext"><p>Evaluate the metallurgical trade-offs involved when selecting between FCC metals undergoing slip and HCP metals undergoing twinning for cryogenic structural applications.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>What the course gives.</strong></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>What the course gives.</strong></p>
 <div class="tsc"><table class="stk">
 <thead>
 <tr>
@@ -443,7 +448,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="PYQ-P13-5a">
 <div class="qhead"><span class="id">PYQ-P13-5a</span><span class="mk">10 marks</span><span class="src">Similar question of U4-AS5. Asked 6 times: May 2026 UE20ME201 Q5.a (10m); Jul 2025 UE19ME201 Q5.b (10m); Dec 2023 UE21ME231A Q5.b (10m); Jul 2023 UE21ME231A Q5.a (10m); Dec 2021 UE20ME201 Q5.a (6m); Dec 2018 UE17ME201 Q2.a (8m)</span><span class="tag pv">Similar past paper question</span></div>
 <div class="qtext"><p><img src="pyq-img/P13-5a.png" width="676" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 5.a as printed in the May 2026 paper"></p></div>
-<details open><summary>Solution</summary><div class="ans"><figure class="fig"><img src="fig-img/s4-055-slip.png" alt="Plastic deformation by slip (slide)" loading="lazy" style="max-width:100%;max-height:460px;width:auto;height:auto;background:#fff;border-radius:6px"><figcaption>Plastic deformation by slip (slide)</figcaption></figure>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><figure class="fig"><img src="fig-img/s4-055-slip.png" alt="Plastic deformation by slip (slide)" loading="lazy" style="max-width:100%;max-height:460px;width:auto;height:auto;background:#fff;border-radius:6px"><figcaption>Plastic deformation by slip (slide)</figcaption></figure>
 <figure class="fig"><img src="fig-img/s4-057-twinning.png" alt="Plastic deformation by twinning (slide)" loading="lazy" style="max-width:100%;max-height:460px;width:auto;height:auto;background:#fff;border-radius:6px"><figcaption>Plastic deformation by twinning (slide)</figcaption></figure>
 <h4>Definitions</h4>
 <ul>
@@ -485,7 +490,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="U4-AS6">
 <div class="qhead"><span class="id">U4-AS6</span><span class="src">Assignment 6 | Fatigue life of aluminium alloys (same as QB 116)</span><span class="tag va">1 similar question from past papers below</span></div>
 <div class="qtext"><p>Formulate a comprehensive predictive model for estimating fatigue life (N) of aluminum aerospace alloys using S-N curves, stress concentration factors, and environmental corrosion data.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>What the course gives.</strong></p>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><p><strong>What the course gives.</strong></p>
 <div class="tsc"><table>
 <thead>
 <tr>
@@ -538,7 +543,7 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="PYQ-P29-2c">
 <div class="qhead"><span class="id">PYQ-P29-2c</span><span class="mk">6 marks</span><span class="src">Similar question of U4-AS6. Asked once: Dec 2019 UE18ME201 Q2.c (6m)</span><span class="tag pv">Similar past paper question</span></div>
 <div class="qtext"><p><img src="pyq-img/P29-2c.png" width="590" style="max-width:100%;height:auto;background:#fff;border-radius:6px" alt="Question 2.c as printed in the Dec 2019 paper"></p></div>
-<details open><summary>Solution</summary><div class="ans"><figure class="fig"><img src="fig-img/s4-111-sn-curve.png" alt="S-N curves: fatigue limit (slide)" loading="lazy" style="max-width:100%;max-height:460px;width:auto;height:auto;background:#fff;border-radius:6px"><figcaption>S-N curves: fatigue limit (slide)</figcaption></figure>
+<details class="show"><summary><span class="s">Show answer</span><span class="h">Hide answer</span></summary><div class="ans"><figure class="fig"><img src="fig-img/s4-111-sn-curve.png" alt="S-N curves: fatigue limit (slide)" loading="lazy" style="max-width:100%;max-height:460px;width:auto;height:auto;background:#fff;border-radius:6px"><figcaption>S-N curves: fatigue limit (slide)</figcaption></figure>
 <figure class="fig"><img src="fig-img/s4-087-creep-curve.png" alt="Creep curve (slide)" loading="lazy" style="max-width:100%;max-height:460px;width:auto;height:auto;background:#fff;border-radius:6px"><figcaption>Creep curve (slide)</figcaption></figure>
 <div class="tsc"><table class="stk">
 <thead>
